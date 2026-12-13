@@ -103,6 +103,21 @@ window.CADENCE_RECIPES = [
       fr: ['Fais cuire les pâtes.', "Pendant ce temps, cuis le poulet tranché dans l'huile 8 min, ajoute l'ail.", "Mélange avec les pâtes, les épinards, un peu d'eau de cuisson et le parmesan."] }
   },
   {
+    id: 'coconut-ginger-chicken', kind: 'dinner', serves: 2, on: 10, off: 10, method: 'stovetop', tags: ['quick'],
+    name: { en: 'Super-coconutty ginger & coriander chicken (or pork)', fr: 'Poulet (ou porc) ultra-coco, gingembre et coriandre' },
+    prep: { en: 'Grate the ginger and slice the carrots ahead of time.', fr: "Râpe le gingembre et tranche les carottes d'avance." },
+    ing: [[300, 'chicken-breast', '300 g chicken or pork, thinly sliced', '300 g de poulet ou de porc, en fines lanières'], [0, null, '1 tbsp fresh ginger, grated', '1 c. à soupe de gingembre frais, râpé'],
+      [120, 'carrot', '1–2 carrots, julienned or thinly sliced', '1 ou 2 carottes, en julienne ou en fines tranches'], [0, null, '1 tsp ground coriander', '1 c. à thé de coriandre moulue'],
+      [400, 'coconut-milk', '1 can full-fat coconut milk', '1 boîte de lait de coco entier'], [14, 'olive-oil', '1 tbsp neutral oil', "1 c. à soupe d'huile neutre"],
+      [0, null, 'Salt', 'Sel'], [0, null, 'Garlic, lime, chili, fish sauce (all optional)', 'Ail, lime, piment, sauce de poisson (tous facultatifs)']],
+    steps: { en: ['Heat the oil in a pan. Add the ginger (and garlic if using). Cook 30–60 seconds until fragrant.', 'Add the ground coriander and stir 10–15 seconds to toast it.',
+        'Add the chicken or pork. Season lightly with salt and sear until just cooked.', 'Pour in the coconut milk and simmer 5–8 minutes, until slightly thick and glossy.',
+        'Add the carrots and cook 2–3 minutes; keep them a little crisp.', 'Taste and add salt. Finish with lime juice or fish sauce if you like.', 'Serve with jasmine rice, rice noodles, or on its own.'],
+      fr: ["Chauffe l'huile dans une poêle. Ajoute le gingembre (et l'ail si tu en mets). Cuis 30 à 60 secondes, jusqu'à ce que ça sente bon.", 'Ajoute la coriandre moulue et brasse 10 à 15 secondes pour la griller.',
+        'Ajoute le poulet ou le porc. Sale légèrement et saisis juste assez pour le cuire.', 'Verse le lait de coco et laisse mijoter 5 à 8 minutes, jusqu’à ce que ce soit un peu épais et brillant.',
+        'Ajoute les carottes et cuis 2 à 3 minutes ; garde-les un peu croquantes.', 'Goûte et sale. Termine avec du jus de lime ou de la sauce de poisson si tu veux.', 'Sers avec du riz jasmin, des nouilles de riz, ou tel quel.'] }
+  },
+  {
     id: 'overnight-oats', kind: 'breakfast', serves: 5, on: 10, off: 0, method: 'no-cook', tags: ['prep-ahead', 'batch', 'vegetarian'],
     name: { en: 'Protein overnight oats (5 jars)', fr: 'Gruau de nuit protéiné (5 pots)' },
     prep: { en: 'Fill 5 jars on prep day; they keep 5 days in the fridge.', fr: 'Remplis 5 pots le jour de préparation ; ils se gardent 5 jours au frigo.' },

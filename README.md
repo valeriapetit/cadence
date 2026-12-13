@@ -17,10 +17,11 @@ Current version: **alpha 0.1** (shown at the bottom of the app and added to ever
 - **Prep day** shows what to make ahead for the next 7 days (breakfast jars, lunch jars, chopping for each dinner), about how long it takes, and a shopping list.
 - **Today**: the next thing to do in big type, the day's timeline, the meals with their macros, and the day's total from the plan. No logging.
 - **Protein**: a target from your weight and goal (general guide: 1.6 g/kg to get stronger, 1.8 to build muscle or lose fat, 1.2 otherwise), and a gentle nudge with one tap ("Add a protein snack every day") when the week is low.
-- **Recipes database designed to grow**: ingredients, steps, hands-on and hands-off time, prep-ahead, tags, and estimated macros per portion. 15 sample recipes in English and French.
+- **Recipes database designed to grow**: ingredients, steps, hands-on and hands-off time, prep-ahead, tags, and estimated macros per portion. 16 sample recipes in English and French.
 - **Import your recipes**: paste one recipe as text, or many as JSON. "Copy the ChatGPT prompt" gives ChatGPT the exact format to answer in. Ingredients not in the nutrient table are listed, and one tap can look them up on Open Food Facts (only the ingredient name is sent).
 - **Me**: goal, body numbers (weight, height, optional body fat and waist; BMI with a note that it misreads people who build muscle), a simple supplements list with general information, their times in the plan, and a "check with a doctor or pharmacist" line.
-- **Workouts**: a simple strength A/B plan, or "my own program" (just the times). Adding your own program is on the roadmap.
+- **Workouts tab**: the next workout in big type, with each exercise (home or gym version), sets × reps and one form tip. Move a workout to another day or time, or skip it, and the meals re-plan around it (nothing left cooking while you're at the gym). One tap marks it done. A simple strength A/B plan, or "my own program" (just the times). Adding your own program is on the roadmap.
+- **Change any meal**: tap a breakfast, lunch, dinner or snack in Today or Week, then "Change this meal" to pick another one for that day (or no snack). Leftovers and the shopping list follow.
 - **French and English**, one tap to switch. Light and dark follow the phone.
 - Tip jar (the same as Trajet's), Roadmap page (`roadmap.html`).
 

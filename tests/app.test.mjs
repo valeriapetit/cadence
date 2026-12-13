@@ -60,7 +60,7 @@ test('workout night: start the sheet pan at 6:10, train, eat at 7:15', async () 
 
 test('HIG: every visible button, chip, menu and link is at least 44 px tall, on every tab', async () => {
   const { ctx, page } = await phone();
-  for (const tab of ['today', 'week', 'recipes', 'me']) {
+  for (const tab of ['today', 'week', 'workouts', 'recipes', 'me']) {
     await page.click(`#tab-${tab}`);
     const small = await page.evaluate(() => [...document.querySelectorAll('button,select,summary,.chip,a.link,input')]
       .filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && !e.closest('dialog:not([open])'); })
@@ -130,6 +130,70 @@ test('gym nights: nothing cooks while you are out', async () => {
     assert.ok(oven === -1 || oven > train, `${day}: something is started before training\n${tl}`);
     await page.click(`[data-day="${day}"]`);
   }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('workouts tab: next session, move one to another evening, and the meals follow', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.click('#tab-workouts');
+  const v = await page.locator('#v-workouts').innerText();
+  assert.match(v, /Next workout\s+6:20 p\.m\.\s+today/i);
+  assert.match(v, /Goblet squat|Romanian deadlift/);
+  // Wednesday's workout moves to Thursday at 7 pm
+  await page.click('[data-womove="2026-12-16"]');
+  assert.ok(await page.locator('[data-wday="2026-12-18"][disabled]').count(), 'Friday already has a workout');
+  await page.click('[data-wday="2026-12-17"]'); await page.fill('#woAt', '19:00'); await page.click('#woSave');
+  assert.match(await page.locator('#v-workouts').innerText(), /Wednesday\s+Skipped/);
+  await page.click('#tab-week'); await page.click('[data-day="2026-12-17"]');
+  const thu = await page.locator('#v-week .daybody .tl').innerText();
+  assert.match(thu, /7:00 p\.m\.\s+🏋️\s+Train/);
+  await page.click('[data-day="2026-12-17"]'); await page.click('[data-day="2026-12-16"]');
+  assert.doesNotMatch(await page.locator('#v-week .daybody .tl').innerText(), /Train/);
+  // put it back, then mark Monday done
+  await page.click('#tab-workouts'); await page.click('[data-woback="2026-12-16"]');
+  await page.click('[data-wodone="2026-12-14"]');
+  assert.match(await page.locator('#v-workouts').innerText(), /1 of 4 done this week/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('gym: a workout moved to an evening never leaves the oven on', async () => {
+  const st = { lang: 'en', setup: { done: true, chrono: 'morning', workDays: [0, 1, 2, 3, 4], leave: '08:00', home: '18:00', trainDays: [0, 2, 4], trainWhen: 'after', trainWhere: 'gym', trainLen: 45, prepDay: 6, people: 1 },
+    wo: { '2026-12-15': { add: true, at: '18:30' } } };
+  const { ctx, page } = await phone({ state: st });
+  await page.click('#tab-week'); await page.click('[data-day="2026-12-15"]');
+  const tl = await page.locator('#v-week .daybody .tl').innerText();
+  const train = tl.indexOf('Train'), oven = tl.search(/🔥/);
+  assert.ok(train > -1, tl); assert.ok(oven === -1 || oven > train, tl);
+  await ctx.close();
+});
+
+test('change a meal: breakfast, dinner and snack of one day', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.click('#tab-week'); await page.click('[data-day="2026-12-16"]');
+  await page.click('[data-slot="2026-12-16|b"]'); await page.click('#changeFold summary');
+  await page.click('[data-pick="2026-12-16|b|egg-muffins"]');
+  await page.click('[data-slot="2026-12-16|d"]'); await page.click('#changeFold summary');
+  await page.click('[data-pick="2026-12-16|d|lentil-dal"]');
+  await page.click('[data-slot="2026-12-16|s"]'); await page.click('#changeFold summary');
+  await page.click('[data-pick="2026-12-16|s|none"]');
+  const day = await page.locator('#v-week .daybody').innerText();
+  assert.match(day, /Egg & veggie muffins/); assert.match(day, /Eat: One-pot red lentil dal/); assert.doesNotMatch(day, /SNACK/i);
+  // other days keep their breakfast
+  await page.click('[data-day="2026-12-16"]'); await page.click('[data-day="2026-12-17"]');
+  assert.match(await page.locator('#v-week .daybody').innerText(), /overnight oats/i);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('change a meal: a quick dinner on a workout night is cooked after training', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.click('#tab-week'); await page.click('[data-day="2026-12-16"]');
+  await page.click('[data-slot="2026-12-16|d"]'); await page.click('#changeFold summary');
+  await page.click('[data-pick="2026-12-16|d|coconut-ginger-chicken"]');
+  const tl = await page.locator('#v-week .daybody .tl').innerText();
+  assert.ok(tl.indexOf('Train') < tl.indexOf('Cook Super-coconutty'), tl);
   assert.deepEqual(errors, []);
   await ctx.close();
 });

@@ -147,6 +147,12 @@ footer{margin:28px 0 0;text-align:center}
 .erase.armed{background:var(--danger);color:#fff}
 .hint{font-size:13px;color:var(--mute);margin:-4px 0 12px}
 details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summary{min-height:var(--target);display:flex;align-items:center;cursor:pointer;font-weight:600;list-style:none}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:'›';margin-left:auto;font-size:22px;transition:transform .15s}details.fold[open]>summary::after{transform:rotate(90deg)}
+.ex .tip{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.sess{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.sess:first-of-type{border-top:0}.sess .d{flex:1}.sess .d small{display:block;color:var(--mute);font-size:13px}.sess.skip .d b{text-decoration:line-through;opacity:.6}
+.ok{color:var(--success);font-weight:600}
+.chip[disabled]{opacity:.35;cursor:default}
+.ex li>.num{white-space:nowrap}
 .ex{list-style:none;padding:0;margin:0}.ex li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.ex li:first-child{border-top:0}
 .supp{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}.supp:first-of-type{border-top:0}
 .supph{display:flex;align-items:center;gap:8px}.supph b{flex:1}
@@ -167,6 +173,7 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
   <main>
     <section id="v-today" aria-labelledby="tab-today"></section>
     <section id="v-week" aria-labelledby="tab-week" hidden></section>
+    <section id="v-workouts" aria-labelledby="tab-workouts" hidden></section>
     <section id="v-recipes" aria-labelledby="tab-recipes" hidden></section>
     <section id="v-me" aria-labelledby="tab-me" hidden></section>
   </main>
@@ -181,6 +188,7 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
   <div class="in">
     <button class="tab" role="tab" id="tab-today" data-tab="today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg><span data-t="today">Today</span></button>
     <button class="tab" role="tab" id="tab-week" data-tab="week" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="week">Week</span></button>
+    <button class="tab" role="tab" id="tab-workouts" data-tab="workouts" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6v12M17.5 6v12M3 9v6M21 9v6M6.5 12h11"/></svg><span data-t="workouts">Workouts</span></button>
     <button class="tab" role="tab" id="tab-recipes" data-tab="recipes" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><span data-t="recipes">Recipes</span></button>
     <button class="tab" role="tab" id="tab-me" data-tab="me" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-t="me">Me</span></button>
   </div>
@@ -189,6 +197,7 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
 <dialog class="sheet" id="setup" aria-labelledby="setupH"><div class="in" id="setupIn"></div></dialog>
 <dialog class="sheet" id="recipeSheet" aria-labelledby="recipeH"><div class="in" id="recipeIn"></div></dialog>
 <dialog class="sheet" id="importSheet" aria-labelledby="importH"><div class="in" id="importIn"></div></dialog>
+<dialog class="sheet" id="woSheet" aria-labelledby="woH"><div class="in" id="woIn"></div></dialog>
 
 <dialog class="sheet" id="tipSheet" aria-labelledby="tipH"><div class="in">
   <div class="tiph"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 9V6h18v3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="22" r="3.2" fill="#ff7a59"/><circle cx="24" cy="19" r="3.2" fill="#5f8f6e"/><circle cx="21" cy="27" r="3.2" fill="#e8b64c"/></svg>
@@ -242,7 +251,7 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  swap:'Swap dinner',thisWeek:'This week',nextWeek:'Next week',prepDay:'Prep day',prepTitle:'{day}: prep for the week ahead',prepTime:'About {n} min.',
  prepMake:'Make {r}',prepCovers:'covers {n} {what}',prepBatches:'× {n} batches',breakfasts:'breakfasts',lunches:'lunches',prepFor:'For {day}: {txt}',
  shopping:'Shopping list for the week',shopNote:'Rounded up. Spices and oil not listed if you have them.',
- workout:'Workout',ab:'Strength {x}',warm:'5 min warm-up: brisk walk, arm circles, bodyweight squats.',ownProg:'Follow your own program at this time.',
+ changeMeal:'Change this meal',changeHint:'Pick another one for {day}. The rest of the week adjusts (leftovers, shopping list).',noSnack:'No snack this day',changed:'Changed ✓',shuffle:'Surprise me',workouts:'Workouts',nextWo:'Next workout',noWo:'No workout planned in the next two weeks. Pick your days in Me → Edit my routine.',woDone:'Done ✓',woDoneMsg:'Done! Nice work 💪',woUndo:'Not done',woMove:'Move or skip',woMoveH:'Move this workout',woDay:'Day',woTime:'Time',woTimeHint:'Leave it empty and Cadence picks the time around your dinner.',woSave:'Move it',woSkip:'Skip this one',woSkipped:'Skipped',woBack:'Put it back',woCount:'{n} of {t} done this week',woList:'Your workouts',woAdjust:'Meals follow your workouts: move or skip one and the week re-plans around it.',woReplanned:'Done: the week is re-planned around it.',woSess:'{x} · {len} min · {where}',woAtHome:'at home',woAtGym:'at the gym',woToday:'today',woTaken:'already has a workout',workout:'Workout',ab:'Strength {x}',warm:'5 min warm-up: brisk walk, arm circles, bodyweight squats.',ownProg:'Follow your own program at this time.',
  search:'Search recipes',all:'All',fWorkout:'Cooks while I train',fQuick:'Quick',fPrep:'Prep-ahead',fBreakfast:'Breakfast',fMine:'Mine',
  addMine:'+ Add my recipes',handsOn:'{n} min hands-on',handsOff:'{n} min on its own',perPortion:'per portion',serves:'Makes {n} portions',
  ingredients:'Ingredients',steps:'Steps',prepAhead:'Prep ahead',notCounted:'Not counted in the macros: {list}',macroSrc:'Macros are estimates from typical nutrient-file values (Canadian Nutrient File), not lab-measured.',
@@ -260,7 +269,7 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  supps:'Supplements',suppAdd:'Add',suppName:'Name',suppWhen:'When',wMorning:'Morning',wMeal:'With dinner',wPre:'Before training',wPost:'After training',wBed:'Bedtime',remove:'Remove',
  suppDoc:'General information only, not advice. Check with a doctor or pharmacist before starting or mixing supplements, especially with medication, pregnancy or a health condition.',
  people:'Cooking for',peopleN:'{n} person|{n} people',
- program:'Workouts',progAB:'Simple strength A/B',progOwn:'My own program (just the times)',progSoon:'Adding your own program is coming soon (see Roadmap).',
+ program:'Program',progAB:'Simple strength A/B',progOwn:'My own program (just the times)',progSoon:'Adding your own program is coming soon (see Roadmap).',
  privacy:'Privacy',privacyText:'Everything you enter stays on this phone, in this browser. No account, nothing sent to me, no tracking. Health numbers never leave your phone.',
  erase:'Erase all my data on this phone',eraseArm:'Tap again to erase everything',erased:'Everything is erased.',
  language:'Language',
@@ -289,7 +298,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  swap:'Changer le souper',thisWeek:'Cette semaine',nextWeek:'Semaine prochaine',prepDay:'Jour de préparation',prepTitle:'{day} : préparation de la semaine qui vient',prepTime:'Environ {n} min.',
  prepMake:'Prépare {r}',prepCovers:'pour {n} {what}',prepBatches:'× {n} fournées',breakfasts:'déjeuners',lunches:'dîners',prepFor:'Pour {day} : {txt}',
  shopping:"Liste d'épicerie de la semaine",shopNote:"Arrondi vers le haut. Épices et huile si tu n'en as pas.",
- workout:'Entraînement',ab:'Force {x}',warm:'5 min d’échauffement : marche rapide, cercles de bras, squats sans poids.',ownProg:'Suis ton propre programme à cette heure-là.',
+ changeMeal:'Changer ce repas',changeHint:'Choisis-en un autre pour {day}. Le reste de la semaine suit (restes, liste d’épicerie).',noSnack:'Pas de collation ce jour-là',changed:'Changé ✓',shuffle:'Surprends-moi',workouts:'Entraînements',nextWo:'Prochain entraînement',noWo:'Aucun entraînement prévu dans les deux prochaines semaines. Choisis tes jours dans Moi → Modifier ma routine.',woDone:'Fait ✓',woDoneMsg:'Fait ! Bravo 💪',woUndo:'Pas fait',woMove:'Déplacer ou sauter',woMoveH:'Déplacer cet entraînement',woDay:'Jour',woTime:'Heure',woTimeHint:'Laisse vide et Cadence choisit l’heure autour de ton souper.',woSave:'Déplacer',woSkip:'Sauter celui-ci',woSkipped:'Sauté',woBack:'Le remettre',woCount:'{n} sur {t} faits cette semaine',woList:'Tes entraînements',woAdjust:'Les repas suivent tes entraînements : déplace-en ou saute-en un et la semaine se replanifie autour.',woReplanned:'C’est fait : la semaine est replanifiée.',woSess:'{x} · {len} min · {where}',woAtHome:'à la maison',woAtGym:'au gym',woToday:'aujourd’hui',woTaken:'a déjà un entraînement',workout:'Entraînement',ab:'Force {x}',warm:'5 min d’échauffement : marche rapide, cercles de bras, squats sans poids.',ownProg:'Suis ton propre programme à cette heure-là.',
  search:'Chercher une recette',all:'Toutes',fWorkout:'Cuit pendant mon entraînement',fQuick:'Rapide',fPrep:"D'avance",fBreakfast:'Déjeuner',fMine:'Les miennes',
  addMine:'+ Ajouter mes recettes',handsOn:'{n} min de préparation',handsOff:'{n} min sans toi',perPortion:'par portion',serves:'Donne {n} portions',
  ingredients:'Ingrédients',steps:'Étapes',prepAhead:"D'avance",notCounted:'Pas compté dans les macros : {list}',macroSrc:'Macros estimées à partir de valeurs nutritives typiques (Fichier canadien sur les éléments nutritifs), pas mesurées en labo.',
@@ -307,7 +316,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  supps:'Suppléments',suppAdd:'Ajouter',suppName:'Nom',suppWhen:'Quand',wMorning:'Le matin',wMeal:'Au souper',wPre:"Avant l'entraînement",wPost:"Après l'entraînement",wBed:'Au coucher',remove:'Retirer',
  suppDoc:"Information générale seulement, pas un conseil. Vérifie avec un médecin ou un pharmacien avant de commencer ou de combiner des suppléments, surtout avec des médicaments, une grossesse ou un problème de santé.",
  people:'Je cuisine pour',peopleN:'{n} personne|{n} personnes',
- program:'Entraînements',progAB:'Force simple A/B',progOwn:'Mon propre programme (juste les heures)',progSoon:'Ajouter ton propre programme s’en vient (voir la feuille de route).',
+ program:'Programme',progAB:'Force simple A/B',progOwn:'Mon propre programme (juste les heures)',progSoon:'Ajouter ton propre programme s’en vient (voir la feuille de route).',
  privacy:'Confidentialité',privacyText:"Tout ce que tu entres reste sur ce téléphone, dans ce navigateur. Pas de compte, rien ne m'est envoyé, aucun pistage. Tes données de santé ne quittent jamais ton téléphone.",
  erase:'Effacer toutes mes données sur ce téléphone',eraseArm:'Touche encore pour tout effacer',erased:'Tout est effacé.',
  language:'Langue',
@@ -323,10 +332,14 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
 /* ---------- saved on this phone only ---------- */
 const KEY='cadence.v1';
 const DEF={lang:null,setup:{done:false,chrono:'morning',workDays:[0,1,2,3,4],leave:'08:00',home:'18:00',trainDays:[0,2,4],trainWhen:'after',trainWhere:'home',trainLen:45,prepDay:6,people:1},
-  goal:{type:'strength',words:''},body:{unit:'metric',height:null,entries:[],bf:null,waist:null},supps:[],mine:[],foods:[],plans:{},program:'ab'};
+  goal:{type:'strength',words:''},body:{unit:'metric',height:null,entries:[],bf:null,waist:null},supps:[],mine:[],foods:[],plans:{},program:'ab',wo:{}};
 const clone=o=>JSON.parse(JSON.stringify(o));
+const addDaysQ=(date,n)=>{const d=new Date(date);d.setDate(d.getDate()+n);return d};
+const ymdQ=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.setup){const d=clone(DEF);for(const k in d){if(s[k]!==undefined)d[k]=(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))?{...d[k],...s[k]}:s[k]}return d}}catch{}return clone(DEF)}
 let S=load();
+/* S.wo holds changes to single workouts, by date: {skip:true} | {add:true} (moved here) | {at:'19:00'} | {done:true} */
+{const old=ymdQ(addDaysQ(new Date(),-70));for(const k in S.wo)if(k<old)delete S.wo[k]}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 let lang=S.lang||(/^fr/i.test(navigator.language||'')?'fr':'en');
 const t=(k,v)=>{let s=(L[lang]&&L[lang][k])??L.en[k]??k;if(v&&v.n!=null&&s.includes('|'))s=s.split('|')[v.n===1?0:1];return s.replace(/\{(\w+)\}/g,(_,x)=>v&&v[x]!=null?v[x]:'')};
@@ -366,13 +379,18 @@ let NOW=()=>new Date();
 /* A plan is saved per week (Monday's date) so it doesn't reshuffle: d = 7 dinners (a recipe id, or 'left' for
    a leftovers night), b = breakfast id, s = 7 protein snacks (true/false). Leftovers become the next lunch. */
 function rng(seed){let x=seed>>>0||1;return()=>((x=Math.imul(x^x>>>15,2246822507),x=Math.imul(x^x>>>13,3266489909),(x^=x>>>16)>>>0)/4294967296)}
-const eveningTrain=dow=>{const s=S.setup,work=s.workDays.includes(dow);return s.trainDays.includes(dow)&&(work?s.trainWhen==='after':s.chrono==='night')};
+const fromKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+/* is there a workout on this date (the routine, then single changes), and at what time if one was set */
+function session(date){const k=ymd(date),o=S.wo[k]||{};if(o.skip)return null;
+  if(o.add||S.setup.trainDays.includes(dowOf(date)))return{at:o.at?hm(o.at):null,done:!!o.done,added:!!o.add};return null}
+const eveningTrain=date=>{const s=S.setup,dow=dowOf(date),work=s.workDays.includes(dow),ses=session(date);if(!ses)return false;
+  if(ses.at!=null)return ses.at>=(work?hm(s.home):16*60);return work?s.trainWhen==='after':s.chrono==='night'};
 /* at the gym nothing may cook unattended: a slow cooker is made for it, an oven is not */
 const atGym=()=>S.setup.trainWhere==='gym';
-function dinnerOk(r,dow){if(r.kind!=='dinner')return false;if(eveningTrain(dow))return atGym()?(r.method==='slow-cooker'||(r.on||0)+(r.off||0)<=30):(r.method==='slow-cooker'||(r.off||0)>=20);return true}
-function pickDinner(dow,used,rand){const all=allRecipes().filter(r=>dinnerOk(r,dow));let pool=all.filter(r=>!used.includes(r.id));if(!pool.length)pool=all;if(!pool.length)pool=allRecipes().filter(r=>r.kind==='dinner');return pool[Math.floor(rand()*pool.length)]?.id}
+function dinnerOk(r,date){if(r.kind!=='dinner')return false;if(eveningTrain(date))return atGym()?(r.method==='slow-cooker'||(r.on||0)+(r.off||0)<=30):(r.method==='slow-cooker'||(r.off||0)>=20);return true}
+function pickDinner(date,used,rand){const all=allRecipes().filter(r=>dinnerOk(r,date));let pool=all.filter(r=>!used.includes(r.id));if(!pool.length)pool=all;if(!pool.length)pool=allRecipes().filter(r=>r.kind==='dinner');return pool[Math.floor(rand()*pool.length)]?.id}
 const batchy=r=>r&&(r.serves||1)>=3;
-function fillWeek(p,from,rand){
+function fillWeek(p,from,rand,mon){const day=d=>addDays(mon,d);
   // walk the week: lunch takes one leftover portion, a dinner can be a leftovers night when a big batch has 1+ portion left
   let q=[];const used=[];
   for(let d=0;d<7;d++){
@@ -380,20 +398,24 @@ function fillWeek(p,from,rand){
     if(d>=from){
       const left=q.find(x=>batchy(R(x.id)));
       if(left&&(p.d[d]==='left'||p.d[d]==null||d>from))p.d[d]='left';
-      else if(p.d[d]==='left'||!R(p.d[d])||d===from&&p._swap)p.d[d]=pickDinner(d,used,rand);
+      else if(p.d[d]==='left'||!R(p.d[d])||d===from&&p._swap)p.d[d]=pickDinner(day(d),used,rand);
     }
-    if(p.d[d]==='left'){const x=q.find(x=>x.n>0);if(x)x.n--;else p.d[d]=pickDinner(d,used,rand)}
+    if(p.d[d]==='left'){const x=q.find(x=>x.n>0);if(x)x.n--;else p.d[d]=pickDinner(day(d),used,rand)}
     if(p.d[d]!=='left'){used.push(p.d[d]);const r=R(p.d[d]);q.push({id:p.d[d],n:(r?.serves||2)-1})}
     q=q.filter(x=>x.n>0);
   }
   delete p._swap;return p}
+/* after a workout moves or is skipped: swap only the dinners that no longer fit that evening, from that day on */
+function replan(date){const mon=monday(date),p=S.plans[ymd(mon)];if(!p)return;const from=dowOf(date);
+  for(let d=from;d<7;d++)if(p.d[d]!=='left'){const r=R(p.d[d]);if(!r||!dinnerOk(r,addDays(mon,d)))p.d[d]=null}
+  fillWeek(p,from,rng(Date.now()),mon)}
 function weekPlan(mon,create=true){
   const key=ymd(mon);let p=S.plans[key];
   if(!p||p.d.some(id=>id!=='left'&&!R(id))){if(!create&&!p)return null;
     const rand=rng(+key.replace(/-/g,''));
     const bf=allRecipes().filter(r=>r.kind==='breakfast');
     p={d:p?.d||Array(7).fill(null),b:p&&R(p.b)?p.b:bf[Math.floor(rand()*bf.length)]?.id,s:p?.s||[0,1,2,3,4,5,6].map(d=>S.setup.trainDays.includes(d))};
-    fillWeek(p,0,rand);S.plans[key]=p;
+    fillWeek(p,0,rand,mon);S.plans[key]=p;
     const keys=Object.keys(S.plans).sort();while(keys.length>6)delete S.plans[keys.shift()];   // keep a few weeks only
     save()}
   return p}
@@ -401,14 +423,27 @@ function weekPlan(mon,create=true){
 function weekMeals(mon){
   const p=weekPlan(mon),lunchR=allRecipes().find(r=>r.kind==='lunch'),snackR=snackRecipe();let q=[];const out=[];
   for(let d=0;d<7;d++){
-    let l;const x=q.find(x=>x.n>0);if(x){x.n--;l={id:x.id,left:true}}else l={id:lunchR?.id,jar:true};
+    let l;const lo=p.lo?.[d]&&R(p.lo[d]),x=q.find(x=>x.n>0);
+    if(lo)l={id:lo.id,jar:lo.kind==='lunch',pick:true};else if(x){x.n--;l={id:x.id,left:true}}else l={id:lunchR?.id,jar:true};
     q=q.filter(x=>x.n>0);
     let dn;if(p.d[d]==='left'){const y=q.find(x=>x.n>0);if(y){y.n--;dn={id:y.id,left:true}}else dn={id:'burrito-bowl'}}
     else{dn={id:p.d[d]};const r=R(p.d[d]);q.push({id:p.d[d],n:(r?.serves||2)-1})}
     q=q.filter(x=>x.n>0);
-    out.push({b:{id:p.b},l,d:dn,s:p.s[d]?{id:snackR.id}:null});
+    const so=p.so?.[d],sn=so==='none'?null:so&&R(so)?{id:so}:p.s[d]||session(addDays(mon,d))?{id:snackR.id}:null;
+    out.push({b:{id:p.bo?.[d]&&R(p.bo[d])?p.bo[d]:p.b},l,d:dn,s:sn});
   }
   return out}
+/* change one meal of one day: slot is 'YYYY-MM-DD|b' (breakfast), l, d (dinner) or s (snack) */
+function changeMeal(slot,id){const [k,w]=slot.split('|'),date=fromKey(k),mon=monday(date),p=weekPlan(mon),d=dowOf(date);
+  if(w==='d'){p.d[d]=id;fillWeek(p,d+1,rng(Date.now()),mon)}
+  else{const f={b:'bo',l:'lo',s:'so'}[w];p[f]=p[f]||{};p[f][d]=id}
+  save()}
+const SLOT_KINDS={b:['breakfast'],l:['lunch','dinner'],d:['dinner'],s:['snack']};
+function choicesHtml(slot,cur){const [k,w]=slot.split('|'),date=fromKey(k);
+  const list=allRecipes().filter(r=>SLOT_KINDS[w].includes(r.kind)&&r.id!==cur).sort((a,b)=>w==='d'?dinnerOk(b,date)-dinnerOk(a,date):0);   // any dinner works: on a workout night, the ones that cook while you train come first
+  return `<details class="fold" id="changeFold"><summary>↻ ${t('changeMeal')}</summary><p class="small">${esc(t('changeHint',{day:dayName(dowOf(date))}))}</p>
+   ${list.map(r=>{const mm=macros(r);return `<button class="row" data-pick="${esc(slot+'|'+r.id)}"><span class="nm">${esc(rn(r))}</span><span class="mc">${mm.kcal} ${t('kcal')}<br>${mm.p} g</span></button>`}).join('')}
+   ${w==='s'&&cur!=='none'?`<button class="row" data-pick="${esc(slot+'|none')}"><span class="nm">${t('noSnack')}</span></button>`:''}</details>`}
 function snackRecipe(){return R(S.supps.some(s=>/whey|prot/i.test(norm(s.name)))?'protein-shake':'yogurt-bowl')}
 const dayMeals=date=>weekMeals(monday(date))[dowOf(date)];
 function dayMacros(m){let k=0,p=0;for(const x of [m.b,m.l,m.d,m.s]){const r=x&&R(x.id);if(!r)continue;const mm=macros(r);k+=mm.kcal;p+=mm.p}return{kcal:k,p}}
@@ -417,9 +452,20 @@ const weightKg=()=>{const e=S.body.entries;return e.length?e[e.length-1].kg:null
 const proteinTarget=()=>{const w=weightKg();return w?Math.round(w*(PER_KG[S.goal.type]||1.4)):null};
 
 /* ---------- the day's timeline ---------- */
-const WORKOUTS={A:[['Goblet or back squat','Squat goblet ou arrière','3 × 5–8'],['Bench press or push-ups','Développé couché ou pompes','3 × 6–10'],['One-arm dumbbell row','Rowing un bras','3 × 8–12'],['Plank','Planche','3 × 30 s']],
-  B:[['Romanian deadlift','Soulevé de terre roumain','3 × 6–10'],['Overhead press','Développé militaire','3 × 6–10'],['Lat pulldown or band pull-apart','Tirage vertical ou élastique','3 × 8–12'],['Split squat','Fente bulgare ou statique','2 × 8 / side'],['Farmer carry','Marche du fermier','3 × 30 m']]};
-function sessionOf(date){const s=S.setup;let n=0;const mon=monday(date),d=dowOf(date);for(let i=0;i<d;i++)if(s.trainDays.includes(i))n++;const wk=Math.round(mon/6048e5);return (n+wk*s.trainDays.length)%2?'B':'A'}
+const WORKOUTS={A:[
+  {g:['Back squat or goblet squat','Squat arrière ou goblet'],h:['Goblet squat (a dumbbell or a full backpack)','Squat goblet (un haltère ou un sac à dos chargé)'],r:'3 × 5–8',tip:['Sit down between your heels, chest up, knees follow your toes.','Descends entre tes talons, poitrine haute, genoux dans l’axe des orteils.']},
+  {g:['Bench press','Développé couché'],h:['Push-ups (hands on a counter to make them easier)','Pompes (mains sur un comptoir pour les rendre plus faciles)'],r:'3 × 6–10',tip:['Squeeze your shoulder blades; elbows about 45° from your body.','Serre les omoplates ; coudes à environ 45° du corps.']},
+  {g:['One-arm dumbbell row','Rowing un bras à l’haltère'],h:['One-arm row (a dumbbell or a loaded bag)','Rowing un bras (haltère ou sac chargé)'],r:'3 × 8–12',tip:['Pull your elbow toward your hip; keep your back flat.','Tire le coude vers la hanche ; garde le dos plat.']},
+  {g:['Plank','Planche'],h:['Plank','Planche'],r:'3 × 30 s',tip:['Squeeze your glutes, ribs down, keep breathing.','Serre les fessiers, côtes basses, continue de respirer.']}],
+ B:[
+  {g:['Romanian deadlift (barbell or dumbbells)','Soulevé de terre roumain (barre ou haltères)'],h:['Romanian deadlift (dumbbells or a backpack)','Soulevé de terre roumain (haltères ou sac à dos)'],r:'3 × 6–10',tip:['Push your hips back, knees soft, weight close to your legs.','Pousse les hanches vers l’arrière, genoux souples, charge près des jambes.']},
+  {g:['Overhead press','Développé militaire'],h:['Overhead press (dumbbells or water jugs)','Développé militaire (haltères ou bidons d’eau)'],r:'3 × 6–10',tip:['Brace like a plank and press straight up.','Gaine-toi comme pour une planche et pousse tout droit vers le haut.']},
+  {g:['Lat pulldown','Tirage vertical'],h:['Band pull-apart or doorway row','Écartés à l’élastique ou rowing dans un cadre de porte'],r:'3 × 8–12',tip:['Lead with your elbows; keep your shoulders down.','Mène avec les coudes ; garde les épaules basses.']},
+  {g:['Split squat','Fente statique'],h:['Split squat','Fente statique'],r:['2 × 8 / side','2 × 8 / côté'],tip:['Long stance; the back knee goes straight down.','Pieds bien écartés ; le genou arrière descend tout droit.']},
+  {g:['Farmer carry','Marche du fermier'],h:['Farmer carry (two heavy bags or jugs)','Marche du fermier (deux sacs ou bidons lourds)'],r:'3 × 30 m',tip:['Stand tall, take slow steps.','Tiens-toi droit·e, fais de petits pas lents.']}]};
+const L2=a=>Array.isArray(a)?a[lang==='fr'?1:0]:a;
+const exHtml=(x,tips)=>`<ul class="ex">${WORKOUTS[x].map(e=>`<li><span>${esc(L2(atGym()?e.g:e.h))}${tips?`<span class="tip">${esc(L2(e.tip))}</span>`:''}</span><span class="num mute">${esc(L2(e.r))}</span></li>`).join('')}</ul>`;
+function sessionOf(date){const s=S.setup;let n=0;const mon=monday(date),d=dowOf(date);for(let i=0;i<d;i++)if(session(addDays(mon,i)))n++;const wk=Math.round(mon/6048e5);return (n+wk*s.trainDays.length)%2?'B':'A'}
 const SUPP_INFO={
  creatine:{en:'One of the most studied supplements for strength training. Taking it every day matters more than the time of day.',fr:"Un des suppléments les plus étudiés pour la musculation. Le prendre chaque jour compte plus que l'heure.",w:'morning',n:['creatine','créatine']},
  vitd:{en:'Many people in Canada run low in winter. It dissolves in fat, so it is often taken with a meal.',fr:"Beaucoup de gens au Canada en manquent l'hiver. Elle se dissout dans le gras : on la prend souvent avec un repas.",w:'meal',n:['vitamin d','vitamine d','vit d']},
@@ -434,14 +480,15 @@ const QUICK_SUPPS=[['creatine','Creatine','Créatine'],['vitd','Vitamin D','Vita
 const suppKey=name=>{const h=norm(name);for(const k in SUPP_INFO)if(SUPP_INFO[k].n.some(n=>h.includes(norm(n))))return k;return null};
 
 function dayEvents(date){
-  const s=S.setup,dow=dowOf(date),work=s.workDays.includes(dow),train=s.trainDays.includes(dow),W=+s.trainLen||45;
+  const s=S.setup,dow=dowOf(date),work=s.workDays.includes(dow),ses=session(date),train=!!ses,W=+s.trainLen||45;
   const m=dayMeals(date),ev=[],add=(tm,i,txt,sub,k)=>ev.push({t:Math.round(tm),i,txt,sub:sub||'',k:k||''});
   const leave=work?hm(s.leave):null,home=work?hm(s.home):null;
   const wake=work?leave-60:(s.chrono==='morning'?7*60+30:9*60);
   const b=R(m.b.id),l=R(m.l.id),d=R(m.d.id),sn=m.s&&R(m.s.id);
-  let trainAt=null;
+  let trainAt=null,want=null;   // want: an evening time picked by hand
   if(train){
-    if(work&&s.trainWhen==='before')trainAt=leave-W-45;
+    if(ses.at!=null){if(eveningTrain(date))want=ses.at;else trainAt=ses.at}
+    else if(work&&s.trainWhen==='before')trainAt=leave-W-45;
     else if(work&&s.trainWhen==='lunch')trainAt=12*60;
     else if(!work&&s.chrono==='morning')trainAt=9*60+30;
   }
@@ -455,10 +502,10 @@ function dayEvents(date){
   let eat;
   const lazyDinner=m.d.left||d?.method==='slow-cooker';
   if(train&&trainAt==null){ // training in the evening: start a hands-off dish, train, eat when it's ready
-    if(lazyDinner){trainAt=base+10;eat=r5(trainAt+W+15)}
-    else if(!atGym()&&(d?.off||0)>=20){const st=base+10;add(st,'🔥',t('evStart',{r:rn(d)}),t('evStartSub',{on:d.on}),'d');trainAt=st+d.on;const ready=trainAt+d.off;eat=r5(Math.max(ready,trainAt+W+10));
+    if(lazyDinner){trainAt=want??base+10;eat=r5(trainAt+W+15)}
+    else if(!atGym()&&(d?.off||0)>=20){const st=want==null?base+10:Math.max(base,want-d.on);add(st,'🔥',t('evStart',{r:rn(d)}),t('evStartSub',{on:d.on}),'d');trainAt=st+d.on;const ready=trainAt+d.off;eat=r5(Math.max(ready,trainAt+W+10));
       if(ready<eat-10)ev[ev.length-1].sub+=' · '+t('evKeepsWarm',{t:fmtT(ready)})}
-    else{trainAt=base+10;const ck=trainAt+W+10;if(d)add(ck,'🍳',t('evCookAfter',{r:rn(d)}),t('evCookAfterSub',{n:(d.on||0)+(d.off||0)}),'d');eat=r5(ck+(d?.on||0)+(d?.off||0))}
+    else{trainAt=want??base+10;const ck=trainAt+W+10;if(d)add(ck,'🍳',t('evCookAfter',{r:rn(d)}),t('evCookAfterSub',{n:(d.on||0)+(d.off||0)}),'d');eat=r5(ck+(d?.on||0)+(d?.off||0))}
   }else{
     const st=work?base+15:17*60+30;
     if(lazyDinner)eat=r5(st+10);
@@ -488,7 +535,7 @@ function shoppingList(date){
   const {days,tasks}=prepTasks(date),P=+S.setup.people||1,tot={};
   const addR=(r,times)=>{for(const i of r.ing){const [g,k]=i;if(!g)continue;const key=k||norm(ingText(i));(tot[key]=tot[key]||{g:0,k,txt:ingText(i)}).g+=g*times}};
   for(const tk of tasks)if(tk.batches){const r=R(tk.id);if(r)addR(r,tk.batches)}
-  for(const {m} of days){if(!m.d.left){const r=R(m.d.id);if(r)addR(r,P)}if(m.s){const r=R(m.s.id);if(r)addR(r,P)}}
+  for(const {m} of days){if(m.l.pick&&!m.l.jar){const r=R(m.l.id);if(r)addR(r,P/(r.serves||1))}if(!m.d.left){const r=R(m.d.id);if(r)addR(r,P)}if(m.s){const r=R(m.s.id);if(r)addR(r,P)}}
   return Object.values(tot).map(x=>{const f=x.k&&FOOD[x.k];let q;
     if(f&&f.each&&['egg','banana','avocado','bell-pepper','onion','sweet-potato','lemon','zucchini','apple','cucumber'].includes(f.k))q=`${Math.ceil(x.g/f.each)} × `;
     else if(x.g>=1000)q=`${(Math.ceil(x.g/100)/10).toLocaleString(lang==='fr'?'fr-CA':'en-CA')} kg `;else q=`${r5(x.g)} g `;
@@ -505,21 +552,21 @@ function render(){document.documentElement.lang=lang;
   $('verNum').textContent=APP_VERSION;
   $('bugLink').href=`https://github.com/${REPO}/issues/new?template=bug_report.yml&version=${encodeURIComponent(APP_VERSION)}`;
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
-  for(const v of ['today','week','recipes','me'])$('v-'+v).hidden=v!==tab;
-  ({today:vToday,week:vWeek,recipes:vRecipes,me:vMe})[tab]();drawTip()}
+  for(const v of ['today','week','workouts','recipes','me'])$('v-'+v).hidden=v!==tab;
+  ({today:vToday,week:vWeek,workouts:vWorkouts,recipes:vRecipes,me:vMe})[tab]();drawTip()}
 
 const tlHtml=(ev,date)=>{const now=NOW(),isToday=ymd(date)===ymd(now),nm=now.getHours()*60+now.getMinutes();let nextDone=false;
   return `<ol class="tl">${ev.map(e=>{let c='';if(isToday){if(e.t<nm-20)c='past';else if(!nextDone){c='now';nextDone=true}}
     return `<li class="${c}"><span class="t">${fmtT(e.t)}</span><span class="i" aria-hidden="true">${e.i}</span><span>${esc(e.txt)}${e.sub?`<span class="sub">${esc(e.sub)}</span>`:''}</span></li>`}).join('')}</ol>`};
-function mealsHtml(m){const rows=[['b','breakfast',m.b],['l','lunch',m.l],['d','dinner',m.d],['s','snack',m.s]].filter(x=>x[2]&&R(x[2].id));
+function mealsHtml(m,date){const rows=[['b','breakfast',m.b],['l','lunch',m.l],['d','dinner',m.d],['s','snack',m.s]].filter(x=>x[2]&&R(x[2].id));
   return rows.map(([k,lbl,x])=>{const r=R(x.id),mm=macros(r);const nm=x.left?t('leftoversOf',{r:rn(r)}):rn(r);
-    return `<button class="row" data-open="${esc(r.id)}"><span class="lbl">${t(lbl)}</span><span class="nm">${esc(nm)}</span><span class="mc">${mm.kcal} ${t('kcal')}<br>${mm.p} g</span></button>`}).join('')}
+    return `<button class="row" data-open="${esc(r.id)}"${date?` data-slot="${ymd(date)}|${k}"`:''}><span class="lbl">${t(lbl)}</span><span class="nm">${esc(nm)}</span><span class="mc">${mm.kcal} ${t('kcal')}<br>${mm.p} g</span></button>`}).join('')}
 function proteinHtml(tot){const tg=proteinTarget();if(!tg)return `<div class="totals"><span>${t('dayTotal')}</span><span>${tot.kcal} ${t('kcal')} · ${tot.p} g</span></div><p class="small" style="margin-top:6px">${t('noTarget')}</p>`;
   const pct=Math.min(100,Math.round(tot.p/tg*100));return `<div class="totals"><span>${t('dayTotal')}</span><span>${tot.kcal} ${t('kcal')}</span></div>
   <div class="bar${pct<90?' low':''}" role="img" aria-label="${tot.p} / ${tg} g ${t('protein')}"><i style="width:${pct}%"></i></div><p class="small num">${tot.p} g ${t('protein')} · ${t('target',{n:tg})}</p>`}
-function workoutHtml(date){if(!S.setup.trainDays.includes(dowOf(date)))return '';
+function workoutHtml(date){if(!session(date))return '';
   if(S.program==='own')return `<div class="glass"><h3>${t('workout')}</h3><p class="mute">${t('ownProg')}</p><p class="small">${t('progSoon')}</p></div>`;
-  const x=sessionOf(date);return `<div class="glass"><details class="fold" style="border:0;margin:0"><summary>${t('workout')} · ${t('ab',{x})}</summary><p class="small">${t('warm')}</p><ul class="ex">${WORKOUTS[x].map(e=>`<li><span>${esc(lang==='fr'?e[1]:e[0])}</span><span class="num mute">${esc(lang==='fr'?e[2].replace('side','côté'):e[2])}</span></li>`).join('')}</ul></details></div>`}
+  const x=sessionOf(date);return `<div class="glass"><details class="fold" style="border:0;margin:0"><summary>${t('workout')} · ${t('ab',{x})}</summary><p class="small">${t('warm')}</p>${exHtml(x,false)}</details></div>`}
 
 function vToday(){const now=NOW(),ev=dayEvents(now),nm=now.getHours()*60+now.getMinutes();const nx=ev.find(e=>e.t>=nm-10);
   const m=dayMeals(now);
@@ -527,7 +574,7 @@ function vToday(){const now=NOW(),ev=dayEvents(now),nm=now.getHours()*60+now.get
   <div class="glass"><p class="kicker">${esc(t('next'))}</p>${nx?`<div class="next"><span class="when">${fmtT(nx.t)}</span><span class="what">${esc(nx.txt)}${nx.sub?`<span class="sub small" style="display:block">${esc(nx.sub)}</span>`:''}</span></div>`:`<p class="what">${t('nothingLeft')}</p>`}</div>
   <div class="glass"><h2>${esc(t('planFor',{day:dayName(dowOf(now))}))}</h2>${tlHtml(ev,now)}</div>
   ${workoutHtml(now)}
-  <div class="glass">${mealsHtml(m)}<div style="margin-top:10px">${proteinHtml(dayMacros(m))}</div></div>
+  <div class="glass">${mealsHtml(m,now)}<div style="margin-top:10px">${proteinHtml(dayMacros(m))}</div></div>
   ${dowOf(now)===S.setup.prepDay?prepHtml(now):''}`}
 
 function weekNudge(mon){const tg=proteinTarget();if(!tg)return '';const wm=weekMeals(mon),avg=Math.round(wm.reduce((a,m)=>a+dayMacros(m).p,0)/7);
@@ -540,12 +587,54 @@ function prepHtml(date){const {tasks,min}=prepTasks(date);const list=shoppingLis
 function vWeek(){const mon=addDays(monday(NOW()),7*weekOff),wm=weekMeals(mon),today=ymd(NOW());
   let h=`<div class="chips" role="group"><button class="chip" data-wk="0" aria-pressed="${weekOff===0}">${t('thisWeek')}</button><button class="chip" data-wk="1" aria-pressed="${weekOff===1}">${t('nextWeek')}</button></div>${weekNudge(mon)}`;
   for(let d=0;d<7;d++){const date=addDays(mon,d),m=wm[d],r=R(m.d.id),isT=ymd(date)===today,open=openDay===ymd(date),s=S.setup;
-    const ev=open?dayEvents(date):null,trainE=s.trainDays.includes(d)?dayEvents(date).find(e=>e.k==='w'):null;
+    const ev=open?dayEvents(date):null,trainE=session(date)?dayEvents(date).find(e=>e.k==='w'):null;
     h+=`<div class="glass day${open?' open':''}"><button class="dayh" data-day="${ymd(date)}" aria-expanded="${open}"><b>${esc(dayName(d))}</b>${isT?`<span class="tag today">${t('today')}</span>`:''}<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="tags">${trainE?`<span class="tag">🏋️ ${fmtT(trainE.t)}</span>`:''}<span class="tag">🍽️ ${esc(m.d.left?t('leftoversOf',{r:rn(r)}):rn(r))}</span>${d===s.prepDay?`<span class="tag">🧺 ${t('prepDay')}</span>`:''}</div>
-    ${open?`<div class="daybody">${tlHtml(ev,date)}<div style="margin-top:8px">${mealsHtml(m)}</div>${proteinHtml(dayMacros(m))}${m.d.left?'':`<button class="btn sec" data-swap="${d}" style="margin-top:10px">↻ ${t('swap')}</button>`}</div>`:''}</div>`}
+    ${open?`<div class="daybody">${tlHtml(ev,date)}<div style="margin-top:8px">${mealsHtml(m,date)}</div>${proteinHtml(dayMacros(m))}${m.d.left?'':`<button class="btn sec" data-swap="${d}" style="margin-top:10px">↻ ${t('swap')}</button>`}</div>`:''}</div>`}
   const pd=addDays(mon,S.setup.prepDay);h+=prepHtml(pd);
   $('v-week').innerHTML=h}
+
+/* ---------- workouts ---------- */
+let woOff=0,woEdit=null;
+const woTime=date=>dayEvents(date).find(e=>e.k==='w')?.t;
+const woWhere=()=>t(atGym()?'woAtGym':'woAtHome');
+const woName=date=>S.program==='own'?t('workout'):t('ab',{x:sessionOf(date)});
+function vWorkouts(){const now=NOW(),today=ymd(now),W=+S.setup.trainLen||45;
+  // next workout: today's if not done yet, else the next one within two weeks
+  let nx=null;for(let i=0;i<14&&!nx;i++){const d=addDays(now,i),ses=session(d);if(ses&&!ses.done)nx=d}
+  let h='';
+  if(nx){const tm=woTime(nx),isT=ymd(nx)===today,x=sessionOf(nx);
+    h+=`<div class="glass"><p class="kicker">${t('nextWo')}</p><div class="next"><span class="when">${fmtT(tm)}</span><span class="what">${esc(isT?t('woToday'):dayName(dowOf(nx)))}<span class="sub small" style="display:block">${esc(t('woSess',{x:woName(nx),len:W,where:woWhere()}))}</span></span></div>
+    ${S.program==='own'?`<p class="mute" style="margin-top:10px">${t('ownProg')}</p>`:`<p class="small" style="margin-top:10px">${t('warm')}</p>${exHtml(x,true)}`}
+    <div class="actions">${ymd(nx)<=today?`<button class="btn" data-wodone="${ymd(nx)}">${t('woDone')}</button>`:''}<button class="btn sec" data-womove="${ymd(nx)}">${t('woMove')}</button></div></div>`}
+  else h+=`<div class="glass"><p>${t('noWo')}</p></div>`;
+  // this week or next week, every workout with its time; tap one to move it, skip it or put it back
+  const mon=addDays(monday(now),7*woOff);let n=0,tot=0,rows='';
+  for(let d=0;d<7;d++){const date=addDays(mon,d),k=ymd(date),ses=session(date),o=S.wo[k]||{};
+    if(ses){tot++;if(ses.done)n++;
+      rows+=`<button class="sess" data-womove="${k}"><span class="d"><b>${esc(dayName(d))}${k===today?` <span class="tag today">${t('today')}</span>`:''}</b><small>${fmtT(woTime(date))} · ${esc(woName(date))}</small></span>${ses.done?`<span class="ok">✓</span>`:''}</button>`}
+    else if(o.skip)rows+=`<button class="sess skip" data-woback="${k}"><span class="d"><b>${esc(dayName(d))}</b><small>${t('woSkipped')}</small></span><span class="link">${t('woBack')}</span></button>`}
+  h+=`<div class="glass"><h2>${t('woList')}</h2><div class="chips" role="group"><button class="chip" data-woff="0" aria-pressed="${woOff===0}">${t('thisWeek')}</button><button class="chip" data-woff="1" aria-pressed="${woOff===1}">${t('nextWeek')}</button></div>
+    ${rows}${tot&&woOff===0?`<p class="small" style="margin-top:8px">${t('woCount',{n,t:tot})}</p>`:''}<p class="small">${t('woAdjust')}</p></div>`;
+  h+=`<div class="glass"><h2>${t('program')}</h2><div class="chips" role="group"><button class="chip" data-prog="ab" aria-pressed="${S.program==='ab'}">${t('progAB')}</button><button class="chip" data-prog="own" aria-pressed="${S.program==='own'}">${t('progOwn')}</button></div><p class="small">${t('progSoon')}</p></div>`;
+  if(S.program!=='own')h+=`<div class="glass">${['A','B'].map(x=>`<details class="fold"><summary>${t('ab',{x})}</summary>${exHtml(x,true)}</details>`).join('')}</div>`;
+  $('v-workouts').innerHTML=h}
+/* the move sheet: another day this week, an optional time, or skip */
+function openMove(k){const ses=session(fromKey(k));woEdit={k,day:k,at:ses?.at!=null?S.wo[k].at:''};drawMove();showSheet($('woSheet'))}
+function drawMove(){const {k,day,at}=woEdit,mon=monday(fromKey(k));
+  $('woIn').innerHTML=`<div class="sheeth"><h2 id="woH">${t('woMoveH')}</h2><button class="ib" data-close aria-label="${t('close')}">✕</button></div>
+  <label class="f">${t('woDay')}</label><div class="chips days" role="group">${[0,1,2,3,4,5,6].map(d=>{const dk=ymd(addDays(mon,d)),busy=dk!==k&&!!session(addDays(mon,d));
+    return `<button class="chip" data-wday="${dk}" aria-pressed="${dk===day}"${busy?` disabled aria-label="${esc(dayName(d)+', '+t('woTaken'))}"`:` aria-label="${esc(dayName(d))}"`}>${esc(dayName(d,'short'))}</button>`}).join('')}</div>
+  <label class="f" for="woAt" style="margin-top:12px">${t('woTime')}</label><input type="time" id="woAt" value="${esc(at)}"><p class="small">${t('woTimeHint')}</p>
+  <div class="actions"><button class="btn sec" id="woSkip">${t('woSkip')}</button><button class="btn" id="woSave">${t('woSave')}</button></div>`;
+  $('woAt').onchange=e=>{woEdit.at=e.target.value}}
+const regular=k=>S.setup.trainDays.includes(dowOf(fromKey(k)));
+function moveWorkout(k,to,at){const o=S.wo[k]||{};
+  if(to===k){const n={...o};delete n.at;if(at)n.at=at;if(regular(k)&&!n.at&&!n.done&&!n.add)delete S.wo[k];else S.wo[k]=n}
+  else{if(regular(k))S.wo[k]={skip:true};else delete S.wo[k];
+    S.wo[to]=regular(to)?(at?{at}:{}):{add:true,...(at?{at}:{})};if(!Object.keys(S.wo[to]).length)delete S.wo[to]}
+  replan(fromKey(k<to?k:to));save()}
+function skipWorkout(k){if(regular(k))S.wo[k]={skip:true};else delete S.wo[k];replan(fromKey(k));save()}
 
 const FILTERS=[['all','all'],['workout-night','fWorkout'],['quick','fQuick'],['prep-ahead','fPrep'],['breakfast','fBreakfast'],['mine','fMine']];
 function vRecipes(){
@@ -588,7 +677,6 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
      <select data-when="${i}" aria-label="${esc(t('suppWhen'))}">${['morning','meal','pre','post','bed'].map(w=>`<option value="${w}"${sp.when===w?' selected':''}>${t({morning:'wMorning',meal:'wMeal',pre:'wPre',post:'wPost',bed:'wBed'}[w])}</option>`).join('')}</select>
      ${k?`<p class="small" style="margin:0">${esc(SUPP_INFO[k][lang])}</p>`:''}</div>`}).join('')}
    <p class="small" style="margin-top:10px">⚕️ ${t('suppDoc')}</p></div>
-  <div class="glass"><h2>${t('program')}</h2><div class="chips" role="group"><button class="chip" data-prog="ab" aria-pressed="${S.program==='ab'}">${t('progAB')}</button><button class="chip" data-prog="own" aria-pressed="${S.program==='own'}">${t('progOwn')}</button></div><p class="small">${t('progSoon')}</p></div>
   <div class="glass"><h2>${t('privacy')}</h2><p>${t('privacyText')}</p><button class="btn sec erase" id="eraseBtn">${t('erase')}</button></div>`;
   $('goalWords').onchange=e=>{S.goal.words=e.target.value.slice(0,200);save()};
   $('saveBody').onclick=()=>{const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return Number.isFinite(v)&&v>0?v:null};
@@ -601,7 +689,7 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
     try{localStorage.removeItem(KEY)}catch{}S=clone(DEF);indexFoods();MC.clear();toast(t('erased'));tab='today';render();openSetup()}}
 
 /* ---------- recipe sheet ---------- */
-function openRecipe(id){const r=R(id);if(!r)return;const m=macros(r);
+function openRecipe(id,slot){const r=R(id);if(!r)return;const m=macros(r);
   $('recipeIn').innerHTML=`<div class="sheeth"><h2 id="recipeH">${esc(rn(r))}</h2><button class="ib" data-close aria-label="${t('close')}">✕</button></div>
   <p class="meta">${t('serves',{n:r.serves||1})} · ${t('handsOn',{n:r.on||0})}${r.off?' · '+t('handsOff',{n:r.off}):''}</p>
   <p class="num"><b>${mtxt(m)}</b> ${t('perPortion')} · ${m.c} g carbs · ${m.f} g ${lang==='fr'?'lipides':'fat'}</p>
@@ -611,6 +699,7 @@ function openRecipe(id){const r=R(id);if(!r)return;const m=macros(r);
   <h3>${t('steps')}</h3><ol class="steps">${stepsOf(r).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
   <p class="small">${t('macroSrc')}</p>
   ${r.mine?`<button class="btn sec erase" data-del="${esc(r.id)}">${t('delete')}</button>`:''}`;
+  if(slot){$('recipeIn').querySelector('.sheeth').insertAdjacentHTML('afterend',choicesHtml(slot,id))}
   showSheet($('recipeSheet'))}
 
 /* ---------- import: paste text or JSON (e.g. from ChatGPT) ---------- */
@@ -735,17 +824,25 @@ let toastT;function toast(msg){$('toastTxt').textContent=msg;$('toast').hidden=f
 /* ---------- one listener for everything tappable ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
   if(ds.tab){tab=ds.tab;render();scrollTo({top:0});return}
-  if(ds.open){openRecipe(ds.open);return}
+  if(ds.open){openRecipe(ds.open,ds.slot);return}
+  if(ds.pick){const i=ds.pick.lastIndexOf('|');changeMeal(ds.pick.slice(0,i),ds.pick.slice(i+1));closeSheets();render();toast(t('changed'));return}
   if(ds.del){S.mine=S.mine.filter(r=>r.id!==ds.del);for(const k in S.plans)if(S.plans[k].d.includes(ds.del)||S.plans[k].b===ds.del)delete S.plans[k];save();closeSheets();render();toast(t('deleted'));return}
   if(ds.wk!=null){weekOff=+ds.wk;openDay=null;render();return}
   if(ds.day){openDay=openDay===ds.day?null:ds.day;render();return}
   if(ds.swap!=null){const mon=addDays(monday(NOW()),7*weekOff),p=weekPlan(mon),d=+ds.swap;const old=p.d[d];const rand=rng(Date.now());let tries=0;
-    do{p.d[d]=pickDinner(d,p.d.filter((x,i)=>i!==d),rand)}while(p.d[d]===old&&++tries<8);p._swap=false;fillWeek(p,d+1,rand);save();render();return}
+    do{p.d[d]=pickDinner(addDays(mon,d),p.d.filter((x,i)=>i!==d),rand)}while(p.d[d]===old&&++tries<8);p._swap=false;fillWeek(p,d+1,rand,mon);save();render();return}
   if(ds.f){rFilter=ds.f;render();return}
   if(ds.people){S.setup.people=+ds.people;save();render();return}
   if(ds.goal){S.goal.type=ds.goal;save();render();return}
   if(ds.unit){S.body.unit=ds.unit;save();render();return}
   if(ds.prog){S.program=ds.prog;save();render();return}
+  if(ds.woff!=null){woOff=+ds.woff;render();return}
+  if(ds.wodone){const k=ds.wodone;S.wo[k]={...(S.wo[k]||{}),done:true};save();render();toast(t('woDoneMsg'));return}
+  if(ds.womove){openMove(ds.womove);return}
+  if(ds.wday){woEdit.at=$('woAt').value;woEdit.day=ds.wday;drawMove();return}
+  if(ds.woback){delete S.wo[ds.woback];replan(fromKey(ds.woback));save();render();toast(t('woReplanned'));return}
+  if(b.id==='woSave'){moveWorkout(woEdit.k,woEdit.day,$('woAt').value);closeSheets();render();toast(t('woReplanned'));return}
+  if(b.id==='woSkip'){skipWorkout(woEdit.k);closeSheets();render();toast(t('woReplanned'));return}
   if(ds.qs){const q=QUICK_SUPPS.find(x=>x[0]===ds.qs);S.supps.push({name:lang==='fr'?q[2]:q[1],when:SUPP_INFO[q[0]].w});save();render();return}
   if(ds.rm!=null){S.supps.splice(+ds.rm,1);save();render();return}
   if(b.id==='addSnacks'){const p=weekPlan(addDays(monday(NOW()),7*weekOff));p.s=p.s.map(()=>true);save();render();return}
