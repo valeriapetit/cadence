@@ -1,0 +1,121 @@
+// Cadence checks: run with  npm test  (needs Playwright's Chromium).
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { chromium, devices } from 'playwright';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const TYPES = { js: 'text/javascript', svg: 'image/svg+xml', html: 'text/html; charset=utf-8', png: 'image/png', webmanifest: 'application/json' };
+let server, base, browser;
+before(async () => {
+  server = http.createServer(async (req, res) => {
+    const p = req.url.split('?')[0], f = p === '/' ? 'index.html' : p.slice(1);
+    try { res.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'text/plain' }).end(await readFile(ROOT + f)); } catch { res.writeHead(404).end(); }
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  base = `http://127.0.0.1:${server.address().port}/`;
+  // on a machine whose Chromium doesn't match this Playwright version, set PW_CHROMIUM to its path
+  browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+/* a phone that already finished setup, on Monday 15:00, with a sheet-pan dinner planned for Monday */
+async function phone({ now = '2026-12-14T15:00', state } = {}) {
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], locale: 'en-CA' });
+  const page = await ctx.newPage();
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.route('**/*', r => r.request().url().startsWith(base) ? r.continue() : r.abort());
+  const s = state !== undefined ? state : { lang: 'en', setup: { done: true, chrono: 'morning', workDays: [0, 1, 2, 3, 4], leave: '08:00', home: '18:00', trainDays: [0, 2, 4], trainWhen: 'after', trainLen: 45, prepDay: 6, people: 1 },
+    plans: { '2026-12-14': { d: ['sheet-pan-chicken', 'shrimp-stirfry', 'tofu-tray', 'burrito-bowl', 'sheet-pan-salmon', 'chicken-pasta', 'lentil-dal'], b: 'overnight-oats', s: [true, false, true, false, true, false, false] } } };
+  await page.addInitScript(([n, st]) => { window.__cadenceNow = n; if (st && !localStorage.getItem('cadence.v1')) localStorage.setItem('cadence.v1', JSON.stringify(st)); }, [now, s]);
+  await page.goto(base);
+  return { ctx, page, errors };
+}
+
+test('first visit opens the 4-step setup, and Next ×4 plans the week', async () => {
+  const { ctx, page, errors } = await phone({ state: null });
+  await page.evaluate(() => localStorage.clear()); await page.reload();
+  assert.ok(await page.locator('#setup[open]').count());
+  for (let i = 0; i < 4; i++) await page.click('#sNext');
+  assert.equal(await page.locator('#setup[open]').count(), 0);
+  assert.equal(await page.locator('#v-week .day').count(), 7);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('workout night: start the sheet pan at 6:10, train, eat at 7:15', async () => {
+  const { ctx, page, errors } = await phone();
+  const tl = await page.locator('#v-today .tl').innerText();
+  assert.match(tl, /6:10 p\.m\.\s+🔥\s+Start Sheet-pan chicken/);
+  assert.match(tl, /6:20 p\.m\.\s+🏋️\s+Train · 45 min/);
+  assert.match(tl, /7:15 p\.m\.\s+🍽️\s+Eat: Sheet-pan chicken/);
+  // leftovers of Monday's dinner are Tuesday's lunch
+  await page.click('#tab-week'); await page.click('[data-day="2026-12-15"]');
+  assert.match(await page.locator('#v-week .daybody').innerText(), /Leftovers: Sheet-pan chicken/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('HIG: every visible button, chip, menu and link is at least 44 px tall, on every tab', async () => {
+  const { ctx, page } = await phone();
+  for (const tab of ['today', 'week', 'recipes', 'me']) {
+    await page.click(`#tab-${tab}`);
+    const small = await page.evaluate(() => [...document.querySelectorAll('button,select,summary,.chip,a.link,input')]
+      .filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && !e.closest('dialog:not([open])'); })
+      .map(e => ({ what: e.id || e.className || e.tagName, h: Math.round(e.getBoundingClientRect().height) })).filter(x => x.h < 44));
+    assert.deepEqual(small, [], tab);
+  }
+  await ctx.close();
+});
+
+test('import: a pasted text recipe is read, macros estimated, unknown ingredients listed', async () => {
+  const { ctx, page } = await phone();
+  await page.click('#tab-recipes'); await page.click('#importOpen');
+  await page.fill('#impTxt', 'Garlic chicken\nServes 3\nPrep time: 10 min\nCook time: 25 min\nIngredients\n- 700 g chicken breast\n- 2 tbsp butter\n- 1 cup rice\n- 1 bunch asparagus\n- salt\nSteps\n1. Bake.');
+  await page.click('#impRead');
+  const out = await page.locator('#impOut').innerText();
+  assert.match(out, /Makes 3 portions · 10 min hands-on · 25 min on its own/);
+  assert.match(out, /Not counted in the macros: 1 bunch asparagus/);
+  await page.click('#impSave');
+  assert.match(await page.locator('#v-recipes').innerText(), /Garlic chicken/);
+  await ctx.close();
+});
+
+test('import: ChatGPT JSON', async () => {
+  const { ctx, page } = await phone();
+  await page.click('#tab-recipes'); await page.click('#importOpen');
+  await page.fill('#impTxt', JSON.stringify({ recipes: [{ name: 'Salmon bowl', kind: 'dinner', serves: 2, handsOn: 10, handsOff: 20, method: 'oven', ingredients: [{ text: '300 g salmon', grams: 300 }, { text: '150 g rice', grams: 150 }, { text: 'salt', grams: 0 }], steps: ['Bake.'] }] }));
+  await page.click('#impRead');
+  const out = await page.locator('#impOut').innerText();
+  assert.match(out, /586 kcal · 35 g protein per portion/);
+  assert.doesNotMatch(out, /Not counted/);
+  await ctx.close();
+});
+
+test('protein: a target from the weight, and a gentle nudge when the week is low', async () => {
+  const { ctx, page } = await phone();
+  await page.click('#tab-me'); await page.fill('#wIn', '90'); await page.fill('#hIn', '170'); await page.click('#saveBody');
+  assert.match(await page.locator('#v-me').innerText(), /BMI/);
+  await page.click('#tab-week');
+  assert.match(await page.locator('#v-week').innerText(), /under your 144 g target/);
+  await ctx.close();
+});
+
+test('erase: two taps remove everything on the phone', async () => {
+  const { ctx, page } = await phone();
+  await page.click('#tab-me'); await page.click('[data-qs=creatine]');
+  await page.click('#eraseBtn'); await page.click('#eraseBtn');
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cadence.v1') || 'null')?.supps?.length || 0), 0);
+  assert.ok(await page.locator('#setup[open]').count());
+  await ctx.close();
+});
+
+test('French: one tap switches every word', async () => {
+  const { ctx, page } = await phone();
+  await page.click('#langBtn');
+  const tl = await page.locator('#v-today .tl').innerText();
+  assert.match(tl, /18 h 10/); assert.match(tl, /Lance Plaque de poulet/);
+  await ctx.close();
+});

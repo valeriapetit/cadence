@@ -1,0 +1,20 @@
+name: Bug report
+description: Something in Cadence is broken or wrong
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping make Cadence better! Reports here are public, so please leave out your weight, health details and other personal information.
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Cadence version
+      description: Filled in by the app (shown at the bottom of the page).

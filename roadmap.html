@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cadence · Roadmap</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--bg:#f7f3ec;--card:rgba(255,255,255,.62);--ink:#1d2422;--mute:#56615b;--line:rgba(29,36,34,.12);--primary:#b23a1f;--accent-soft:#f6e3da;--rim:inset 0 1px 0 rgba(255,255,255,.85);--glass:blur(26px) saturate(185%)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121413;--card:rgba(30,33,32,.62);--ink:#f2efe8;--mute:rgba(242,239,232,.68);--line:rgba(255,255,255,.13);--primary:#ff8f6b;--accent-soft:rgba(255,143,107,.14);--rim:inset 0 1px 0 rgba(255,255,255,.28)}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(45% 30% at 90% 6%,rgba(255,122,89,.2),transparent 70%),var(--bg);color:var(--ink);font:16px/1.45 -apple-system,'SF Pro Text',system-ui,'Segoe UI',Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+h1{font:800 28px/1.1 -apple-system,'SF Pro Display',system-ui,sans-serif;letter-spacing:-.025em;margin:8px 0 4px}
+h2{font:700 20px/1.2 -apple-system,'SF Pro Display',system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.card{background:var(--card);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);box-shadow:var(--rim);border:1px solid var(--line);border-radius:24px;padding:16px;margin:0 0 12px}
+.tag{display:inline-block;font:600 12px system-ui,sans-serif;background:var(--accent-soft);border-radius:999px;padding:3px 10px;margin:0 0 8px}
+.mute{color:var(--mute)}p{margin:0 0 8px}ul{margin:0;padding-left:20px}li{margin:0 0 6px}
+a.back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+.lang{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:var(--accent-soft);color:var(--ink);font:500 15px system-ui,sans-serif;float:right;cursor:pointer}
+[lang-show]{display:none}html[lang=en] [lang-show=en],html[lang=fr] [lang-show=fr]{display:block}
+@media (prefers-reduced-transparency:reduce){.card{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<button class="lang" id="lang">FR</button>
+<a class="back" href="./">← Cadence</a>
+<div lang-show="en">
+<h1>Roadmap</h1><p class="mute">What's next for Cadence. Want something here sooner? Tell me with "Found a bug? Have an idea?" in the app.</p>
+<div class="card"><span class="tag">Now · alpha</span><h2>A week that runs itself</h2><ul><li>Setup in four taps; a weekly plan timed to your routine</li><li>Recipes with hands-on and hands-off time, prep-ahead and estimated macros</li><li>Daily totals from the plan, a gentle protein nudge</li><li>Goals, body numbers and supplements, kept only on your phone</li></ul></div>
+<div class="card"><span class="tag">Coming soon</span><h2>Vacation mode</h2><p>Pick how much of a break you want: <b>light</b> (keep training, eat out freely), <b>half</b> (two short workouts, one protein focus a day) or <b>full</b> (rest, nothing planned). Shortcuts for when you're out: the best fast-food swaps for protein, and quick hotel-room workouts.</p></div>
+<div class="card"><span class="tag">Coming soon</span><h2>Your own workout program</h2><p>Add the program you already follow (days, exercises, sets and reps) and see the right session at the right time, instead of the simple A/B plan.</p></div>
+<div class="card"><span class="tag">Later</span><h2>More</h2><ul><li>Scan uploads (body scans), read on your phone only</li><li>Save a copy of your data to a file, and bring it to a new phone</li><li>Nutrient values checked line by line against the Canadian Nutrient File</li><li>Reminders on the lock screen</li></ul></div>
+</div>
+<div lang-show="fr">
+<h1>Feuille de route</h1><p class="mute">La suite pour Cadence. Tu veux quelque chose plus tôt ? Dis-le-moi avec « Un bogue ? Une idée ? » dans l'appli.</p>
+<div class="card"><span class="tag">Maintenant · alpha</span><h2>Une semaine qui roule toute seule</h2><ul><li>Configuration en quatre choix ; un plan de la semaine calé sur ta routine</li><li>Recettes avec temps de préparation et temps sans toi, préparation d'avance et macros estimées</li><li>Totaux du jour tirés du plan, un petit rappel pour les protéines</li><li>Objectifs, mesures et suppléments, gardés seulement sur ton téléphone</li></ul></div>
+<div class="card"><span class="tag">Bientôt</span><h2>Mode vacances</h2><p>Choisis ta pause : <b>légère</b> (tu t'entraînes, tu manges au resto librement), <b>à moitié</b> (deux courtes séances, un repas riche en protéines par jour) ou <b>complète</b> (repos, rien de prévu). Des raccourcis quand tu es dehors : les meilleurs choix de restauration rapide pour les protéines, et des entraînements rapides à l'hôtel.</p></div>
+<div class="card"><span class="tag">Bientôt</span><h2>Ton propre programme d'entraînement</h2><p>Ajoute le programme que tu suis déjà (jours, exercices, séries et répétitions) et vois la bonne séance au bon moment, au lieu du plan A/B simple.</p></div>
+<div class="card"><span class="tag">Plus tard</span><h2>Et plus</h2><ul><li>Téléversement de scans corporels, lus seulement sur ton téléphone</li><li>Enregistrer une copie de tes données dans un fichier, pour un nouveau téléphone</li><li>Valeurs nutritives vérifiées une à une avec le Fichier canadien sur les éléments nutritifs</li><li>Rappels sur l'écran verrouillé</li></ul></div>
+</div>
+</div>
+<script>
+let s={};try{s=JSON.parse(localStorage.getItem('cadence.v1')||'{}')}catch{}
+let lang=s.lang||(/^fr/i.test(navigator.language||'')?'fr':'en');
+const draw=()=>{document.documentElement.lang=lang;document.getElementById('lang').textContent=lang==='fr'?'EN':'FR';document.title='Cadence · '+(lang==='fr'?'Feuille de route':'Roadmap')};
+document.getElementById('lang').onclick=()=>{lang=lang==='fr'?'en':'fr';draw()};draw();
+</script>
+</body>
+</html>
