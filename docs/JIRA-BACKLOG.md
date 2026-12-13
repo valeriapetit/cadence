@@ -1,6 +1,7 @@
 # Cadence: first Jira backlog
 
-To load into the **Cadence** space (key `CAD`) on VP Personal Roadmap, once it exists.
+Loaded into the **Cadence** space (key `CAD`) on VP Personal Roadmap on Dec 13, 2026 as CAD-1 to CAD-14
+(rows 1 and 2 merged into CAD-1 "Turn on GitHub Pages": the repo is public and the space exists).
 Labels are the shared ones from `LABELS.md`.
 
 | # | Type | Summary | Labels |
