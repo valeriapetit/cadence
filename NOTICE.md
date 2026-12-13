@@ -2,7 +2,7 @@
 
 **Cadence was created by Valeria Petit**: the original idea (a private, ad-free weekly plan of meals and workouts timed to
 your routine), its
-design and its code. https://github.com/valeriapetit/cadence-beta
+design and its code. https://github.com/valeriapetit/cadence
 
 ## What the license requires (binding)
 Cadence is released under the [MIT License](LICENSE). If you copy, fork or redistribute
@@ -15,7 +15,7 @@ obligations. I'd be grateful if you honour them:
 
 1. **Credit me where people can see it.** In your app's footer or About screen, for
    example: *"Based on Cadence by Valeria Petit"*, linking to
-   https://github.com/valeriapetit/cadence-beta. The in-app line ("original idea, design and
+   https://github.com/valeriapetit/cadence. The in-app line ("original idea, design and
    code by Valeria Petit") is an easy way to do this: please keep it.
 2. **If your fork asks for tips or donations, consider sharing a part with me**, for
    example 10%, through the tip jar in the original Cadence app. Even a little helps

@@ -3,7 +3,7 @@
 **Your week of meals and workouts, timed to your routine.** A personal trainer and home cook in your pocket, for very busy people.
 Free, ad-free, private, and built only on open-source tools and open data.
 
-👉 **Try it:** https://valeriapetit.github.io/cadence-beta/ (open on your phone; add it to your home screen)
+👉 **Try it:** https://valeriapetit.github.io/cadence/ (open on your phone; add it to your home screen)
 
 > ⚠️ **Alpha prototype.** Things will break, macros are estimates, and nothing here is medical advice.
 > Found a bug or have an idea? Use **"Found a bug? Have an idea?"** at the bottom of the app, or open an [issue](../../issues/new/choose).

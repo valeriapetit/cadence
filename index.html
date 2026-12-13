@@ -172,7 +172,7 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
   </main>
   <footer>
     <p class="small" data-t="alphaNote">We're in alpha. Cadence works, but it's still very much in early testing: expect rough edges, and please tell me when something's off.</p>
-    <p><a class="link" id="bugLink" href="https://github.com/valeriapetit/cadence-beta/issues/new/choose" target="_blank" rel="noopener" data-t="bug">Found a bug? Have an idea?</a> · <a class="link" href="roadmap.html" data-t="roadmap">Roadmap</a></p>
+    <p><a class="link" id="bugLink" href="https://github.com/valeriapetit/cadence/issues/new/choose" target="_blank" rel="noopener" data-t="bug">Found a bug? Have an idea?</a> · <a class="link" href="roadmap.html" data-t="roadmap">Roadmap</a></p>
     <p class="small"><span>Cadence</span> <span id="verNum" class="num"></span> · <span data-t="byline">original idea, design and code by Valeria Petit</span></p>
   </footer>
 </div>
@@ -216,7 +216,7 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
 'use strict';
 /* Version: "alpha 0.N", N goes up by one with every release that goes live. Shown at the bottom and in bug reports. */
 const APP_VERSION='alpha 0.1';
-const REPO='valeriapetit/cadence-beta';
+const REPO='valeriapetit/cadence';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`]/g,"'");
