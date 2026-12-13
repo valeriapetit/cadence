@@ -21,3 +21,14 @@ Labels are the shared ones from `LABELS.md`.
 | 13 | Story | Shifts that change from day to day (different leave and home times per day) | feature |
 | 14 | Story | Lock-screen reminders ("start the sheet pan now") | feature |
 | 15 | Story | Mark a workout done and track lifts over time (only if it stays one tap) | feature |
+
+## Updates
+
+- **Dec 13, 2026:** CAD-1 done. The app is live at https://valeriapetit.github.io/cadence/ (Pages had been switched on but never built; fixed with Settings → Pages → Deploy from a branch → main, / root).
+- **Dec 13, 2026:** added three stories:
+
+| Key | Priority | Type | Summary | Labels |
+|---|---|---|---|---|
+| CAD-15 | Highest | Story | Workouts tab: see your sessions, and the week adjusts around them | feature |
+| CAD-16 | High | Story | Diet options and allergens: never planned, at all cost | feature, privacy |
+| CAD-17 | High | Story | Food quiz: "never" or "from time to time", and the plan adjusts or offers a swap | feature |
