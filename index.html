@@ -16,6 +16,7 @@
 <meta property="og:title" content="Cadence">
 <meta property="og:description" content="Your week of meals and workouts, timed to your routine. Free, ad-free, private.">
 <title>Cadence</title>
+<meta name="claude:search" content="Cadence, a free phone app that plans a week of meals and workouts around a busy routine. Four-tap setup, a daily timeline (start a hands-off dish, train, eat when it is ready), prep-day lists, recipes with estimated macros and a protein nudge. Frosted glass panels on warm paper, French and English.">
 <style>
 /* VOICE: a calm coach and home cook in your pocket: "start the sheet pan at 6:10, train, eat at 7:15"
    IDEA: Liquid Glass (same family as Trajet and Home Sweet Home) over a kitchen-timer dial
@@ -232,7 +233,7 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  next:'Next',nothingLeft:'Nothing left today. Rest well.',planFor:'Plan for {day}',
  breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',snack:'Snack',mainMeal:'Main meal',
  evWake:'Breakfast: {r}',evLunch:'Lunch: {r}',evTrain:'Train · {len} min',evTrainSub:'{name}',evStart:'Start {r}',evStartSub:'{on} min hands-on, then it cooks on its own',
- evEat:'Eat: {r}',evEatReady:'Dinner is ready: {r}',evKeepsWarm:'Ready at {t}; it keeps warm in the oven, turned off',evCookAfter:'Cook {r}',evCookAfterSub:'{n} min',
+ evEat:'Eat: {r}',evEatReady:'Dinner is ready: {r}',evKeepsWarm:'Ready at {t}: turn the oven off, it stays warm',evCookAfter:'Cook {r}',evCookAfterSub:'{n} min',
  evSlow:'Start the slow cooker: {r}',evSlowSub:'{on} min, then it cooks all day',evLeft:'Leftovers: {r}',evLeftSub:'Reheat, 5 min',
  evSnack:'Snack: {r}',evSupp:'{list}',evPrep:'Prep for the week (about {n} min)',evPrepSub:'See the list in Week',evLeave:'Leave',evHome:'Home',
  leftoversOf:'Leftovers: {r}',jar:'{r}',
@@ -250,7 +251,7 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  copyPrompt:'Copy the ChatGPT prompt',promptCopied:'Prompt copied. Paste it in ChatGPT with your recipes.',pasteHere:'Paste your recipe or JSON here',read:'Read it',
  found:'Found {n} recipe(s). Check, then save.',nothingFound:"I couldn't find a recipe in that text. Try with a title on the first line, then Ingredients and Steps.",
  kindQ:'They are for',save:'Save',saved:'Saved ✓ {n} recipe(s) added.',lookup:'Look up the missing ones on Open Food Facts',lookupNote:'Sends only the ingredient names to Open Food Facts (free and open). Nothing about you.',lookupDone:'Found {n} on Open Food Facts.',lookupFail:"Open Food Facts didn't answer. Try again later.",
- routine:'My routine',editRoutine:'Edit my routine',morningP:'Morning person',nightP:'Night person',works:'Works {days}, {leave}–{home}',trains:'Trains {days}, {when}, {len} min',preps:'Preps on {day}',
+ routine:'My routine',editRoutine:'Edit my routine',morningP:'Morning person',nightP:'Night person',works:'Works {days}, {leave}–{home}',trains:'Trains {days}, {when}, {len} min, {where}',preps:'Preps on {day}',
  before:'before work',lunchT:'at lunch',after:'after work',
  goal:'My goal',gStrength:'Get stronger',gMuscle:'Build muscle',gFat:'Lose fat',gMaintain:'Stay as I am',gEnergy:'More energy',goalWords:'In my own words (optional)',
  body:'Body numbers',weight:'Weight',height:'Height',bf:'Body fat % (optional)',waist:'Waist (optional)',addWeight:'Save today’s weight',bmi:'BMI {n}',
@@ -265,7 +266,7 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  language:'Language',
  s1:'Morning or night person?',s1h:'It helps me place workouts on days off and your evening reminders.',
  s2:'When do you work?',s2h:'Shift work? Put your usual shift; a night shift works too.',leaveL:'I leave at',homeL:'I get home at',noWork:'No fixed work days',
- s3:'When do you train?',s3h:'Pick your usual days. You can change them any time.',lenL:'How long',
+ s3:'When do you train?',s3h:'Pick your usual days. You can change them any time.',lenL:'How long',whereL:'Where',wHome:'🏠 At home',wGym:'🏋️ At a gym',gymNote:'At a gym, nothing cooks while you are out (no oven left on): workout nights use the slow cooker, leftovers or a quick dish after.',
  s4:'Prep day and goal',s4h:'On prep day, I show you what to make ahead for the week.',
  nextB:'Next',back:'Back',skip:'Skip, use the defaults',done:'See my week',stepOf:'Step {n} of 4',
  welcome:'Hi! 👋 Four quick taps and your week is planned.',
@@ -279,7 +280,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  next:'Prochaine étape',nothingLeft:"Plus rien aujourd'hui. Repose-toi bien.",planFor:'Plan pour {day}',
  breakfast:'Déjeuner',lunch:'Dîner',dinner:'Souper',snack:'Collation',mainMeal:'Repas principal',
  evWake:'Déjeuner : {r}',evLunch:'Dîner : {r}',evTrain:'Entraînement · {len} min',evTrainSub:'{name}',evStart:'Lance {r}',evStartSub:'{on} min de préparation, puis ça cuit tout seul',
- evEat:'On mange : {r}',evEatReady:'Le souper est prêt : {r}',evKeepsWarm:'Prêt à {t} ; ça reste au chaud dans le four éteint',evCookAfter:'Cuisine {r}',evCookAfterSub:'{n} min',
+ evEat:'On mange : {r}',evEatReady:'Le souper est prêt : {r}',evKeepsWarm:'Prêt à {t} : éteins le four, ça reste au chaud',evCookAfter:'Cuisine {r}',evCookAfterSub:'{n} min',
  evSlow:'Lance la mijoteuse : {r}',evSlowSub:'{on} min, puis ça mijote toute la journée',evLeft:'Restes : {r}',evLeftSub:'Réchauffe, 5 min',
  evSnack:'Collation : {r}',evSupp:'{list}',evPrep:'Préparation de la semaine (environ {n} min)',evPrepSub:'La liste est dans Semaine',evLeave:'Départ',evHome:'Retour',
  leftoversOf:'Restes : {r}',jar:'{r}',
@@ -297,7 +298,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  copyPrompt:'Copier la consigne pour ChatGPT',promptCopied:'Consigne copiée. Colle-la dans ChatGPT avec tes recettes.',pasteHere:'Colle ta recette ou le JSON ici',read:'Lire',
  found:'{n} recette(s) trouvée(s). Vérifie, puis enregistre.',nothingFound:"Je n'ai pas trouvé de recette. Essaie avec un titre sur la première ligne, puis Ingrédients et Étapes.",
  kindQ:'Elles sont pour le',save:'Enregistrer',saved:'Enregistré ✓ {n} recette(s) ajoutée(s).',lookup:'Chercher les manquants dans Open Food Facts',lookupNote:"Envoie seulement le nom des ingrédients à Open Food Facts (gratuit et ouvert). Rien sur toi.",lookupDone:'{n} trouvé(s) dans Open Food Facts.',lookupFail:"Open Food Facts n'a pas répondu. Réessaie plus tard.",
- routine:'Ma routine',editRoutine:'Modifier ma routine',morningP:'Personne du matin',nightP:'Personne du soir',works:'Travaille {days}, {leave}–{home}',trains:"S'entraîne {days}, {when}, {len} min",preps:'Prépare le {day}',
+ routine:'Ma routine',editRoutine:'Modifier ma routine',morningP:'Personne du matin',nightP:'Personne du soir',works:'Travaille {days}, {leave}–{home}',trains:"S'entraîne {days}, {when}, {len} min, {where}",preps:'Prépare le {day}',
  before:'avant le travail',lunchT:'le midi',after:'après le travail',
  goal:'Mon objectif',gStrength:'Devenir plus fort·e',gMuscle:'Prendre du muscle',gFat:'Perdre du gras',gMaintain:'Rester comme je suis',gEnergy:"Plus d'énergie",goalWords:'Dans mes mots (facultatif)',
  body:'Mes mesures',weight:'Poids',height:'Taille',bf:'% de gras (facultatif)',waist:'Tour de taille (facultatif)',addWeight:"Enregistrer le poids d'aujourd'hui",bmi:'IMC {n}',
@@ -312,7 +313,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  language:'Langue',
  s1:'Du matin ou du soir ?',s1h:'Ça m’aide à placer tes entraînements les jours de congé et tes rappels du soir.',
  s2:'Quand travailles-tu ?',s2h:'Horaire de quart ? Mets ton quart habituel ; un quart de nuit, ça marche aussi.',leaveL:'Je pars à',homeL:'Je rentre à',noWork:'Pas de jours fixes',
- s3:"Quand t'entraînes-tu ?",s3h:'Choisis tes jours habituels. Tu peux les changer en tout temps.',lenL:'Durée',
+ s3:"Quand t'entraînes-tu ?",s3h:'Choisis tes jours habituels. Tu peux les changer en tout temps.',lenL:'Durée',whereL:'Où',wHome:'🏠 À la maison',wGym:'🏋️ Au gym',gymNote:'Au gym, rien ne cuit pendant ton absence (pas de four allumé) : les soirs d’entraînement, c’est mijoteuse, restes ou un plat rapide après.',
  s4:'Jour de préparation et objectif',s4h:"Le jour de préparation, je te montre quoi préparer d'avance pour la semaine.",
  nextB:'Suivant',back:'Retour',skip:'Passer, garder les choix par défaut',done:'Voir ma semaine',stepOf:'Étape {n} sur 4',
  welcome:'Salut ! 👋 Quatre petits choix et ta semaine est planifiée.',
@@ -321,7 +322,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
 
 /* ---------- saved on this phone only ---------- */
 const KEY='cadence.v1';
-const DEF={lang:null,setup:{done:false,chrono:'morning',workDays:[0,1,2,3,4],leave:'08:00',home:'18:00',trainDays:[0,2,4],trainWhen:'after',trainLen:45,prepDay:6,people:1},
+const DEF={lang:null,setup:{done:false,chrono:'morning',workDays:[0,1,2,3,4],leave:'08:00',home:'18:00',trainDays:[0,2,4],trainWhen:'after',trainWhere:'home',trainLen:45,prepDay:6,people:1},
   goal:{type:'strength',words:''},body:{unit:'metric',height:null,entries:[],bf:null,waist:null},supps:[],mine:[],foods:[],plans:{},program:'ab'};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.setup){const d=clone(DEF);for(const k in d){if(s[k]!==undefined)d[k]=(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))?{...d[k],...s[k]}:s[k]}return d}}catch{}return clone(DEF)}
@@ -366,7 +367,9 @@ let NOW=()=>new Date();
    a leftovers night), b = breakfast id, s = 7 protein snacks (true/false). Leftovers become the next lunch. */
 function rng(seed){let x=seed>>>0||1;return()=>((x=Math.imul(x^x>>>15,2246822507),x=Math.imul(x^x>>>13,3266489909),(x^=x>>>16)>>>0)/4294967296)}
 const eveningTrain=dow=>{const s=S.setup,work=s.workDays.includes(dow);return s.trainDays.includes(dow)&&(work?s.trainWhen==='after':s.chrono==='night')};
-function dinnerOk(r,dow){if(r.kind!=='dinner')return false;if(eveningTrain(dow))return r.method==='slow-cooker'||(r.off||0)>=20;return true}
+/* at the gym nothing may cook unattended: a slow cooker is made for it, an oven is not */
+const atGym=()=>S.setup.trainWhere==='gym';
+function dinnerOk(r,dow){if(r.kind!=='dinner')return false;if(eveningTrain(dow))return atGym()?(r.method==='slow-cooker'||(r.on||0)+(r.off||0)<=30):(r.method==='slow-cooker'||(r.off||0)>=20);return true}
 function pickDinner(dow,used,rand){const all=allRecipes().filter(r=>dinnerOk(r,dow));let pool=all.filter(r=>!used.includes(r.id));if(!pool.length)pool=all;if(!pool.length)pool=allRecipes().filter(r=>r.kind==='dinner');return pool[Math.floor(rand()*pool.length)]?.id}
 const batchy=r=>r&&(r.serves||1)>=3;
 function fillWeek(p,from,rand){
@@ -453,7 +456,7 @@ function dayEvents(date){
   const lazyDinner=m.d.left||d?.method==='slow-cooker';
   if(train&&trainAt==null){ // training in the evening: start a hands-off dish, train, eat when it's ready
     if(lazyDinner){trainAt=base+10;eat=r5(trainAt+W+15)}
-    else if((d?.off||0)>=20){const st=base+10;add(st,'🔥',t('evStart',{r:rn(d)}),t('evStartSub',{on:d.on}),'d');trainAt=st+d.on;const ready=trainAt+d.off;eat=r5(Math.max(ready,trainAt+W+10));
+    else if(!atGym()&&(d?.off||0)>=20){const st=base+10;add(st,'🔥',t('evStart',{r:rn(d)}),t('evStartSub',{on:d.on}),'d');trainAt=st+d.on;const ready=trainAt+d.off;eat=r5(Math.max(ready,trainAt+W+10));
       if(ready<eat-10)ev[ev.length-1].sub+=' · '+t('evKeepsWarm',{t:fmtT(ready)})}
     else{trainAt=base+10;const ck=trainAt+W+10;if(d)add(ck,'🍳',t('evCookAfter',{r:rn(d)}),t('evCookAfterSub',{n:(d.on||0)+(d.off||0)}),'d');eat=r5(ck+(d?.on||0)+(d?.off||0))}
   }else{
@@ -563,7 +566,7 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
   $('v-me').innerHTML=`
   <div class="glass"><h2>${t('routine')}</h2>
    <p>${t(s.chrono==='morning'?'morningP':'nightP')}<br>${s.workDays.length?t('works',{days:listDays(s.workDays),leave:fmtT(hm(s.leave)),home:fmtT(hm(s.home))}):t('noWork')}<br>
-   ${s.trainDays.length?t('trains',{days:listDays(s.trainDays),when:when(s.trainWhen),len:s.trainLen}):''}<br>${t('preps',{day:dayName(s.prepDay)})}</p>
+   ${s.trainDays.length?t('trains',{days:listDays(s.trainDays),when:when(s.trainWhen),len:s.trainLen,where:t(s.trainWhere==='gym'?'wGym':'wHome').replace(/^\S+ /,'').toLowerCase()}):''}<br>${t('preps',{day:dayName(s.prepDay)})}</p>
    <label class="f">${t('people')}</label><div class="chips" role="group">${[1,2,3,4].map(n=>`<button class="chip" data-people="${n}" aria-pressed="${+s.people===n}">${n}</button>`).join('')}</div>
    <button class="btn sec" id="editRoutine">${t('editRoutine')}</button></div>
   <div class="glass"><h2>${t('goal')}</h2><div class="chips" role="group">${['strength','muscle','fat','maintain','energy'].map(g=>`<button class="chip" data-goal="${g}" aria-pressed="${S.goal.type===g}">${t('g'+g[0].toUpperCase()+g.slice(1))}</button>`).join('')}</div>
@@ -703,7 +706,7 @@ const pressed=(k,v,l)=>`<button class="chip" data-set="${k}" data-v="${v}" aria-
 function drawSetup(){const body=[
   ()=>`<p>${t('welcome')}</p><h2 id="setupH">${t('s1')}</h2><p class="hint">${t('s1h')}</p><div class="chips">${pressed('chrono','morning','☀️ '+t('morningP'))}${pressed('chrono','night','🌙 '+t('nightP'))}</div>`,
   ()=>`<h2 id="setupH">${t('s2')}</h2><p class="hint">${t('s2h')}</p>${dayChips('workDays')}<div class="grid2"><div><label class="f" for="leaveIn">${t('leaveL')}</label><input type="time" id="leaveIn" value="${draft.leave}"></div><div><label class="f" for="homeIn">${t('homeL')}</label><input type="time" id="homeIn" value="${draft.home}"></div></div>`,
-  ()=>`<h2 id="setupH">${t('s3')}</h2><p class="hint">${t('s3h')}</p>${dayChips('trainDays')}<div class="chips">${pressed('trainWhen','before',t('before'))}${pressed('trainWhen','lunch',t('lunchT'))}${pressed('trainWhen','after',t('after'))}</div><label class="f">${t('lenL')}</label><div class="chips">${[30,45,60,75].map(n=>pressed('trainLen',n,n+' min')).join('')}</div>`,
+  ()=>`<h2 id="setupH">${t('s3')}</h2><p class="hint">${t('s3h')}</p>${dayChips('trainDays')}<div class="chips">${pressed('trainWhen','before',t('before'))}${pressed('trainWhen','lunch',t('lunchT'))}${pressed('trainWhen','after',t('after'))}</div><label class="f">${t('lenL')}</label><div class="chips">${[30,45,60,75].map(n=>pressed('trainLen',n,n+' min')).join('')}</div><label class="f">${t('whereL')}</label><div class="chips">${pressed('trainWhere','home',t('wHome'))}${pressed('trainWhere','gym',t('wGym'))}</div>${draft.trainWhere==='gym'?`<p class="hint">${t('gymNote')}</p>`:''}`,
   ()=>`<h2 id="setupH">${t('s4')}</h2><p class="hint">${t('s4h')}</p>${dayChips('prepDay')}<label class="f">${t('goal')}</label><div class="chips">${['strength','muscle','fat','maintain','energy'].map(g=>`<button class="chip" data-g="${g}" aria-pressed="${(draft._goal||S.goal.type)===g}">${t('g'+g[0].toUpperCase()+g.slice(1))}</button>`).join('')}</div>`][step]();
   $('setupIn').innerHTML=`<div class="dots" aria-label="${t('stepOf',{n:step+1})}">${[0,1,2,3].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</div>${body}
   <div class="actions">${step?`<button class="btn sec" id="sBack">${t('back')}</button>`:''}<button class="btn" id="sNext">${step===3?t('done'):t('nextB')}</button></div>

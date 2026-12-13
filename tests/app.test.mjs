@@ -119,3 +119,17 @@ test('French: one tap switches every word', async () => {
   assert.match(tl, /18 h 10/); assert.match(tl, /Lance Plaque de poulet/);
   await ctx.close();
 });
+
+test('gym nights: nothing cooks while you are out', async () => {
+  const st = { lang: 'en', setup: { done: true, chrono: 'morning', workDays: [0, 1, 2, 3, 4], leave: '08:00', home: '18:00', trainDays: [0, 2, 4], trainWhen: 'after', trainWhere: 'gym', trainLen: 45, prepDay: 6, people: 1 } };
+  const { ctx, page, errors } = await phone({ state: st });
+  for (const day of ['2026-12-14', '2026-12-16', '2026-12-18']) {
+    await page.click('#tab-week'); await page.click(`[data-day="${day}"]`);
+    const tl = await page.locator('#v-week .daybody .tl').innerText();
+    const train = tl.indexOf('Train'), oven = tl.search(/🔥/);
+    assert.ok(oven === -1 || oven > train, `${day}: something is started before training\n${tl}`);
+    await page.click(`[data-day="${day}"]`);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
