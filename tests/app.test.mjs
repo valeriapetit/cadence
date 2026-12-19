@@ -216,3 +216,20 @@ test('swap an ingredient: macros, shopping list and every week follow', async ()
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('pick my meals: the dinners I tick all land in the week, hands-off ones on workout nights', async () => {
+  const { ctx, page, errors } = await phone({ state: { lang: 'en', setup: { done: true, chrono: 'morning', workDays: [0, 1, 2, 3, 4], leave: '08:00', home: '18:00', trainDays: [0, 2, 4], trainWhen: 'after', trainLen: 45, prepDay: 6, people: 1 } } });
+  await page.click('#tab-week'); await page.click('[data-wk="1"]'); await page.click('#pickOpen');
+  // untick everything, then tick four
+  for (const id of await page.locator('[data-pickd][aria-pressed="true"]').evaluateAll(els => els.map(e => e.dataset.pickd))) await page.click(`[data-pickd="${id}"]`);
+  for (const id of ['sheet-pan-salmon', 'coconut-ginger-chicken', 'tofu-tray', 'shrimp-stirfry']) await page.click(`[data-pickd="${id}"]`);
+  await page.click('[data-pickb="egg-muffins"]');
+  await page.click('#pickSave');
+  const plan = await page.evaluate(() => JSON.parse(localStorage.getItem('cadence.v1')).plans['2026-12-21']);
+  for (const id of ['sheet-pan-salmon', 'coconut-ginger-chicken', 'tofu-tray', 'shrimp-stirfry']) assert.ok(plan.d.includes(id), `${id} missing: ${plan.d}`);
+  assert.equal(plan.b, 'egg-muffins');
+  // Monday, Wednesday and Friday are workout nights at home: a quick stovetop dish is never started before training there
+  for (const d of [0, 2, 4]) assert.ok(!['coconut-ginger-chicken', 'shrimp-stirfry'].includes(plan.d[d]) || plan.d.filter(x => ['sheet-pan-salmon', 'tofu-tray'].includes(x)).length === 2, `day ${d}: ${plan.d}`);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

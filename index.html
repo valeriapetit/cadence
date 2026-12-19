@@ -152,6 +152,7 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
 .sess:first-of-type{border-top:0}.sess .d{flex:1}.sess .d small{display:block;color:var(--mute);font-size:13px}.sess.skip .d b{text-decoration:line-through;opacity:.6}
 .ok{color:var(--success);font-weight:600}
 .chip[disabled]{opacity:.35;cursor:default}
+.row .ck{width:28px;height:28px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--on-primary)}.row[aria-pressed="true"] .ck{background:var(--primary);border-color:transparent}
 .swr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.swl .sw{font-size:18px;color:var(--ink)}.swl .swc{margin:2px 0 6px}.swl .swc .chips{margin-top:6px}
 .ex li>.num{white-space:nowrap}
 .ex{list-style:none;padding:0;margin:0}.ex li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.ex li:first-child{border-top:0}
@@ -199,6 +200,7 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
 <dialog class="sheet" id="recipeSheet" aria-labelledby="recipeH"><div class="in" id="recipeIn"></div></dialog>
 <dialog class="sheet" id="importSheet" aria-labelledby="importH"><div class="in" id="importIn"></div></dialog>
 <dialog class="sheet" id="woSheet" aria-labelledby="woH"><div class="in" id="woIn"></div></dialog>
+<dialog class="sheet" id="pickSheet" aria-labelledby="pickH"><div class="in" id="pickIn"></div></dialog>
 
 <dialog class="sheet" id="tipSheet" aria-labelledby="tipH"><div class="in">
   <div class="tiph"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 9V6h18v3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="22" r="3.2" fill="#ff7a59"/><circle cx="24" cy="19" r="3.2" fill="#5f8f6e"/><circle cx="21" cy="27" r="3.2" fill="#e8b64c"/></svg>
@@ -252,7 +254,7 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  swap:'Swap dinner',thisWeek:'This week',nextWeek:'Next week',prepDay:'Prep day',prepTitle:'{day}: prep for the week ahead',prepTime:'About {n} min.',
  prepMake:'Make {r}',prepCovers:'covers {n} {what}',prepBatches:'× {n} batches',breakfasts:'breakfasts',lunches:'lunches',prepFor:'For {day}: {txt}',
  shopping:'Shopping list for the week',shopNote:'Rounded up. Spices and oil not listed if you have them.',
- yourVersion:'your version',swapIng:'Swap {x}',swapFor:'Swap for:',swapKeep:'Keep {x}',swapped:'Swapped ✓ Every time this recipe comes up, it uses {x}.',swapUndone:'Back to the original ✓',insteadOf:'instead of {x}',changeMeal:'Change this meal',changeHint:'Pick another one for {day}. The rest of the week adjusts (leftovers, shopping list).',noSnack:'No snack this day',changed:'Changed ✓',shuffle:'Surprise me',workouts:'Workouts',nextWo:'Next workout',noWo:'No workout planned in the next two weeks. Pick your days in Me → Edit my routine.',woDone:'Done ✓',woDoneMsg:'Done! Nice work 💪',woUndo:'Not done',woMove:'Move or skip',woMoveH:'Move this workout',woDay:'Day',woTime:'Time',woTimeHint:'Leave it empty and Cadence picks the time around your dinner.',woSave:'Move it',woSkip:'Skip this one',woSkipped:'Skipped',woBack:'Put it back',woCount:'{n} of {t} done this week',woList:'Your workouts',woAdjust:'Meals follow your workouts: move or skip one and the week re-plans around it.',woReplanned:'Done: the week is re-planned around it.',woSess:'{x} · {len} min · {where}',woAtHome:'at home',woAtGym:'at the gym',woToday:'today',woTaken:'already has a workout',workout:'Workout',ab:'Strength {x}',warm:'5 min warm-up: brisk walk, arm circles, bodyweight squats.',ownProg:'Follow your own program at this time.',
+ pickWeek:'Pick my meals',pickH:'Pick your meals for {w}',pickDinners:'Dinners: tap the ones you want',pickHint:'Cadence puts each one on the best night (hands-off dishes on workout nights) and fills the gaps with leftovers.',pickBf:'Breakfast all week',pickN:'{n} picked',pickSave:'Plan my week',pickDone:'Your week is planned ✓',pickFrom:'Days already past stay as they were.',yourVersion:'your version',swapIng:'Swap {x}',swapFor:'Swap for:',swapKeep:'Keep {x}',swapped:'Swapped ✓ Every time this recipe comes up, it uses {x}.',swapUndone:'Back to the original ✓',insteadOf:'instead of {x}',changeMeal:'Change this meal',changeHint:'Pick another one for {day}. The rest of the week adjusts (leftovers, shopping list).',noSnack:'No snack this day',changed:'Changed ✓',shuffle:'Surprise me',workouts:'Workouts',nextWo:'Next workout',noWo:'No workout planned in the next two weeks. Pick your days in Me → Edit my routine.',woDone:'Done ✓',woDoneMsg:'Done! Nice work 💪',woUndo:'Not done',woMove:'Move or skip',woMoveH:'Move this workout',woDay:'Day',woTime:'Time',woTimeHint:'Leave it empty and Cadence picks the time around your dinner.',woSave:'Move it',woSkip:'Skip this one',woSkipped:'Skipped',woBack:'Put it back',woCount:'{n} of {t} done this week',woList:'Your workouts',woAdjust:'Meals follow your workouts: move or skip one and the week re-plans around it.',woReplanned:'Done: the week is re-planned around it.',woSess:'{x} · {len} min · {where}',woAtHome:'at home',woAtGym:'at the gym',woToday:'today',woTaken:'already has a workout',workout:'Workout',ab:'Strength {x}',warm:'5 min warm-up: brisk walk, arm circles, bodyweight squats.',ownProg:'Follow your own program at this time.',
  search:'Search recipes',all:'All',fWorkout:'Cooks while I train',fQuick:'Quick',fPrep:'Prep-ahead',fBreakfast:'Breakfast',fMine:'Mine',
  addMine:'+ Add my recipes',handsOn:'{n} min hands-on',handsOff:'{n} min on its own',perPortion:'per portion',serves:'Makes {n} portions',
  ingredients:'Ingredients',steps:'Steps',prepAhead:'Prep ahead',notCounted:'Not counted in the macros: {list}',macroSrc:'Macros are estimates from typical nutrient-file values (Canadian Nutrient File), not lab-measured.',
@@ -299,7 +301,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  swap:'Changer le souper',thisWeek:'Cette semaine',nextWeek:'Semaine prochaine',prepDay:'Jour de préparation',prepTitle:'{day} : préparation de la semaine qui vient',prepTime:'Environ {n} min.',
  prepMake:'Prépare {r}',prepCovers:'pour {n} {what}',prepBatches:'× {n} fournées',breakfasts:'déjeuners',lunches:'dîners',prepFor:'Pour {day} : {txt}',
  shopping:"Liste d'épicerie de la semaine",shopNote:"Arrondi vers le haut. Épices et huile si tu n'en as pas.",
- yourVersion:'ta version',swapIng:'Remplacer {x}',swapFor:'Remplacer par :',swapKeep:'Garder {x}',swapped:'Remplacé ✓ Chaque fois que cette recette revient, elle utilise {x}.',swapUndone:'Retour à l’original ✓',insteadOf:'au lieu de {x}',changeMeal:'Changer ce repas',changeHint:'Choisis-en un autre pour {day}. Le reste de la semaine suit (restes, liste d’épicerie).',noSnack:'Pas de collation ce jour-là',changed:'Changé ✓',shuffle:'Surprends-moi',workouts:'Entraînements',nextWo:'Prochain entraînement',noWo:'Aucun entraînement prévu dans les deux prochaines semaines. Choisis tes jours dans Moi → Modifier ma routine.',woDone:'Fait ✓',woDoneMsg:'Fait ! Bravo 💪',woUndo:'Pas fait',woMove:'Déplacer ou sauter',woMoveH:'Déplacer cet entraînement',woDay:'Jour',woTime:'Heure',woTimeHint:'Laisse vide et Cadence choisit l’heure autour de ton souper.',woSave:'Déplacer',woSkip:'Sauter celui-ci',woSkipped:'Sauté',woBack:'Le remettre',woCount:'{n} sur {t} faits cette semaine',woList:'Tes entraînements',woAdjust:'Les repas suivent tes entraînements : déplace-en ou saute-en un et la semaine se replanifie autour.',woReplanned:'C’est fait : la semaine est replanifiée.',woSess:'{x} · {len} min · {where}',woAtHome:'à la maison',woAtGym:'au gym',woToday:'aujourd’hui',woTaken:'a déjà un entraînement',workout:'Entraînement',ab:'Force {x}',warm:'5 min d’échauffement : marche rapide, cercles de bras, squats sans poids.',ownProg:'Suis ton propre programme à cette heure-là.',
+ pickWeek:'Choisir mes repas',pickH:'Choisis tes repas pour {w}',pickDinners:'Soupers : touche ceux que tu veux',pickHint:'Cadence place chacun le meilleur soir (plats sans surveillance les soirs d’entraînement) et comble avec des restes.',pickBf:'Déjeuner toute la semaine',pickN:'{n} choisi(s)',pickSave:'Planifier ma semaine',pickDone:'Ta semaine est planifiée ✓',pickFrom:'Les jours passés restent comme ils étaient.',yourVersion:'ta version',swapIng:'Remplacer {x}',swapFor:'Remplacer par :',swapKeep:'Garder {x}',swapped:'Remplacé ✓ Chaque fois que cette recette revient, elle utilise {x}.',swapUndone:'Retour à l’original ✓',insteadOf:'au lieu de {x}',changeMeal:'Changer ce repas',changeHint:'Choisis-en un autre pour {day}. Le reste de la semaine suit (restes, liste d’épicerie).',noSnack:'Pas de collation ce jour-là',changed:'Changé ✓',shuffle:'Surprends-moi',workouts:'Entraînements',nextWo:'Prochain entraînement',noWo:'Aucun entraînement prévu dans les deux prochaines semaines. Choisis tes jours dans Moi → Modifier ma routine.',woDone:'Fait ✓',woDoneMsg:'Fait ! Bravo 💪',woUndo:'Pas fait',woMove:'Déplacer ou sauter',woMoveH:'Déplacer cet entraînement',woDay:'Jour',woTime:'Heure',woTimeHint:'Laisse vide et Cadence choisit l’heure autour de ton souper.',woSave:'Déplacer',woSkip:'Sauter celui-ci',woSkipped:'Sauté',woBack:'Le remettre',woCount:'{n} sur {t} faits cette semaine',woList:'Tes entraînements',woAdjust:'Les repas suivent tes entraînements : déplace-en ou saute-en un et la semaine se replanifie autour.',woReplanned:'C’est fait : la semaine est replanifiée.',woSess:'{x} · {len} min · {where}',woAtHome:'à la maison',woAtGym:'au gym',woToday:'aujourd’hui',woTaken:'a déjà un entraînement',workout:'Entraînement',ab:'Force {x}',warm:'5 min d’échauffement : marche rapide, cercles de bras, squats sans poids.',ownProg:'Suis ton propre programme à cette heure-là.',
  search:'Chercher une recette',all:'Toutes',fWorkout:'Cuit pendant mon entraînement',fQuick:'Rapide',fPrep:"D'avance",fBreakfast:'Déjeuner',fMine:'Les miennes',
  addMine:'+ Ajouter mes recettes',handsOn:'{n} min de préparation',handsOff:'{n} min sans toi',perPortion:'par portion',serves:'Donne {n} portions',
  ingredients:'Ingrédients',steps:'Étapes',prepAhead:"D'avance",notCounted:'Pas compté dans les macros : {list}',macroSrc:'Macros estimées à partir de valeurs nutritives typiques (Fichier canadien sur les éléments nutritifs), pas mesurées en labo.',
@@ -413,7 +415,10 @@ const eveningTrain=date=>{const s=S.setup,dow=dowOf(date),work=s.workDays.includ
 /* at the gym nothing may cook unattended: a slow cooker is made for it, an oven is not */
 const atGym=()=>S.setup.trainWhere==='gym';
 function dinnerOk(r,date){if(r.kind!=='dinner')return false;if(eveningTrain(date))return atGym()?(r.method==='slow-cooker'||(r.on||0)+(r.off||0)<=30):(r.method==='slow-cooker'||(r.off||0)>=20);return true}
-function pickDinner(date,used,rand){const all=allRecipes().filter(r=>dinnerOk(r,date));let pool=all.filter(r=>!used.includes(r.id));if(!pool.length)pool=all;if(!pool.length)pool=allRecipes().filter(r=>r.kind==='dinner');return pool[Math.floor(rand()*pool.length)]?.id}
+let WANT=null;   // dinners picked in "Pick my meals", used first while the week is filled in
+function pickDinner(date,used,rand){
+  if(WANT){const left=WANT.filter(id=>!used.includes(id)&&R(id));const fit=left.filter(id=>dinnerOk(R(id),date)),pool=fit.length?fit:left;if(pool.length)return pool[Math.floor(rand()*pool.length)]}
+  const all=allRecipes().filter(r=>dinnerOk(r,date));let pool=all.filter(r=>!used.includes(r.id));if(!pool.length)pool=all;if(!pool.length)pool=allRecipes().filter(r=>r.kind==='dinner');return pool[Math.floor(rand()*pool.length)]?.id}
 const batchy=r=>r&&(r.serves||1)>=3;
 function fillWeek(p,from,rand,mon){const day=d=>addDays(mon,d);
   // walk the week: lunch takes one leftover portion, a dinner can be a leftovers night when a big batch has 1+ portion left
@@ -422,7 +427,7 @@ function fillWeek(p,from,rand,mon){const day=d=>addDays(mon,d);
     if(q.length)q[0].n--;q=q.filter(x=>x.n>0);
     if(d>=from){
       const left=q.find(x=>batchy(R(x.id)));
-      if(left&&(p.d[d]==='left'||p.d[d]==null||d>from))p.d[d]='left';
+      if(left&&!(WANT&&WANT.some(id=>!used.includes(id)&&R(id)))&&(p.d[d]==='left'||p.d[d]==null||d>from))p.d[d]='left';   // picked dinners go before leftovers nights
       else if(p.d[d]==='left'||!R(p.d[d])||d===from&&p._swap)p.d[d]=pickDinner(day(d),used,rand);
     }
     if(p.d[d]==='left'){const x=q.find(x=>x.n>0);if(x)x.n--;else p.d[d]=pickDinner(day(d),used,rand)}
@@ -463,6 +468,21 @@ function changeMeal(slot,id){const [k,w]=slot.split('|'),date=fromKey(k),mon=mon
   if(w==='d'){p.d[d]=id;fillWeek(p,d+1,rng(Date.now()),mon)}
   else{const f={b:'bo',l:'lo',s:'so'}[w];p[f]=p[f]||{};p[f][d]=id}
   save()}
+/* "Pick my meals": choose the week's dinners and breakfast, Cadence places them */
+let pickDraft=null;
+function openPick(){const mon=addDays(monday(NOW()),7*weekOff),p=weekPlan(mon);
+  pickDraft={mon,d:[...new Set(p.d.filter(id=>id&&id!=='left'))],b:p.b};drawPick();showSheet($('pickSheet'))}
+function drawPick(){const {d,b}=pickDraft,dinners=allRecipes().filter(r=>r.kind==='dinner'),bfs=allRecipes().filter(r=>r.kind==='breakfast');
+  $('pickIn').innerHTML=`<div class="sheeth"><h2 id="pickH">${esc(t('pickH',{w:t(weekOff?'nextWeek':'thisWeek').toLowerCase()}))}</h2><button class="ib" data-close aria-label="${t('close')}">✕</button></div>
+  <label class="f">${t('pickDinners')} · <span class="num">${t('pickN',{n:d.length})}</span></label>
+  ${dinners.map(r=>{const on=d.includes(r.id),m=macros(r);return `<button class="row" data-pickd="${esc(r.id)}" aria-pressed="${on}"><span class="ck" aria-hidden="true">${on?'✓':''}</span><span class="nm">${esc(rn(r))}<span class="small mute" style="display:block">${t('handsOn',{n:r.on||0})}${r.off?' · '+t('handsOff',{n:r.off>=120?Math.round(r.off/60)+' h':r.off}).replace(' h min',' h'):''}</span></span><span class="mc">${m.kcal} ${t('kcal')}<br>${m.p} g</span></button>`}).join('')}
+  <p class="small">${t('pickHint')}</p>
+  <label class="f" style="margin-top:12px">${t('pickBf')}</label><div class="chips" role="group">${bfs.map(r=>`<button class="chip" data-pickb="${esc(r.id)}" aria-pressed="${r.id===b}">${esc(rn(r))}</button>`).join('')}</div>
+  ${weekOff===0?`<p class="small">${t('pickFrom')}</p>`:''}
+  <div class="actions"><button class="btn" id="pickSave">${t('pickSave')}</button></div>`}
+function savePick(){const {mon,d,b}=pickDraft,p=weekPlan(mon),from=ymd(mon)===ymd(monday(NOW()))?dowOf(NOW()):0;
+  for(let x=from;x<7;x++)p.d[x]=null;p.b=b;if(p.bo)for(let x=from;x<7;x++)delete p.bo[x];
+  WANT=d.length?d:null;try{fillWeek(p,from,rng(Date.now()),mon)}finally{WANT=null}save()}
 const SLOT_KINDS={b:['breakfast'],l:['lunch','dinner'],d:['dinner'],s:['snack']};
 function choicesHtml(slot,cur){const [k,w]=slot.split('|'),date=fromKey(k);
   const list=allRecipes().filter(r=>SLOT_KINDS[w].includes(r.kind)&&r.id!==cur).sort((a,b)=>w==='d'?dinnerOk(b,date)-dinnerOk(a,date):0);   // any dinner works: on a workout night, the ones that cook while you train come first
@@ -610,7 +630,7 @@ function prepHtml(date){const {tasks,min}=prepTasks(date);const list=shoppingLis
   <ul class="ing">${tasks.map(x=>`<li><b>${esc(x.txt)}</b><br><span class="small">${esc(x.sub)}</span></li>`).join('')}</ul>
   <details class="fold"><summary>${t('shopping')}</summary><ul class="ing">${list.map(x=>`<li>${esc(x.q)}${esc(x.name)}</li>`).join('')}</ul><p class="small">${t('shopNote')}</p></details></div>`}
 function vWeek(){const mon=addDays(monday(NOW()),7*weekOff),wm=weekMeals(mon),today=ymd(NOW());
-  let h=`<div class="chips" role="group"><button class="chip" data-wk="0" aria-pressed="${weekOff===0}">${t('thisWeek')}</button><button class="chip" data-wk="1" aria-pressed="${weekOff===1}">${t('nextWeek')}</button></div>${weekNudge(mon)}`;
+  let h=`<div class="chips" role="group"><button class="chip" data-wk="0" aria-pressed="${weekOff===0}">${t('thisWeek')}</button><button class="chip" data-wk="1" aria-pressed="${weekOff===1}">${t('nextWeek')}</button></div><button class="btn sec" id="pickOpen" style="margin:0 0 12px">🗓️ ${t('pickWeek')}</button>${weekNudge(mon)}`;
   for(let d=0;d<7;d++){const date=addDays(mon,d),m=wm[d],r=R(m.d.id),isT=ymd(date)===today,open=openDay===ymd(date),s=S.setup;
     const ev=open?dayEvents(date):null,trainE=session(date)?dayEvents(date).find(e=>e.k==='w'):null;
     h+=`<div class="glass day${open?' open':''}"><button class="dayh" data-day="${ymd(date)}" aria-expanded="${open}"><b>${esc(dayName(d))}</b>${isT?`<span class="tag today">${t('today')}</span>`:''}<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -857,6 +877,10 @@ let toastT;function toast(msg){$('toastTxt').textContent=msg;$('toast').hidden=f
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
   if(ds.tab){tab=ds.tab;render();scrollTo({top:0});return}
   if(ds.open){swapOpen=null;openRecipe(ds.open,ds.slot);return}
+  if(b.id==='pickOpen'){openPick();return}
+  if(ds.pickd){const d=pickDraft.d;pickDraft.d=d.includes(ds.pickd)?d.filter(x=>x!==ds.pickd):[...d,ds.pickd];const y=$('pickSheet').scrollTop;drawPick();$('pickSheet').scrollTop=y;return}
+  if(ds.pickb){pickDraft.b=ds.pickb;const y=$('pickSheet').scrollTop;drawPick();$('pickSheet').scrollTop=y;return}
+  if(b.id==='pickSave'){savePick();closeSheets();openDay=null;render();toast(t('pickDone'));return}
   if(ds.swopen){swapOpen=swapOpen===ds.swopen?null:ds.swopen;const y=$('recipeSheet').scrollTop;openRecipe(...lastRecipe);$('recipeSheet').scrollTop=y;return}
   if(ds.swto!=null){const [id,n,k]=ds.swto.split('|'),sw=S.isw[id]={...(S.isw[id]||{})};if(k)sw[n]=k;else delete sw[n];if(!Object.keys(sw).length)delete S.isw[id];
     SWC.clear();MC.clear();save();swapOpen=null;const y=$('recipeSheet').scrollTop;openRecipe(...lastRecipe);$('recipeSheet').scrollTop=y;render();toast(k?t('swapped',{x:foodName(k)}):t('swapUndone'));return}
