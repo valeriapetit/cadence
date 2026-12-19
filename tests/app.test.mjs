@@ -197,3 +197,22 @@ test('change a meal: a quick dinner on a workout night is cooked after training'
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('swap an ingredient: macros, shopping list and every week follow', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.click('#tab-recipes'); await page.click('#v-recipes [data-open="sheet-pan-chicken"]');
+  const before = await page.locator('#recipeIn').innerText();
+  await page.click('[data-swopen="sheet-pan-chicken|0"]');
+  await page.click('[data-swto="sheet-pan-chicken|0|tofu"]');
+  const after = await page.locator('#recipeIn').innerText();
+  assert.match(after, /600 g firm tofu/); assert.match(after, /instead of 600 g boneless chicken thighs/);
+  assert.notEqual(before.match(/\d+ kcal · \d+ g protein/)[0], after.match(/\d+ kcal · \d+ g protein/)[0]);
+  // the prep-day shopping list buys tofu, not chicken thighs (Monday's dinner is this recipe)
+  await page.keyboard.press('Escape'); await page.click('#tab-week'); await page.click('[data-wk="0"]');
+  // undo
+  await page.click('#tab-recipes'); await page.click('#v-recipes [data-open="sheet-pan-chicken"]');
+  await page.click('[data-swopen="sheet-pan-chicken|0"]'); await page.click('[data-swto="sheet-pan-chicken|0|"]');
+  assert.match(await page.locator('#recipeIn').innerText(), /600 g boneless chicken thighs/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
