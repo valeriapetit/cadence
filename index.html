@@ -152,6 +152,8 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
 .sess:first-of-type{border-top:0}.sess .d{flex:1}.sess .d small{display:block;color:var(--mute);font-size:13px}.sess.skip .d b{text-decoration:line-through;opacity:.6}
 .ok{color:var(--success);font-weight:600}
 .chip[disabled]{opacity:.35;cursor:default}
+.tipl{background:var(--accent-soft);border-radius:var(--radius-lg);padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.4}.glass>.tipl:first-child{margin:0}
+.trend{margin-top:10px}.trend p{margin:0 0 4px}.spark{display:block;width:100%;height:44px;color:var(--mute)}.trend.waist .spark{color:var(--primary)}.spark circle{fill:currentColor}
 .row .ck{width:28px;height:28px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--on-primary)}.row[aria-pressed="true"] .ck{background:var(--primary);border-color:transparent}
 .swr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.swl .sw{font-size:18px;color:var(--ink)}.swl .swc{margin:2px 0 6px}.swl .swc .chips{margin-top:6px}
 .ex li>.num{white-space:nowrap}
@@ -265,8 +267,8 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  kindQ:'They are for',save:'Save',saved:'Saved ✓ {n} recipe(s) added.',lookup:'Look up the missing ones on Open Food Facts',lookupNote:'Sends only the ingredient names to Open Food Facts (free and open). Nothing about you.',lookupDone:'Found {n} on Open Food Facts.',lookupFail:"Open Food Facts didn't answer. Try again later.",
  routine:'My routine',editRoutine:'Edit my routine',morningP:'Morning person',nightP:'Night person',works:'Works {days}, {leave}–{home}',trains:'Trains {days}, {when}, {len} min, {where}',preps:'Preps on {day}',
  before:'before work',lunchT:'at lunch',after:'after work',
- goal:'My goal',gStrength:'Get stronger',gMuscle:'Build muscle',gFat:'Lose fat',gMaintain:'Stay as I am',gEnergy:'More energy',goalWords:'In my own words (optional)',
- body:'Body numbers',weight:'Weight',height:'Height',bf:'Body fat % (optional)',waist:'Waist (optional)',addWeight:'Save today’s weight',bmi:'BMI {n}',
+ gKeep:'Keep my muscle',goalQ:'What matters most right now?',goalLine:'{p} g of protein a day ({k} g per kg) · about {c} kcal a day',goalGap:{fat:'A small gap of about 300 kcal under what you burn, so you lose fat, not muscle',keep:'About what you burn',muscle:'A small surplus of about 200 kcal, enough to build without much fat'},kcalNote:'A rough estimate from your weight only. Your waist trend says more than any number here.',medNote:'On a medicine like a GLP-1 (Ozempic, Wegovy, Mounjaro), or living with a health condition? Ask your doctor or pharmacist before you change how you eat or train.',kcalGoal:'goal',perMeal:'Aim for about {n} g of protein at each meal; the snack covers the rest.',soreTip:'Sore from yesterday’s workout? Easy movement (a walk), a warm shower, protein and sleep help it pass. Soreness isn’t needed for progress.',zoneTip:'A good week: mostly easy movement (walks, bike rides), one or two short hard efforts, and strength twice a week. {n}',zoneOk:'You have {n} strength workouts planned ✓',zoneAdd:'You have {n} strength workout planned; a second one helps.|You have {n} strength workouts planned; two a week helps.',trendWaist:'Waist {d} since {date}',trendWeight:'Weight {d} since {date}',trendTip:'Waist over weight: if your waist goes down while your weight holds, you’re likely losing fat and keeping muscle.',trendStart:'Save your numbers once a week or so, and a trend line shows up here.',goal:'My goal',gStrength:'Get stronger',gMuscle:'Build muscle',gFat:'Lose fat',gMaintain:'Stay as I am',gEnergy:'More energy',goalWords:'In my own words (optional)',
+ body:'Body numbers',weight:'Weight',height:'Height',bf:'Body fat % (optional)',waist:'Waist (optional)',addWeight:'Save today’s numbers',bmi:'BMI {n}',
  bmiNote:'BMI only looks at weight and height, so it often reads people who build muscle as “overweight”. Your waist, your lifts and how you feel say more.',
  since:'{d} since {date}',onlyPhone:'Stays only on this phone.',
  supps:'Supplements',suppAdd:'Add',suppName:'Name',suppWhen:'When',wMorning:'Morning',wMeal:'With dinner',wPre:'Before training',wPost:'After training',wBed:'Bedtime',remove:'Remove',
@@ -312,8 +314,8 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  kindQ:'Elles sont pour le',save:'Enregistrer',saved:'Enregistré ✓ {n} recette(s) ajoutée(s).',lookup:'Chercher les manquants dans Open Food Facts',lookupNote:"Envoie seulement le nom des ingrédients à Open Food Facts (gratuit et ouvert). Rien sur toi.",lookupDone:'{n} trouvé(s) dans Open Food Facts.',lookupFail:"Open Food Facts n'a pas répondu. Réessaie plus tard.",
  routine:'Ma routine',editRoutine:'Modifier ma routine',morningP:'Personne du matin',nightP:'Personne du soir',works:'Travaille {days}, {leave}–{home}',trains:"S'entraîne {days}, {when}, {len} min, {where}",preps:'Prépare le {day}',
  before:'avant le travail',lunchT:'le midi',after:'après le travail',
- goal:'Mon objectif',gStrength:'Devenir plus fort·e',gMuscle:'Prendre du muscle',gFat:'Perdre du gras',gMaintain:'Rester comme je suis',gEnergy:"Plus d'énergie",goalWords:'Dans mes mots (facultatif)',
- body:'Mes mesures',weight:'Poids',height:'Taille',bf:'% de gras (facultatif)',waist:'Tour de taille (facultatif)',addWeight:"Enregistrer le poids d'aujourd'hui",bmi:'IMC {n}',
+ gKeep:'Garder mon muscle',goalQ:'Qu’est-ce qui compte le plus en ce moment ?',goalLine:'{p} g de protéines par jour ({k} g par kg) · environ {c} kcal par jour',goalGap:{fat:'Un petit écart d’environ 300 kcal sous ce que tu dépenses, pour perdre du gras et non du muscle',keep:'À peu près ce que tu dépenses',muscle:'Un petit surplus d’environ 200 kcal, assez pour bâtir sans trop de gras'},kcalNote:'Une estimation grossière, d’après ton poids seulement. La tendance de ton tour de taille en dit plus que n’importe quel chiffre ici.',medNote:'Tu prends un médicament comme un GLP-1 (Ozempic, Wegovy, Mounjaro) ou tu vis avec un problème de santé ? Demande à ton médecin ou ton pharmacien avant de changer ta façon de manger ou de t’entraîner.',kcalGoal:'objectif',perMeal:'Vise environ {n} g de protéines à chaque repas ; la collation fait le reste.',soreTip:'Courbaturé·e après l’entraînement d’hier ? Bouger doucement (une marche), une douche chaude, des protéines et du sommeil aident. Pas besoin d’avoir mal pour progresser.',zoneTip:'Une bonne semaine : surtout du mouvement facile (marche, vélo), un ou deux efforts courts et intenses, et de la force deux fois par semaine. {n}',zoneOk:'Tu as {n} entraînements de force prévus ✓',zoneAdd:'Tu as {n} entraînement de force prévu ; un deuxième aide.|Tu as {n} entraînements de force prévus ; deux par semaine, ça aide.',trendWaist:'Tour de taille {d} depuis le {date}',trendWeight:'Poids {d} depuis le {date}',trendTip:'Le tour de taille avant le poids : s’il baisse pendant que ton poids reste stable, tu perds probablement du gras en gardant ton muscle.',trendStart:'Enregistre tes mesures environ une fois par semaine et une courbe apparaît ici.',goal:'Mon objectif',gStrength:'Devenir plus fort·e',gMuscle:'Prendre du muscle',gFat:'Perdre du gras',gMaintain:'Rester comme je suis',gEnergy:"Plus d'énergie",goalWords:'Dans mes mots (facultatif)',
+ body:'Mes mesures',weight:'Poids',height:'Taille',bf:'% de gras (facultatif)',waist:'Tour de taille (facultatif)',addWeight:"Enregistrer les mesures d'aujourd'hui",bmi:'IMC {n}',
  bmiNote:"L'IMC ne regarde que le poids et la taille : il classe souvent « en surpoids » les gens qui prennent du muscle. Ton tour de taille, tes charges et comment tu te sens en disent plus.",
  since:'{d} depuis le {date}',onlyPhone:'Reste seulement sur ce téléphone.',
  supps:'Suppléments',suppAdd:'Ajouter',suppName:'Nom',suppWhen:'Quand',wMorning:'Le matin',wMeal:'Au souper',wPre:"Avant l'entraînement",wPost:"Après l'entraînement",wBed:'Au coucher',remove:'Retirer',
@@ -335,17 +337,19 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
 /* ---------- saved on this phone only ---------- */
 const KEY='cadence.v1';
 const DEF={lang:null,setup:{done:false,chrono:'morning',workDays:[0,1,2,3,4],leave:'08:00',home:'18:00',trainDays:[0,2,4],trainWhen:'after',trainWhere:'home',trainLen:45,prepDay:6,people:1},
-  goal:{type:'strength',words:''},body:{unit:'metric',height:null,entries:[],bf:null,waist:null},supps:[],mine:[],foods:[],plans:{},program:'ab',wo:{},isw:{}};
+  goal:{type:'keep',words:''},body:{unit:'metric',height:null,entries:[],bf:null,waist:null},supps:[],mine:[],foods:[],plans:{},program:'ab',wo:{},isw:{}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const addDaysQ=(date,n)=>{const d=new Date(date);d.setDate(d.getDate()+n);return d};
 const ymdQ=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.setup){const d=clone(DEF);for(const k in d){if(s[k]!==undefined)d[k]=(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))?{...d[k],...s[k]}:s[k]}return d}}catch{}return clone(DEF)}
 let S=load();
+const GOALS=['fat','keep','muscle'];if(!GOALS.includes(S.goal.type))S.goal.type='keep';   // older goals (stronger, energy, stay) become keep
 /* S.wo holds changes to single workouts, by date: {skip:true} | {add:true} (moved here) | {at:'19:00'} | {done:true} */
 {const old=ymdQ(addDaysQ(new Date(),-70));for(const k in S.wo)if(k<old)delete S.wo[k]}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 let lang=S.lang||(/^fr/i.test(navigator.language||'')?'fr':'en');
-const t=(k,v)=>{let s=(L[lang]&&L[lang][k])??L.en[k]??k;if(v&&v.n!=null&&s.includes('|'))s=s.split('|')[v.n===1?0:1];return s.replace(/\{(\w+)\}/g,(_,x)=>v&&v[x]!=null?v[x]:'')};
+const tg=(k,g)=>((L[lang]&&L[lang][k])||L.en[k])[g];
+const t=(k,v)=>{let s=(L[lang]&&L[lang][k])??L.en[k]??k;if(v&&v.n!=null&&s.includes('|'))s=s.split('|')[+v.n===1?0:1];return s.replace(/\{(\w+)\}/g,(_,x)=>v&&v[x]!=null?v[x]:'')};
 
 /* ---------- foods and macros ---------- */
 let FOOD={},ALIAS=[];
@@ -492,9 +496,11 @@ function choicesHtml(slot,cur){const [k,w]=slot.split('|'),date=fromKey(k);
 function snackRecipe(){return R(S.supps.some(s=>/whey|prot/i.test(norm(s.name)))?'protein-shake':'yogurt-bowl')}
 const dayMeals=date=>weekMeals(monday(date))[dowOf(date)];
 function dayMacros(m){let k=0,p=0;for(const x of [m.b,m.l,m.d,m.s]){const r=x&&R(x.id);if(!r)continue;const mm=macros(r);k+=mm.kcal;p+=mm.p}return{kcal:k,p}}
-const PER_KG={strength:1.6,muscle:1.8,fat:1.8,maintain:1.2,energy:1.2};
-const weightKg=()=>{const e=S.body.entries;return e.length?e[e.length-1].kg:null};
-const proteinTarget=()=>{const w=weightKg();return w?Math.round(w*(PER_KG[S.goal.type]||1.4)):null};
+const PER_KG={fat:1.8,keep:1.6,muscle:1.8},KCAL_GAP={fat:-300,keep:0,muscle:200};
+const weightKg=()=>{const e=S.body.entries.filter(x=>x.kg);return e.length?e[e.length-1].kg:null};
+/* about 31 kcal per kg is a rough upkeep for an active adult; no age or sex question, on purpose */
+const kcalTarget=()=>{const w=weightKg();return w?Math.round((w*31+(KCAL_GAP[S.goal.type]||0))/50)*50:null};
+const proteinTarget=()=>{const w=weightKg();return w?Math.round(w*(PER_KG[S.goal.type]||1.6)):null};
 
 /* ---------- the day's timeline ---------- */
 const WORKOUTS={A:[
@@ -607,8 +613,12 @@ function mealsHtml(m,date){const rows=[['b','breakfast',m.b],['l','lunch',m.l],[
   return rows.map(([k,lbl,x])=>{const r=R(x.id),mm=macros(r);const nm=x.left?t('leftoversOf',{r:rn(r)}):rn(r);
     return `<button class="row" data-open="${esc(r.id)}"${date?` data-slot="${ymd(date)}|${k}"`:''}><span class="lbl">${t(lbl)}</span><span class="nm">${esc(nm)}</span><span class="mc">${mm.kcal} ${t('kcal')}<br>${mm.p} g</span></button>`}).join('')}
 function proteinHtml(tot){const tg=proteinTarget();if(!tg)return `<div class="totals"><span>${t('dayTotal')}</span><span>${tot.kcal} ${t('kcal')} · ${tot.p} g</span></div><p class="small" style="margin-top:6px">${t('noTarget')}</p>`;
-  const pct=Math.min(100,Math.round(tot.p/tg*100));return `<div class="totals"><span>${t('dayTotal')}</span><span>${tot.kcal} ${t('kcal')}</span></div>
-  <div class="bar${pct<90?' low':''}" role="img" aria-label="${tot.p} / ${tg} g ${t('protein')}"><i style="width:${pct}%"></i></div><p class="small num">${tot.p} g ${t('protein')} · ${t('target',{n:tg})}</p>`}
+  const pct=Math.min(100,Math.round(tot.p/tg*100)),kt=kcalTarget();return `<div class="totals"><span>${t('dayTotal')}</span><span>${tot.kcal} ${t('kcal')}${kt?` · ≈ ${kt} ${t('kcalGoal')}`:''}</span></div>
+  <div class="bar${pct<90?' low':''}" role="img" aria-label="${tot.p} / ${tg} g ${t('protein')}"><i style="width:${pct}%"></i></div><p class="small num">${tot.p} g ${t('protein')} · ${t('target',{n:tg})}</p>${tipHtml(t('perMeal',{n:Math.round(tg/3.5/5)*5}))}`}
+const tipHtml=txt=>`<p class="tipl"><span aria-hidden="true">💡</span> ${esc(txt)}</p>`;
+/* a workout yesterday (not skipped) or one marked done today: soreness tip */
+const soreTip=date=>{const y=session(addDays(date,-1)),td=session(date);return (y||td?.done)?`<div class="glass">${tipHtml(t('soreTip'))}</div>`:''};
+const zoneTip=()=>{const n=S.setup.trainDays.length;return n?tipHtml(t('zoneTip',{n:t(n>=2?'zoneOk':'zoneAdd',{n})})).replace('class="tipl"','class="tipl" style="margin:0 0 14px"'):''};
 function workoutHtml(date){if(!session(date))return '';
   if(S.program==='own')return `<div class="glass"><h3>${t('workout')}</h3><p class="mute">${t('ownProg')}</p><p class="small">${t('progSoon')}</p></div>`;
   const x=sessionOf(date);return `<div class="glass"><details class="fold" style="border:0;margin:0"><summary>${t('workout')} · ${t('ab',{x})}</summary><p class="small">${t('warm')}</p>${exHtml(x,false)}</details></div>`}
@@ -618,7 +628,7 @@ function vToday(){const now=NOW(),ev=dayEvents(now),nm=now.getHours()*60+now.get
   $('v-today').innerHTML=`
   <div class="glass"><p class="kicker">${esc(t('next'))}</p>${nx?`<div class="next"><span class="when">${fmtT(nx.t)}</span><span class="what">${esc(nx.txt)}${nx.sub?`<span class="sub small" style="display:block">${esc(nx.sub)}</span>`:''}</span></div>`:`<p class="what">${t('nothingLeft')}</p>`}</div>
   <div class="glass"><h2>${esc(t('planFor',{day:dayName(dowOf(now))}))}</h2>${tlHtml(ev,now)}</div>
-  ${workoutHtml(now)}
+  ${workoutHtml(now)}${soreTip(now)}
   <div class="glass">${mealsHtml(m,now)}<div style="margin-top:10px">${proteinHtml(dayMacros(m))}</div></div>
   ${dowOf(now)===S.setup.prepDay?prepHtml(now):''}`}
 
@@ -630,7 +640,7 @@ function prepHtml(date){const {tasks,min}=prepTasks(date);const list=shoppingLis
   <ul class="ing">${tasks.map(x=>`<li><b>${esc(x.txt)}</b><br><span class="small">${esc(x.sub)}</span></li>`).join('')}</ul>
   <details class="fold"><summary>${t('shopping')}</summary><ul class="ing">${list.map(x=>`<li>${esc(x.q)}${esc(x.name)}</li>`).join('')}</ul><p class="small">${t('shopNote')}</p></details></div>`}
 function vWeek(){const mon=addDays(monday(NOW()),7*weekOff),wm=weekMeals(mon),today=ymd(NOW());
-  let h=`<div class="chips" role="group"><button class="chip" data-wk="0" aria-pressed="${weekOff===0}">${t('thisWeek')}</button><button class="chip" data-wk="1" aria-pressed="${weekOff===1}">${t('nextWeek')}</button></div><button class="btn sec" id="pickOpen" style="margin:0 0 12px">🗓️ ${t('pickWeek')}</button>${weekNudge(mon)}`;
+  let h=`<div class="chips" role="group"><button class="chip" data-wk="0" aria-pressed="${weekOff===0}">${t('thisWeek')}</button><button class="chip" data-wk="1" aria-pressed="${weekOff===1}">${t('nextWeek')}</button></div><button class="btn sec" id="pickOpen" style="margin:0 0 12px">🗓️ ${t('pickWeek')}</button>${weekNudge(mon)}${zoneTip()}`;
   for(let d=0;d<7;d++){const date=addDays(mon,d),m=wm[d],r=R(m.d.id),isT=ymd(date)===today,open=openDay===ymd(date),s=S.setup;
     const ev=open?dayEvents(date):null,trainE=session(date)?dayEvents(date).find(e=>e.k==='w'):null;
     h+=`<div class="glass day${open?' open':''}"><button class="dayh" data-day="${ymd(date)}" aria-expanded="${open}"><b>${esc(dayName(d))}</b>${isT?`<span class="tag today">${t('today')}</span>`:''}<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -653,6 +663,7 @@ function vWorkouts(){const now=NOW(),today=ymd(now),W=+S.setup.trainLen||45;
     ${S.program==='own'?`<p class="mute" style="margin-top:10px">${t('ownProg')}</p>`:`<p class="small" style="margin-top:10px">${t('warm')}</p>${exHtml(x,true)}`}
     <div class="actions">${ymd(nx)<=today?`<button class="btn" data-wodone="${ymd(nx)}">${t('woDone')}</button>`:''}<button class="btn sec" data-womove="${ymd(nx)}">${t('woMove')}</button></div></div>`}
   else h+=`<div class="glass"><p>${t('noWo')}</p></div>`;
+  h+=soreTip(now);
   // this week or next week, every workout with its time; tap one to move it, skip it or put it back
   const mon=addDays(monday(now),7*woOff);let n=0,tot=0,rows='';
   for(let d=0;d<7;d++){const date=addDays(mon,d),k=ymd(date),ses=session(date),o=S.wo[k]||{};
@@ -691,9 +702,19 @@ function vRecipes(){
   ${list.map(r=>{const m=macros(r);return `<button class="glass rc" data-open="${esc(r.id)}"><h3>${esc(rn(r))}</h3><p class="meta">${t('handsOn',{n:r.on||0})}${r.off?' · '+t('handsOff',{n:r.off>=120?Math.round(r.off/60)+' h':r.off}).replace(' h min',' h'):''}</p><p class="meta">${mtxt(m)} ${t('perPortion')}${m.miss.length?' · <span class="miss">*</span>':''}</p></button>`}).join('')}`;
   $('rSearch').oninput=e=>{rQuery=e.target.value;const pos=e.target.selectionStart;vRecipes();const i=$('rSearch');i.focus();i.setSelectionRange(pos,pos)}}
 
+/* tiny trend line (inline SVG, nothing leaves the phone) */
+function spark(vals,label){const W=300,H=44,mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;
+  const pts=vals.map((v,i)=>[vals.length>1?i*(W-8)/(vals.length-1)+4:W/2,H-6-(v-mn)/r*(H-12)]);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}"><polyline points="${pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${pts[pts.length-1][0].toFixed(1)}" cy="${pts[pts.length-1][1].toFixed(1)}" r="4"/></svg>`}
+function trendHtml(imp){const e=S.body.entries,ws=e.filter(x=>x.w),ks=e.filter(x=>x.kg),dt=d=>new Date(d+'T12:00').toLocaleDateString(lang==='fr'?'fr-CA':'en-CA',{month:'short',day:'numeric'});
+  const sg=(n,u)=>(n>0?'+':n<0?'−':'±')+Math.abs(n).toFixed(1).replace(/\.0$/,'')+' '+u;
+  let h='';
+  if(ws.length>1){const d=ws[ws.length-1].w-ws[0].w,txt=t('trendWaist',{d:imp?sg(d/2.54,'in'):sg(d,'cm'),date:dt(ws[0].d)});h+=`<div class="trend waist"><p class="num"><b>${esc(txt)}</b></p>${spark(ws.slice(-16).map(x=>x.w),txt)}</div>`}
+  if(ks.length>1){const d=ks[ks.length-1].kg-ks[0].kg,txt=t('trendWeight',{d:imp?sg(d*2.20462,'lb'):sg(d,'kg'),date:dt(ks[0].d)});h+=`<div class="trend"><p class="small num">${esc(txt)}</p>${spark(ks.slice(-16).map(x=>x.kg),txt)}</div>`}
+  return h?h+tipHtml(t('trendTip')):`<p class="small" style="margin-top:8px">${t('trendStart')}</p>`}
 function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
   const w=weightKg(),hgt=b.height,bmi=w&&hgt?(w/((hgt/100)**2)).toFixed(1):null;
-  const first=b.entries[0],chg=w&&first&&b.entries.length>1?(w-first.kg):null;
+  
   const wShow=w?(imp?(w*2.20462).toFixed(1):w.toFixed(1)):'';
   const hShow=hgt?(imp?(hgt/2.54).toFixed(0):hgt):'';
   const when=k=>t({before:'before',lunch:'lunchT',after:'after'}[k]);
@@ -703,7 +724,9 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
    ${s.trainDays.length?t('trains',{days:listDays(s.trainDays),when:when(s.trainWhen),len:s.trainLen,where:t(s.trainWhere==='gym'?'wGym':'wHome').replace(/^\S+ /,'').toLowerCase()}):''}<br>${t('preps',{day:dayName(s.prepDay)})}</p>
    <label class="f">${t('people')}</label><div class="chips" role="group">${[1,2,3,4].map(n=>`<button class="chip" data-people="${n}" aria-pressed="${+s.people===n}">${n}</button>`).join('')}</div>
    <button class="btn sec" id="editRoutine">${t('editRoutine')}</button></div>
-  <div class="glass"><h2>${t('goal')}</h2><div class="chips" role="group">${['strength','muscle','fat','maintain','energy'].map(g=>`<button class="chip" data-goal="${g}" aria-pressed="${S.goal.type===g}">${t('g'+g[0].toUpperCase()+g.slice(1))}</button>`).join('')}</div>
+  <div class="glass"><h2>${t('goal')}</h2><p class="hint" style="margin:0 0 8px">${t('goalQ')}</p><div class="chips" role="group">${GOALS.map(g=>`<button class="chip" data-goal="${g}" aria-pressed="${S.goal.type===g}">${t('g'+g[0].toUpperCase()+g.slice(1))}</button>`).join('')}</div>
+   ${w?`<p style="margin:10px 0 2px"><b class="num">${t('goalLine',{p:proteinTarget(),k:PER_KG[S.goal.type],c:kcalTarget().toLocaleString(lang==='fr'?'fr-CA':'en-CA')})}</b></p><p class="small" style="margin:0">${esc(tg('goalGap',S.goal.type))}. ${t('kcalNote')}</p>`:`<p class="small">${t('noTarget')}</p>`}
+   <p class="small">⚕️ ${t('medNote')}</p>
    <label class="f" for="goalWords">${t('goalWords')}</label><input type="text" id="goalWords" value="${esc(S.goal.words)}"></div>
   <div class="glass"><h2>${t('body')}</h2>
    <div class="chips" role="group"><button class="chip" data-unit="metric" aria-pressed="${!imp}">kg · cm</button><button class="chip" data-unit="imperial" aria-pressed="${imp}">lb · in</button></div>
@@ -712,7 +735,7 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
    <div><label class="f" for="bfIn">${t('bf')}</label><input type="number" id="bfIn" inputmode="decimal" step="0.1" value="${b.bf??''}"></div>
    <div><label class="f" for="waIn">${t('waist')} (${imp?'in':'cm'})</label><input type="number" id="waIn" inputmode="decimal" step="0.5" value="${b.waist!=null?(imp?(b.waist/2.54).toFixed(1):b.waist):''}"></div></div>
    <button class="btn sec" id="saveBody">${t('addWeight')}</button>
-   ${chg!=null?`<p class="small num" style="margin-top:8px">${t('since',{d:(chg>0?'+':'')+(imp?(chg*2.20462).toFixed(1)+' lb':chg.toFixed(1)+' kg'),date:new Date(first.d).toLocaleDateString(lang==='fr'?'fr-CA':'en-CA',{month:'short',day:'numeric'})})}</p>`:''}
+   ${trendHtml(imp)}
    ${bmi?`<p style="margin-top:10px"><b class="num">${t('bmi',{n:bmi})}</b></p><p class="small">${t('bmiNote')}</p>`:''}
    <p class="small">🔒 ${t('onlyPhone')}</p></div>
   <div class="glass"><h2>${t('supps')}</h2>
@@ -727,7 +750,7 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
   $('saveBody').onclick=()=>{const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return Number.isFinite(v)&&v>0?v:null};
     let w=num('wIn'),h=num('hIn'),wa=num('waIn');if(imp){if(w)w/=2.20462;if(h)h*=2.54;if(wa)wa*=2.54}
     if(h)S.body.height=Math.round(h);S.body.bf=num('bfIn');S.body.waist=wa?Math.round(wa*10)/10:null;
-    if(w){w=Math.round(w*10)/10;const td=ymd(NOW()),e=S.body.entries;if(e.length&&e[e.length-1].d===td)e[e.length-1].kg=w;else e.push({d:td,kg:w});if(e.length>200)e.shift()}
+    if(w||wa){const td=ymd(NOW()),e=S.body.entries;let x=e.length&&e[e.length-1].d===td?e[e.length-1]:null;if(!x){x={d:td};e.push(x)}if(w)x.kg=Math.round(w*10)/10;if(wa)x.w=Math.round(wa*10)/10;if(e.length>200)e.shift()}
     save();toast(t('saved',{n:''}).replace(/ ?✓.*/,' ✓'));render()};
   $('suppAdd').onclick=()=>{const n=$('suppName').value.trim().slice(0,40);if(!n)return;const k=suppKey(n);S.supps.push({name:n,when:k?SUPP_INFO[k].w:'morning'});save();render()};
   $('eraseBtn').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent=t('eraseArm');setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent=t('erase')}},4000);return}
@@ -848,7 +871,7 @@ function drawSetup(){const body=[
   ()=>`<p>${t('welcome')}</p><h2 id="setupH">${t('s1')}</h2><p class="hint">${t('s1h')}</p><div class="chips">${pressed('chrono','morning','☀️ '+t('morningP'))}${pressed('chrono','night','🌙 '+t('nightP'))}</div>`,
   ()=>`<h2 id="setupH">${t('s2')}</h2><p class="hint">${t('s2h')}</p>${dayChips('workDays')}<div class="grid2"><div><label class="f" for="leaveIn">${t('leaveL')}</label><input type="time" id="leaveIn" value="${draft.leave}"></div><div><label class="f" for="homeIn">${t('homeL')}</label><input type="time" id="homeIn" value="${draft.home}"></div></div>`,
   ()=>`<h2 id="setupH">${t('s3')}</h2><p class="hint">${t('s3h')}</p>${dayChips('trainDays')}<div class="chips">${pressed('trainWhen','before',t('before'))}${pressed('trainWhen','lunch',t('lunchT'))}${pressed('trainWhen','after',t('after'))}</div><label class="f">${t('lenL')}</label><div class="chips">${[30,45,60,75].map(n=>pressed('trainLen',n,n+' min')).join('')}</div><label class="f">${t('whereL')}</label><div class="chips">${pressed('trainWhere','home',t('wHome'))}${pressed('trainWhere','gym',t('wGym'))}</div>${draft.trainWhere==='gym'?`<p class="hint">${t('gymNote')}</p>`:''}`,
-  ()=>`<h2 id="setupH">${t('s4')}</h2><p class="hint">${t('s4h')}</p>${dayChips('prepDay')}<label class="f">${t('goal')}</label><div class="chips">${['strength','muscle','fat','maintain','energy'].map(g=>`<button class="chip" data-g="${g}" aria-pressed="${(draft._goal||S.goal.type)===g}">${t('g'+g[0].toUpperCase()+g.slice(1))}</button>`).join('')}</div>`][step]();
+  ()=>`<h2 id="setupH">${t('s4')}</h2><p class="hint">${t('s4h')}</p>${dayChips('prepDay')}<label class="f">${t('goal')}</label><div class="chips">${GOALS.map(g=>`<button class="chip" data-g="${g}" aria-pressed="${(draft._goal||S.goal.type)===g}">${t('g'+g[0].toUpperCase()+g.slice(1))}</button>`).join('')}</div>`][step]();
   $('setupIn').innerHTML=`<div class="dots" aria-label="${t('stepOf',{n:step+1})}">${[0,1,2,3].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</div>${body}
   <div class="actions">${step?`<button class="btn sec" id="sBack">${t('back')}</button>`:''}<button class="btn" id="sNext">${step===3?t('done'):t('nextB')}</button></div>
   ${step===0&&!S.setup.done?`<p style="text-align:center;margin:8px 0 0"><button class="link" id="sSkip">${t('skip')}</button></p>`:''}`;

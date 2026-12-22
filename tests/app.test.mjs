@@ -233,3 +233,34 @@ test('pick my meals: the dinners I tick all land in the week, hands-off ones on 
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('coaching: one goal question sets protein and calories, waist and weight trend, tips in place', async () => {
+  const setup = { done: true, chrono: 'morning', workDays: [0, 1, 2, 3, 4], leave: '08:00', home: '18:00', trainDays: [0, 2], trainWhen: 'after', trainLen: 45, prepDay: 6, people: 1 };
+  // an older goal ("energy") becomes "keep my muscle"; Sunday was a workout, so Monday shows the soreness tip
+  const { ctx, page, errors } = await phone({ state: { lang: 'en', setup: { ...setup, trainDays: [0, 2, 6] }, goal: { type: 'energy', words: '' },
+    body: { unit: 'metric', height: 170, entries: [{ d: '2026-11-02', kg: 72, w: 84 }, { d: '2026-11-23', kg: 71.6, w: 82.5 }], bf: null, waist: null } } });
+  assert.match(await page.locator('#v-today').innerText(), /Soreness isn’t needed/);
+  await page.click('#tab-me');
+  assert.equal(await page.getAttribute('[data-goal="keep"]', 'aria-pressed'), 'true');
+  assert.equal(await page.locator('[data-goal]').count(), 3);
+  assert.match(await page.locator('#v-me').innerText(), /115 g of protein a day \(1\.6 g per kg\) · about 2,200 kcal a day/);
+  await page.click('[data-goal="fat"]');
+  assert.match(await page.locator('#v-me').innerText(), /129 g of protein a day \(1\.8 g per kg\) · about 1,900 kcal a day/);
+  assert.match(await page.locator('#v-me').innerText(), /doctor or pharmacist/);
+  // log today's waist only: weight is kept, waist trend grows
+  await page.fill('#wIn', ''); await page.fill('#waIn', '81'); await page.click('#saveBody');
+  const me = await page.locator('#v-me').innerText();
+  assert.match(me, /Waist −3 cm since/);
+  assert.match(me, /Weight −0\.4 kg since/);
+  assert.equal(await page.locator('#v-me svg.spark').count(), 2);
+  const e = await page.evaluate(() => JSON.parse(localStorage.getItem('cadence.v1')).body.entries);
+  assert.deepEqual(e.at(-1), { d: '2026-12-14', w: 81 });
+  // the Week tab shows the zone split and protein per meal
+  await page.click('#tab-week');
+  const wk = await page.locator('#v-week').innerText();
+  assert.match(wk, /strength twice a week\. You have 3 strength workouts planned ✓/);
+  await page.click('#tab-today');
+  assert.match(await page.locator('#v-today').innerText(), /about 35 g of protein at each meal/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

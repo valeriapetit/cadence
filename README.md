@@ -23,6 +23,7 @@ Current version: **alpha 0.1** (shown at the bottom of the app and added to ever
 - **Workouts tab**: the next workout in big type, with each exercise (home or gym version), sets × reps and one form tip. Move a workout to another day or time, or skip it, and the meals re-plan around it (nothing left cooking while you're at the gym). One tap marks it done. A simple strength A/B plan, or "my own program" (just the times). Adding your own program is on the roadmap.
 - **Pick my meals** (Week tab): tick the dinners you want for this week or next, and the breakfast; Cadence puts each one on the best night (hands-off dishes on workout nights) and fills the gaps.
 - **Swap an ingredient**: tap ⇄ next to an ingredient in a recipe to swap it for a similar food (chicken for tofu, rice for quinoa…). Macros and the shopping list follow, and the swap stays for that recipe until you undo it.
+- **Coaching, free to run**: short tips where they help (soreness, a balanced week, protein per meal), one goal question (lose fat / keep my muscle / build muscle) that sets protein and a rough calorie goal, and a waist-and-weight log with trend lines, stored only on your phone.
 - **Change any meal**: tap a breakfast, lunch, dinner or snack in Today or Week, then "Change this meal" to pick another one for that day (or no snack). Leftovers and the shopping list follow.
 - **French and English**, one tap to switch. Light and dark follow the phone.
 - Tip jar (the same as Trajet's), Roadmap page (`roadmap.html`).
