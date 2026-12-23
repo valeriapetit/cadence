@@ -18,7 +18,7 @@
 <meta property="og:title" content="Cadence">
 <meta property="og:description" content="Your week of meals and workouts, timed to your routine. Free, ad-free, private.">
 <title>Cadence</title>
-<meta name="claude:search" content="Cadence, a free phone app that plans a week of meals and workouts around a busy routine. Four-tap setup, a daily timeline (start a hands-off dish, train, eat when it is ready), prep-day lists, recipes with estimated macros and a protein nudge. Frosted glass panels on warm paper, French and English.">
+<meta name="claude:search" content="Cadence, a free phone app that plans a week of meals and workouts around a busy routine. Five-tap setup, a daily timeline (start a hands-off dish, train, eat when it is ready), prep-day lists, recipes with estimated macros and a protein nudge. Frosted glass panels on warm paper, French and English.">
 <style>
 /* VOICE: a calm coach and home cook in your pocket: "start the sheet pan at 6:10, train, eat at 7:15"
    IDEA: Liquid Glass (same family as Trajet and Home Sweet Home) over a kitchen-timer dial
@@ -155,6 +155,7 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
 .sess:first-of-type{border-top:0}.sess .d{flex:1}.sess .d small{display:block;color:var(--mute);font-size:13px}.sess.skip .d b{text-decoration:line-through;opacity:.6}
 .ok{color:var(--success);font-weight:600}
 .chip[disabled]{opacity:.35;cursor:default}
+.chip.q.some{border-style:dashed}.chip.q.never{text-decoration:line-through;text-decoration-thickness:1.5px}
 .tipl{background:var(--accent-soft);border-radius:var(--radius-lg);padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.4}.glass>.tipl:first-child{margin:0}
 .trend{margin-top:10px}.trend p{margin:0 0 4px}.spark{display:block;width:100%;height:44px;color:var(--mute)}.trend.waist .spark{color:var(--primary)}.spark circle{fill:currentColor}
 .row .ck{width:28px;height:28px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--on-primary)}.row[aria-pressed="true"] .ck{background:var(--primary);border-color:transparent}
@@ -270,7 +271,7 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  kindQ:'They are for',save:'Save',saved:'Saved ✓ {n} recipe(s) added.',lookup:'Look up the missing ones on Open Food Facts',lookupNote:'Sends only the ingredient names to Open Food Facts (free and open). Nothing about you.',lookupDone:'Found {n} on Open Food Facts.',lookupFail:"Open Food Facts didn't answer. Try again later.",
  routine:'My routine',editRoutine:'Edit my routine',morningP:'Morning person',nightP:'Night person',works:'Works {days}, {leave}–{home}',trains:'Trains {days}, {when}, {len} min, {where}',preps:'Preps on {day}',
  before:'before work',lunchT:'at lunch',after:'after work',
- gKeep:'Keep my muscle',goalQ:'What matters most right now?',goalLine:'{p} g of protein a day ({k} g per kg) · about {c} kcal a day',goalGap:{fat:'A small gap of about 300 kcal under what you burn, so you lose fat, not muscle',keep:'About what you burn',muscle:'A small surplus of about 200 kcal, enough to build without much fat'},kcalNote:'A rough estimate from your weight only. Your waist trend says more than any number here.',medNote:'On a medicine like a GLP-1 (Ozempic, Wegovy, Mounjaro), or living with a health condition? Ask your doctor or pharmacist before you change how you eat or train.',kcalGoal:'goal',perMeal:'Aim for about {n} g of protein at each meal; the snack covers the rest.',soreTip:'Sore from yesterday’s workout? Easy movement (a walk), a warm shower, protein and sleep help it pass. Soreness isn’t needed for progress.',zoneTip:'A good week: mostly easy movement (walks, bike rides), one or two short hard efforts, and strength twice a week. {n}',zoneOk:'You have {n} strength workouts planned ✓',zoneAdd:'You have {n} strength workout planned; a second one helps.|You have {n} strength workouts planned; two a week helps.',trendWaist:'Waist {d} since {date}',trendWeight:'Weight {d} since {date}',trendTip:'Waist over weight: if your waist goes down while your weight holds, you’re likely losing fat and keeping muscle.',trendStart:'Save your numbers once a week or so, and a trend line shows up here.',goal:'My goal',gStrength:'Get stronger',gMuscle:'Build muscle',gFat:'Lose fat',gMaintain:'Stay as I am',gEnergy:'More energy',goalWords:'In my own words (optional)',
+ gKeep:'Keep my muscle',goalQ:'What matters most right now?',goalLine:'{p} g of protein a day ({k} g per kg) · about {c} kcal a day',goalGap:{fat:'A small gap of about 300 kcal under what you burn, so you lose fat, not muscle',keep:'About what you burn',muscle:'A small surplus of about 200 kcal, enough to build without much fat'},kcalNote:'A rough estimate from your weight only. Your waist trend says more than any number here.',medNote:'On a medicine like a GLP-1 (Ozempic, Wegovy, Mounjaro), or living with a health condition? Ask your doctor or pharmacist before you change how you eat or train.',kcalGoal:'goal',perMeal:'Aim for about {n} g of protein at each meal; the snack covers the rest.',soreTip:'Sore from yesterday’s workout? Easy movement (a walk), a warm shower, protein and sleep help it pass. Soreness isn’t needed for progress.',zoneTip:'A good week: mostly easy movement (walks, bike rides), one or two short hard efforts, and strength twice a week. {n}',zoneOk:'You have {n} strength workouts planned ✓',zoneAdd:'You have {n} strength workout planned; a second one helps.|You have {n} strength workouts planned; two a week helps.',trendWaist:'Waist {d} since {date}',trendWeight:'Weight {d} since {date}',trendTip:'Waist over weight: if your waist goes down while your weight holds, you’re likely losing fat and keeping muscle.',trendStart:'Save your numbers once a week or so, and a trend line shows up here.',eatH:'How I eat',eatH2:'How you eat',eatHint:'Allergies are never planned. Cadence swaps the ingredient when it safely can, and leaves the recipe out when it can’t.',dAll:'Everything',dPesc:'Pescatarian',dVeg:'Vegetarian',dVegan:'Vegan',allergiesL:'Allergies',aPeanut:'Peanuts',aTreenut:'Tree nuts',aMilk:'Milk',aEgg:'Eggs',aFish:'Fish',aShellfish:'Crustaceans & shellfish',aSesame:'Sesame',aSoy:'Soy',aGluten:'Wheat & gluten',aMustard:'Mustard',aSulphite:'Sulphites',foodsL:'Foods I’d rather skip (optional)',foodsHint:'Tap once: from time to time (at most once a week). Twice: never. Three times: back to yes.',fSome:'from time to time',fNever:'never',qMushroom:'Mushrooms',qFish:'Fish',qShellfish:'Seafood',qRedmeat:'Red meat',qPork:'Pork',qTofu:'Tofu & tempeh',qBeans:'Beans & lentils',qEgg:'Eggs',qCheese:'Cheese',qSpicy:'Spicy',qCoconut:'Coconut',qOnion:'Onion',qPepper:'Bell peppers',qZucchini:'Zucchini',qBrassica:'Broccoli & cauliflower',qSweetpotato:'Sweet potato',qAvocado:'Avocado',qCilantro:'Fresh cilantro',adaptedTag:'adapted for you',aMeat:'Meat',aHoney:'Honey',skipPart:'Skip this part: {x}',labels:'Check labels: packaged foods can have traces. Cadence reads ingredient names, not labels.',contains:'Contains: {list}',adapted:'Adapted for you, instead of {x}',leftOut:'Left out for you: {x}',hiddenN:'{n} recipe hidden: not safe for how you eat ({list}).|{n} recipes hidden: not safe for how you eat ({list}).',noDinner:'No recipe fits how you eat yet. Add your own in Recipes.',sometimes:'From time to time',goal:'My goal',gStrength:'Get stronger',gMuscle:'Build muscle',gFat:'Lose fat',gMaintain:'Stay as I am',gEnergy:'More energy',goalWords:'In my own words (optional)',
  body:'Body numbers',weight:'Weight',height:'Height',bf:'Body fat % (optional)',waist:'Waist (optional)',addWeight:'Save today’s numbers',bmi:'BMI {n}',
  bmiNote:'BMI only looks at weight and height, so it often reads people who build muscle as “overweight”. Your waist, your lifts and how you feel say more.',
  since:'{d} since {date}',onlyPhone:'Stays only on this phone.',
@@ -285,8 +286,8 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  s2:'When do you work?',s2h:'Shift work? Put your usual shift; a night shift works too.',leaveL:'I leave at',homeL:'I get home at',noWork:'No fixed work days',
  s3:'When do you train?',s3h:'Pick your usual days. You can change them any time.',lenL:'How long',whereL:'Where',wHome:'🏠 At home',wGym:'🏋️ At a gym',gymNote:'At a gym, nothing cooks while you are out (no oven left on): workout nights use the slow cooker, leftovers or a quick dish after.',
  s4:'Prep day and goal',s4h:'On prep day, I show you what to make ahead for the week.',
- nextB:'Next',back:'Back',skip:'Skip, use the defaults',done:'See my week',stepOf:'Step {n} of 4',
- welcome:'Hi! 👋 Four quick taps and your week is planned.',
+ nextB:'Next',back:'Back',skip:'Skip, use the defaults',done:'See my week',stepOf:'Step {n} of 5',s5:'How you eat',s5h:'Pre-filled: change only what’s true for you.',
+ welcome:'Hi! 👋 Five quick taps and your week is planned.',
  leftHome:'Back home',none:'—'},
 fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:'Moi',close:'Fermer',
  alphaNote:"On est en alpha. Cadence fonctionne, mais c'est encore en plein test : attends-toi à des petits pépins, et dis-moi quand quelque chose cloche.",
@@ -317,7 +318,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  kindQ:'Elles sont pour le',save:'Enregistrer',saved:'Enregistré ✓ {n} recette(s) ajoutée(s).',lookup:'Chercher les manquants dans Open Food Facts',lookupNote:"Envoie seulement le nom des ingrédients à Open Food Facts (gratuit et ouvert). Rien sur toi.",lookupDone:'{n} trouvé(s) dans Open Food Facts.',lookupFail:"Open Food Facts n'a pas répondu. Réessaie plus tard.",
  routine:'Ma routine',editRoutine:'Modifier ma routine',morningP:'Personne du matin',nightP:'Personne du soir',works:'Travaille {days}, {leave}–{home}',trains:"S'entraîne {days}, {when}, {len} min, {where}",preps:'Prépare le {day}',
  before:'avant le travail',lunchT:'le midi',after:'après le travail',
- gKeep:'Garder mon muscle',goalQ:'Qu’est-ce qui compte le plus en ce moment ?',goalLine:'{p} g de protéines par jour ({k} g par kg) · environ {c} kcal par jour',goalGap:{fat:'Un petit écart d’environ 300 kcal sous ce que tu dépenses, pour perdre du gras et non du muscle',keep:'À peu près ce que tu dépenses',muscle:'Un petit surplus d’environ 200 kcal, assez pour bâtir sans trop de gras'},kcalNote:'Une estimation grossière, d’après ton poids seulement. La tendance de ton tour de taille en dit plus que n’importe quel chiffre ici.',medNote:'Tu prends un médicament comme un GLP-1 (Ozempic, Wegovy, Mounjaro) ou tu vis avec un problème de santé ? Demande à ton médecin ou ton pharmacien avant de changer ta façon de manger ou de t’entraîner.',kcalGoal:'objectif',perMeal:'Vise environ {n} g de protéines à chaque repas ; la collation fait le reste.',soreTip:'Courbaturé·e après l’entraînement d’hier ? Bouger doucement (une marche), une douche chaude, des protéines et du sommeil aident. Pas besoin d’avoir mal pour progresser.',zoneTip:'Une bonne semaine : surtout du mouvement facile (marche, vélo), un ou deux efforts courts et intenses, et de la force deux fois par semaine. {n}',zoneOk:'Tu as {n} entraînements de force prévus ✓',zoneAdd:'Tu as {n} entraînement de force prévu ; un deuxième aide.|Tu as {n} entraînements de force prévus ; deux par semaine, ça aide.',trendWaist:'Tour de taille {d} depuis le {date}',trendWeight:'Poids {d} depuis le {date}',trendTip:'Le tour de taille avant le poids : s’il baisse pendant que ton poids reste stable, tu perds probablement du gras en gardant ton muscle.',trendStart:'Enregistre tes mesures environ une fois par semaine et une courbe apparaît ici.',goal:'Mon objectif',gStrength:'Devenir plus fort·e',gMuscle:'Prendre du muscle',gFat:'Perdre du gras',gMaintain:'Rester comme je suis',gEnergy:"Plus d'énergie",goalWords:'Dans mes mots (facultatif)',
+ gKeep:'Garder mon muscle',goalQ:'Qu’est-ce qui compte le plus en ce moment ?',goalLine:'{p} g de protéines par jour ({k} g par kg) · environ {c} kcal par jour',goalGap:{fat:'Un petit écart d’environ 300 kcal sous ce que tu dépenses, pour perdre du gras et non du muscle',keep:'À peu près ce que tu dépenses',muscle:'Un petit surplus d’environ 200 kcal, assez pour bâtir sans trop de gras'},kcalNote:'Une estimation grossière, d’après ton poids seulement. La tendance de ton tour de taille en dit plus que n’importe quel chiffre ici.',medNote:'Tu prends un médicament comme un GLP-1 (Ozempic, Wegovy, Mounjaro) ou tu vis avec un problème de santé ? Demande à ton médecin ou ton pharmacien avant de changer ta façon de manger ou de t’entraîner.',kcalGoal:'objectif',perMeal:'Vise environ {n} g de protéines à chaque repas ; la collation fait le reste.',soreTip:'Courbaturé·e après l’entraînement d’hier ? Bouger doucement (une marche), une douche chaude, des protéines et du sommeil aident. Pas besoin d’avoir mal pour progresser.',zoneTip:'Une bonne semaine : surtout du mouvement facile (marche, vélo), un ou deux efforts courts et intenses, et de la force deux fois par semaine. {n}',zoneOk:'Tu as {n} entraînements de force prévus ✓',zoneAdd:'Tu as {n} entraînement de force prévu ; un deuxième aide.|Tu as {n} entraînements de force prévus ; deux par semaine, ça aide.',trendWaist:'Tour de taille {d} depuis le {date}',trendWeight:'Poids {d} depuis le {date}',trendTip:'Le tour de taille avant le poids : s’il baisse pendant que ton poids reste stable, tu perds probablement du gras en gardant ton muscle.',trendStart:'Enregistre tes mesures environ une fois par semaine et une courbe apparaît ici.',eatH:'Comment je mange',eatH2:'Comment tu manges',eatHint:'Les allergies ne sont jamais planifiées. Cadence remplace l’ingrédient quand c’est sûr, et laisse la recette de côté sinon.',dAll:'De tout',dPesc:'Pescétarien·ne',dVeg:'Végétarien·ne',dVegan:'Végétalien·ne',allergiesL:'Allergies',aPeanut:'Arachides',aTreenut:'Noix',aMilk:'Lait',aEgg:'Œufs',aFish:'Poisson',aShellfish:'Crustacés et mollusques',aSesame:'Sésame',aSoy:'Soya',aGluten:'Blé et gluten',aMustard:'Moutarde',aSulphite:'Sulfites',foodsL:'Aliments que je préfère éviter (facultatif)',foodsHint:'Une touche : de temps en temps (au plus une fois par semaine). Deux : jamais. Trois : retour à oui.',fSome:'de temps en temps',fNever:'jamais',qMushroom:'Champignons',qFish:'Poisson',qShellfish:'Fruits de mer',qRedmeat:'Viande rouge',qPork:'Porc',qTofu:'Tofu et tempeh',qBeans:'Légumineuses',qEgg:'Œufs',qCheese:'Fromage',qSpicy:'Épicé',qCoconut:'Noix de coco',qOnion:'Oignon',qPepper:'Poivrons',qZucchini:'Courgette',qBrassica:'Brocoli et chou-fleur',qSweetpotato:'Patate douce',qAvocado:'Avocat',qCilantro:'Coriandre fraîche',adaptedTag:'adapté pour toi',aMeat:'Viande',aHoney:'Miel',skipPart:'Saute cette partie : {x}',labels:'Lis les étiquettes : les aliments emballés peuvent contenir des traces. Cadence lit le nom des ingrédients, pas les étiquettes.',contains:'Contient : {list}',adapted:'Adapté pour toi, au lieu de {x}',leftOut:'Retiré pour toi : {x}',hiddenN:'{n} recette cachée : pas sûre pour ta façon de manger ({list}).|{n} recettes cachées : pas sûres pour ta façon de manger ({list}).',noDinner:'Aucune recette ne convient encore à ta façon de manger. Ajoute les tiennes dans Recettes.',sometimes:'De temps en temps',goal:'Mon objectif',gStrength:'Devenir plus fort·e',gMuscle:'Prendre du muscle',gFat:'Perdre du gras',gMaintain:'Rester comme je suis',gEnergy:"Plus d'énergie",goalWords:'Dans mes mots (facultatif)',
  body:'Mes mesures',weight:'Poids',height:'Taille',bf:'% de gras (facultatif)',waist:'Tour de taille (facultatif)',addWeight:"Enregistrer les mesures d'aujourd'hui",bmi:'IMC {n}',
  bmiNote:"L'IMC ne regarde que le poids et la taille : il classe souvent « en surpoids » les gens qui prennent du muscle. Ton tour de taille, tes charges et comment tu te sens en disent plus.",
  since:'{d} depuis le {date}',onlyPhone:'Reste seulement sur ce téléphone.',
@@ -332,15 +333,15 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  s2:'Quand travailles-tu ?',s2h:'Horaire de quart ? Mets ton quart habituel ; un quart de nuit, ça marche aussi.',leaveL:'Je pars à',homeL:'Je rentre à',noWork:'Pas de jours fixes',
  s3:"Quand t'entraînes-tu ?",s3h:'Choisis tes jours habituels. Tu peux les changer en tout temps.',lenL:'Durée',whereL:'Où',wHome:'🏠 À la maison',wGym:'🏋️ Au gym',gymNote:'Au gym, rien ne cuit pendant ton absence (pas de four allumé) : les soirs d’entraînement, c’est mijoteuse, restes ou un plat rapide après.',
  s4:'Jour de préparation et objectif',s4h:"Le jour de préparation, je te montre quoi préparer d'avance pour la semaine.",
- nextB:'Suivant',back:'Retour',skip:'Passer, garder les choix par défaut',done:'Voir ma semaine',stepOf:'Étape {n} sur 4',
- welcome:'Salut ! 👋 Quatre petits choix et ta semaine est planifiée.',
+ nextB:'Suivant',back:'Retour',skip:'Passer, garder les choix par défaut',done:'Voir ma semaine',stepOf:'Étape {n} sur 5',s5:'Comment tu manges',s5h:'Déjà rempli : change seulement ce qui s’applique à toi.',
+ welcome:'Salut ! 👋 Cinq petits choix et ta semaine est planifiée.',
  leftHome:'Retour à la maison',none:'—'}
 };
 
 /* ---------- saved on this phone only ---------- */
 const KEY='cadence.v1';
 const DEF={lang:null,setup:{done:false,chrono:'morning',workDays:[0,1,2,3,4],leave:'08:00',home:'18:00',trainDays:[0,2,4],trainWhen:'after',trainWhere:'home',trainLen:45,prepDay:6,people:1},
-  goal:{type:'keep',words:''},body:{unit:'metric',height:null,entries:[],bf:null,waist:null},supps:[],mine:[],foods:[],plans:{},program:'ab',wo:{},isw:{}};
+  goal:{type:'keep',words:''},body:{unit:'metric',height:null,entries:[],bf:null,waist:null},supps:[],mine:[],foods:[],plans:{},program:'ab',wo:{},isw:{},eat:{diet:'all',allergy:[],foods:{}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const addDaysQ=(date,n)=>{const d=new Date(date);d.setDate(d.getDate()+n);return d};
 const ymdQ=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -377,6 +378,93 @@ const SUBS={'chicken-thigh':['chicken-breast','pork-tenderloin','tofu'],'chicken
 /* a food's name in the app's language: the first French-looking name for French */
 const foodName=k=>{const f=FOOD[k];if(!f)return k;if(lang!=='fr')return f.n[0];
   return f.n.find(n=>/[éèàçêôû]|^(de|d'|cuisse|poitrine|dinde|boeuf|saumon|morue|crevette|thon|oeuf|œuf|yogourt|lait|fromage|haricots|pois|lentilles|riz|flocons|pâtes|patate|pomme|brocoli|chou|poivron|oignon|ail|carotte|courgette|épinards|tomate|champignons|maïs|concombre|avocat|banane|petits|citron|huile|beurre|amandes|graines|sirop|miel|bouillon|sauce|tofu|tempeh|quinoa|couscous)/.test(n))||f.n[0]};
+
+/* ---------- how you eat: diet, allergies, foods you skip (CAD-16, CAD-17) ----------
+   Every ingredient gets tags, from its food key and from its words (English and French, so imported recipes are caught too).
+   A forbidden tag: swap the ingredient for the first safe alternative, leave it out if it's minor, or leave the recipe out.
+   When in doubt, it counts as "contains". */
+const ALG=['peanut','treenut','milk','egg','fish','shellfish','sesame','soy','gluten','mustard','sulphite'];
+const QUIZ=['mushroom','fish','shellfish','redmeat','pork','tofu','beans','egg','cheese','spicy','coconut','onion','pepper','zucchini','brassica','sweetpotato','avocado','cilantro'];
+const DIETS={all:[],pesc:['meat'],veg:['meat','fish','shellfish'],vegan:['meat','fish','shellfish','milk','egg','honey']};
+const KEY_TAGS={'chicken-thigh':'meat','chicken-breast':'meat','ground-turkey':'meat','ground-beef':'meat redmeat','pork-tenderloin':'meat pork',
+  salmon:'fish',cod:'fish','tuna-can':'fish',shrimp:'shellfish',tofu:'soy tofu',tempeh:'soy tofu',edamame:'soy beans','soy-milk':'soy','soy-sauce':'soy gluten','gf-tamari':'soy','soy-yogurt':'soy',
+  egg:'egg','egg-white':'egg',whey:'milk','greek-yogurt':'milk',yogurt:'milk',milk:'milk',butter:'milk',cottage:'milk cheese',cheddar:'milk cheese',mozzarella:'milk cheese',feta:'milk cheese',parmesan:'milk cheese',
+  'black-beans':'beans',chickpeas:'beans','kidney-beans':'beans','red-lentils':'beans',hummus:'beans sesame',
+  pasta:'gluten',couscous:'gluten',tortilla:'gluten',bread:'gluten',gnocchi:'gluten',oats:'gluten',
+  broccoli:'brassica',cauliflower:'brassica',cabbage:'brassica',kale:'brassica','bell-pepper':'pepper',onion:'onion',zucchini:'zucchini',mushroom:'mushroom','sweet-potato':'sweetpotato',avocado:'avocado',
+  'peanut-butter':'peanut',almonds:'treenut',pesto:'treenut milk cheese','coconut-milk':'coconut','coconut-aminos':'coconut','curry-paste':'shellfish fish spicy',honey:'honey'};
+const NOT=/coconut (milk|cream)|lait de coco|crème de coco|(almond|soy|oat|rice|cashew) (milk|beverage)|(boisson|lait) (de soya|d'amande|d’amande|d'avoine|d’avoine)|(peanut|almond|nut|sunflower|seed|cocoa) butter|beurre (d'arachide|d’arachide|d'amande|d’amande|de cacao|de graines)|noix de (coco|muscade)|green beans?|haricots? verts?|(gluten.free|sans gluten)\s+[a-zà-ÿ'’]+|rice (noodles?|pasta|flour)|nouilles de riz|pâtes de riz|corn tortillas?|tortillas? de maïs|(almond|rice|coconut|chickpea) flour|farine (d'amande|d’amande|de riz|de coco|de pois chiches)|ground coriander|coriandre moulue|coriander seeds?|graines de coriandre|cream of tartar/g;
+const TAG_RE={
+  peanut:/peanut|arachide|cacahu/, treenut:/almond|amande|cashew|cajou|walnut|\bnoix\b|pecan|pacane|hazelnut|noisette|pistach|pine nut|pignon|macadamia|nutella|praline|marzipan|massepain|\bnuts\b/,
+  milk:/milk|\blait|cheese|fromage|butter|beurre|cream|crème|creme|yogh?o?urt|yaourt|whey|lactos|ghee|parmesan|feta|mozzarella|ricotta|cheddar|skyr|kefir|paneer/,
+  egg:/\beggs?\b|œuf|oeuf|mayo|meringue/, fish:/fish|poisson|salmon|saumon|\bcod\b|morue|tuna|thon|tilapia|halibut|flétan|trout|truite|sardine|anchov|anchois|mackerel|maquereau|haddock|aiglefin|pollock|goberge|nuoc|worcestershire|caesar|césar/,
+  shellfish:/shrimp|prawn|crevette|\bcrab|crabe|lobster|homard|scallop|pétoncle|mussel|\bmoules?\b|clam|palourde|oyster|huître|squid|calmar|octopus|pieuvre|curry paste|pâte de cari|pâte de curry/,
+  sesame:/sesame|sésame|tahini|tahin|hummus|houmous|hoummos|za.?atar/, soy:/\bsoy|soja|soya|tofu|tempeh|edamame|miso|tamari|teriyaki|hoisin/,
+  gluten:/wheat|\bblé|flour|farine|bread|\bpain\b|pasta|\bpâtes\b|spaghetti|penne|noodle|nouille|couscous|tortilla|\bpita|naan|bulgu?r|boulgour|barley|\borge\b|\brye\b|seigle|spelt|épeautre|semolina|semoule|gnocchi|crouton|panko|breadcrumb|chapelure|\boats?\b|avoine|soy sauce|sauce soya|sauce soja|seitan|\bbeer|bière|teriyaki|hoisin/,
+  mustard:/mustard|moutarde|dijon/, sulphite:/sulph|sulfit|\bwine|\bvin\b|vinegar|vinaigre|dried (apricot|fruit)|fruits séchés|abricots séchés|raisins secs/,
+  meat:/chicken|poulet|beef|bœuf|boeuf|\bpork|\bporc|turkey|dinde|bacon|\bham\b|jambon|sausage|saucisse|lamb|agneau|\bveal|\bveau|prosciutto|pepperoni|chorizo|gelatin|gélatine|\blard\b|bison|duck|canard/,
+  honey:/honey|\bmiel/, mushroom:/mushroom|champignon/, redmeat:/beef|bœuf|boeuf|lamb|agneau|\bveal|\bveau|bison|venison|chevreuil/,
+  pork:/\bpork|\bporc|bacon|\bham\b|jambon|prosciutto|chorizo|sausage|saucisse|pancetta|lardon/, tofu:/tofu|tempeh/,
+  beans:/\bbeans?\b|haricot|lentil|lentille|chickpea|pois chiche|hummus|houmous|edamame/, cheese:/cheese|fromage|cheddar|feta|parmesan|mozzarella|ricotta|paneer|halloumi/,
+  spicy:/chili|chilli|piment|jalape|sriracha|cayenne|hot sauce|sauce piquante|curry paste|pâte de cari|harissa|chipotle|gochujang|red pepper flakes/,
+  coconut:/coconut|noix de coco|\bcoco\b|lait de coco/, onion:/onion|oignon|shallot|échalote|leek|poireau/, pepper:/bell pepper|poivron/, zucchini:/zucchini|courgette/,
+  brassica:/broccoli|brocoli|cauliflower|chou|cabbage|kale|brussels|bok choy/, sweetpotato:/sweet potato|patate douce/, avocado:/avocado|avocat|guacamole/, cilantro:/cilantro|coriander|coriandre/};
+/* alternatives, best first; '-' means "leave it out" (only for minor ingredients) */
+const ALT={'chicken-thigh':['chicken-breast','pork-tenderloin','salmon','tofu','chickpeas'],'chicken-breast':['chicken-thigh','pork-tenderloin','shrimp','tofu','chickpeas'],
+  'ground-turkey':['ground-beef','tempeh','black-beans'],'ground-beef':['ground-turkey','tempeh','black-beans'],'pork-tenderloin':['chicken-breast','chicken-thigh','tofu','chickpeas'],
+  salmon:['cod','chicken-thigh','tofu','chickpeas'],cod:['salmon','chicken-breast','tofu','chickpeas'],shrimp:['chicken-breast','cod','tofu','chickpeas'],'tuna-can':['chickpeas','chicken-breast'],
+  tofu:['tempeh','chickpeas','chicken-breast'],tempeh:['tofu','black-beans'],'egg-white':['tofu'],whey:['pea-protein'],
+  'greek-yogurt':['yogurt','soy-yogurt'],yogurt:['greek-yogurt','soy-yogurt'],cottage:['greek-yogurt','soy-yogurt','-'],milk:['soy-milk'],'soy-milk':['milk'],
+  cheddar:['mozzarella','-'],mozzarella:['cheddar','-'],feta:['-'],parmesan:['-'],butter:['olive-oil'],
+  'black-beans':['kidney-beans','chickpeas'],chickpeas:['black-beans','kidney-beans','tofu','chicken-breast'],'kidney-beans':['black-beans','chickpeas'],edamame:['chickpeas','tofu'],
+  rice:['quinoa'],'brown-rice':['rice','quinoa'],quinoa:['rice'],couscous:['quinoa','rice'],pasta:['gf-pasta'],oats:['gf-oats'],bread:['gf-bread'],gnocchi:['potato'],
+  potato:['sweet-potato'],'sweet-potato':['potato'],broccoli:['green-beans','zucchini'],cauliflower:['broccoli','zucchini'],cabbage:['spinach'],kale:['spinach'],spinach:['kale'],
+  'bell-pepper':['zucchini','carrot'],zucchini:['bell-pepper','carrot'],mushroom:['zucchini','bell-pepper'],onion:['-'],garlic:['-'],avocado:['-'],tomato:['cucumber'],
+  'coconut-milk':['greek-yogurt'],honey:['maple'],maple:['honey'],'peanut-butter':['sunflower-butter'],almonds:['-'],chia:['-'],pesto:['-'],'soy-sauce':['gf-tamari','coconut-aminos']};
+for(const g in TAG_RE)TAG_RE[g]=new RegExp(norm(TAG_RE[g].source));
+const NOTN=new RegExp(norm(NOT.source),'g');
+const keyTags=k=>k&&KEY_TAGS[k]?KEY_TAGS[k].split(' '):[];
+const wordTags=txt=>{const w=norm(txt).replace(NOTN,' ');return Object.keys(TAG_RE).filter(g=>TAG_RE[g].test(w))};
+const ingTags=i=>[...new Set([...keyTags(i[1]),...(i[5]==='auto'?[]:wordTags((i[2]||'')+' / '+(i[3]||'')))])];
+const OPTIONAL=/optional|facultati/;
+/* the forbidden tags: strict ones (allergies, diet) and soft ones (foods you skip) */
+function eatRules(){const e=S.eat||{},strict=new Set([...(e.allergy||[]),...(DIETS[e.diet]||[])]),never=new Set(),some=new Set();
+  for(const [g,v] of Object.entries(e.foods||{}))if(v==='never')never.add(g);else if(v==='some')some.add(g);
+  for(const g of strict){never.delete(g);some.delete(g)}for(const g of never)some.delete(g);
+  return {strict,never,some,sig:JSON.stringify([e.diet,[...strict].sort(),[...never].sort(),[...some].sort()])}}
+let RULES=null;const rules=()=>RULES||(RULES=eatRules());
+const FIT=new WeakMap();
+function withFit(r){const R0=rules();if(!R0.strict.size&&!R0.never.size&&!R0.some.size)return r;
+  const c=FIT.get(r);if(c&&c.sig===R0.sig)return c.val;
+  const daily=r.kind!=='dinner';   // breakfast, lunch and snack repeat all week: "from time to time" counts as "never" there
+  const bad=g=>R0.strict.has(g)||R0.never.has(g)||(daily&&R0.some.has(g));
+  let out=false,changed=false;const why=new Set(),some=new Set();
+  const ing=r.ing.map(i=>{const tg=ingTags(i),hit=tg.filter(bad);
+    if(!hit.length){tg.filter(g=>R0.some.has(g)).forEach(g=>some.add(g));return i}
+    const hard=hit.some(g=>R0.strict.has(g)),orig=i[4]||i;
+    const leave=()=>{changed=true;return [0,null,leftTxt('en',i),leftTxt('fr',i),orig,'auto']};
+    if(i[1]){const alt=(ALT[i[1]]||SUBS[i[1]]||[]).find(x=>x==='-'?(i[0]||0)<=60||!hard:FOOD[x]&&!keyTags(x).some(bad));
+      if(alt==='-')return leave();
+      if(alt){changed=true;const g=i[0],txt=l=>`${g?g+' g ':''}${foodNameIn(alt,l)}`;return [g,alt,txt('en'),txt('fr'),orig,'auto']}}
+    else if(OPTIONAL.test(norm(i[2]+' '+(i[3]||'')))||(!hard&&!i[0])){changed=true;return [i[0],i[1],i[2],i[3],i[4],'note',hit]}   // keep the line, say what to skip
+    out=true;hit.forEach(g=>why.add(g));return i});
+  const val=out?{...r,out:true,why:[...why]}:changed||some.size?{...r,ing,_fs:R0.sig,some:[...some]}:r;
+  FIT.set(r,{sig:R0.sig,val});return val}
+const tagLabel=g=>ALG.includes(g)?eatLabel(g):QUIZ.includes(g)?quizLabel(g):t(g==='meat'?'aMeat':'aHoney');
+const leftTxt=(l,i)=>(l==='fr'?'Retiré pour toi : ':'Left out for you: ')+(l==='fr'?(i[3]||i[2]):(i[2]||i[3]));
+const containsOf=r=>ALG.filter(g=>r.ing.some(i=>!(i[5]==='auto'&&!i[1])&&!OPTIONAL.test(norm(i[2]+' '+(i[3]||'')))&&ingTags(i).includes(g)));
+function setEat(fn){fn(S.eat);RULES=null;MC.clear();save();render()}
+const eatLabel=g=>t('a'+g[0].toUpperCase()+g.slice(1));
+const quizLabel=g=>t('q'+g[0].toUpperCase()+g.slice(1));
+function eatHtml(e){return `<div class="chips" role="group">${Object.keys(DIETS).map(d=>`<button class="chip" data-diet="${d}" aria-pressed="${e.diet===d}">${t('d'+({all:'All',pesc:'Pesc',veg:'Veg',vegan:'Vegan'})[d])}</button>`).join('')}</div>
+  <label class="f">${t('allergiesL')}</label><div class="chips" role="group">${ALG.map(g=>`<button class="chip" data-alg="${g}" aria-pressed="${(e.allergy||[]).includes(g)}">${esc(eatLabel(g))}</button>`).join('')}</div>
+  <details class="fold"${Object.keys(e.foods||{}).length?' open':''}><summary>${t('foodsL')}</summary><p class="small">${t('foodsHint')}</p>
+   <div class="chips" role="group">${QUIZ.map(g=>{const v=(e.foods||{})[g];return `<button class="chip q${v?' '+v:''}" data-food="${g}" aria-pressed="${!!v}" aria-label="${esc(quizLabel(g)+': '+(v?t(v==='some'?'fSome':'fNever'):(lang==='fr'?'oui':'yes')))}">${v==='never'?'✕ ':v==='some'?'½ ':''}${esc(quizLabel(g))}</button>`}).join('')}</div></details>
+  <p class="small">${t('eatHint')}</p>${(e.allergy||[]).length?`<p class="small">⚠️ ${t('labels')}</p>`:''}`}
+function eatClick(e,c){if(c.dataset.diet){e.diet=c.dataset.diet;return true}
+  if(c.dataset.alg){const g=c.dataset.alg;e.allergy=(e.allergy||[]).includes(g)?e.allergy.filter(x=>x!==g):[...(e.allergy||[]),g];return true}
+  if(c.dataset.food){const g=c.dataset.food;e.foods=e.foods||{};const v=e.foods[g];if(!v)e.foods[g]='some';else if(v==='some')e.foods[g]='never';else delete e.foods[g];return true}
+  return false}
 const SWC=new Map();
 function withSwaps(r){const sw=S.isw[r.id];if(!sw||!Object.keys(sw).length)return r;
   const key=r.id+JSON.stringify(sw);if(SWC.has(key))return SWC.get(key);
@@ -385,14 +473,15 @@ function withSwaps(r){const sw=S.isw[r.id];if(!sw||!Object.keys(sw).length)retur
     return [g,k,txt('en'),txt('fr'),i]})};   // the 5th item keeps the original ingredient
   SWC.set(key,x);return x}
 const foodNameIn=(k,l)=>{const keep=lang;lang=l;const n=foodName(k);lang=keep;return n};
-const allRecipes=()=>[...window.CADENCE_RECIPES,...S.mine].map(withSwaps);
+const everyRecipe=()=>[...window.CADENCE_RECIPES,...S.mine].map(withSwaps).map(withFit);
+const allRecipes=()=>everyRecipe().filter(r=>!r.out);
 const R=id=>allRecipes().find(r=>r.id===id);
 const pick=v=>v==null?'':typeof v==='string'?v:(v[lang]||v.en||v.fr||'');
 const rn=r=>r?pick(r.name):'';
 const ingText=i=>lang==='fr'?(i[3]||i[2]):(i[2]||i[3]);
 const stepsOf=r=>Array.isArray(r.steps)?r.steps:(r.steps?.[lang]||r.steps?.en||r.steps?.fr||[]);
 const MC=new Map();
-function macros(r){const key=r.id+lang;if(MC.has(key))return MC.get(key);let k=0,p=0,c=0,f=0;const miss=[];
+function macros(r){const key=r.id+lang+(r._fs||'');if(MC.has(key))return MC.get(key);let k=0,p=0,c=0,f=0;const miss=[];
   for(const i of r.ing){const [g,fk]=i;if(g===0)continue;const fd=fk&&FOOD[fk];if(g==null||!fd){miss.push(ingText(i));continue}const x=g/100;k+=fd.v[0]*x;p+=fd.v[1]*x;c+=fd.v[2]*x;f+=fd.v[3]*x}
   const s=r.serves||1,o={kcal:Math.round(k/s),p:Math.round(p/s),c:Math.round(c/s),f:Math.round(f/s),miss};MC.set(key,o);return o}
 const mtxt=m=>`${m.kcal} ${t('kcal')} · ${m.p} g ${t('protein')}`;
@@ -425,7 +514,7 @@ function dinnerOk(r,date){if(r.kind!=='dinner')return false;if(eveningTrain(date
 let WANT=null;   // dinners picked in "Pick my meals", used first while the week is filled in
 function pickDinner(date,used,rand){
   if(WANT){const left=WANT.filter(id=>!used.includes(id)&&R(id));const fit=left.filter(id=>dinnerOk(R(id),date)),pool=fit.length?fit:left;if(pool.length)return pool[Math.floor(rand()*pool.length)]}
-  const all=allRecipes().filter(r=>dinnerOk(r,date));let pool=all.filter(r=>!used.includes(r.id));if(!pool.length)pool=all;if(!pool.length)pool=allRecipes().filter(r=>r.kind==='dinner');return pool[Math.floor(rand()*pool.length)]?.id}
+  const seen=new Set(used.flatMap(id=>R(id)?.some||[]));const all=allRecipes().filter(r=>dinnerOk(r,date)&&!(r.some||[]).some(g=>seen.has(g)));let pool=all.filter(r=>!used.includes(r.id));if(!pool.length)pool=all;if(!pool.length)pool=allRecipes().filter(r=>r.kind==='dinner');return pool[Math.floor(rand()*pool.length)]?.id}
 const batchy=r=>r&&(r.serves||1)>=3;
 function fillWeek(p,from,rand,mon){const day=d=>addDays(mon,d);
   // walk the week: lunch takes one leftover portion, a dinner can be a leftovers night when a big batch has 1+ portion left
@@ -466,7 +555,7 @@ function weekMeals(mon){
     let dn;if(p.d[d]==='left'){const y=q.find(x=>x.n>0);if(y){y.n--;dn={id:y.id,left:true}}else dn={id:'burrito-bowl'}}
     else{dn={id:p.d[d]};const r=R(p.d[d]);q.push({id:p.d[d],n:(r?.serves||2)-1})}
     q=q.filter(x=>x.n>0);
-    const so=p.so?.[d],sn=so==='none'?null:so&&R(so)?{id:so}:p.s[d]||session(addDays(mon,d))?{id:snackR.id}:null;
+    const so=p.so?.[d],sn=so==='none'?null:so&&R(so)?{id:so}:(p.s[d]||session(addDays(mon,d)))&&snackR?{id:snackR.id}:null;
     out.push({b:{id:p.bo?.[d]&&R(p.bo[d])?p.bo[d]:p.b},l,d:dn,s:sn});
   }
   return out}
@@ -496,7 +585,7 @@ function choicesHtml(slot,cur){const [k,w]=slot.split('|'),date=fromKey(k);
   return `<details class="fold" id="changeFold"><summary>↻ ${t('changeMeal')}</summary><p class="small">${esc(t('changeHint',{day:dayName(dowOf(date))}))}</p>
    ${list.map(r=>{const mm=macros(r);return `<button class="row" data-pick="${esc(slot+'|'+r.id)}"><span class="nm">${esc(rn(r))}</span><span class="mc">${mm.kcal} ${t('kcal')}<br>${mm.p} g</span></button>`}).join('')}
    ${w==='s'&&cur!=='none'?`<button class="row" data-pick="${esc(slot+'|none')}"><span class="nm">${t('noSnack')}</span></button>`:''}</details>`}
-function snackRecipe(){return R(S.supps.some(s=>/whey|prot/i.test(norm(s.name)))?'protein-shake':'yogurt-bowl')}
+function snackRecipe(){return R(S.supps.some(s=>/whey|prot/i.test(norm(s.name)))?'protein-shake':'yogurt-bowl')||allRecipes().find(r=>r.kind==='snack')||null}
 const dayMeals=date=>weekMeals(monday(date))[dowOf(date)];
 function dayMacros(m){let k=0,p=0;for(const x of [m.b,m.l,m.d,m.s]){const r=x&&R(x.id);if(!r)continue;const mm=macros(r);k+=mm.kcal;p+=mm.p}return{kcal:k,p}}
 const PER_KG={fat:1.8,keep:1.6,muscle:1.8},KCAL_GAP={fat:-300,keep:0,muscle:200};
@@ -699,9 +788,11 @@ const FILTERS=[['all','all'],['workout-night','fWorkout'],['quick','fQuick'],['p
 function vRecipes(){
   const list=allRecipes().filter(r=>{if(rFilter==='mine'&&!r.mine)return false;if(rFilter==='breakfast'&&r.kind!=='breakfast')return false;if(!['all','mine','breakfast'].includes(rFilter)&&!(r.tags||[]).includes(rFilter))return false;
     return !rQuery||norm(rn(r)+' '+r.ing.map(ingText).join(' ')).includes(norm(rQuery))});
+  const hid=everyRecipe().filter(r=>r.out);
   $('v-recipes').innerHTML=`<button class="btn" id="importOpen" style="margin-bottom:12px">${t('addMine')}</button>
   <input type="text" class="search" id="rSearch" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}" value="${esc(rQuery)}">
   <div class="chips" role="group">${FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${rFilter===k}">${t(l)}</button>`).join('')}</div>
+  ${hid.length?`<p class="small">${esc(t('hiddenN',{n:hid.length,list:hid.map(rn).join(', ')}))}</p>`:''}
   ${list.map(r=>{const m=macros(r);return `<button class="glass rc" data-open="${esc(r.id)}"><h3>${esc(rn(r))}</h3><p class="meta">${t('handsOn',{n:r.on||0})}${r.off?' · '+t('handsOff',{n:r.off>=120?Math.round(r.off/60)+' h':r.off}).replace(' h min',' h'):''}</p><p class="meta">${mtxt(m)} ${t('perPortion')}${m.miss.length?' · <span class="miss">*</span>':''}</p></button>`}).join('')}`;
   $('rSearch').oninput=e=>{rQuery=e.target.value;const pos=e.target.selectionStart;vRecipes();const i=$('rSearch');i.focus();i.setSelectionRange(pos,pos)}}
 
@@ -731,6 +822,7 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
    ${w?`<p style="margin:10px 0 2px"><b class="num">${t('goalLine',{p:proteinTarget(),k:PER_KG[S.goal.type],c:kcalTarget().toLocaleString(lang==='fr'?'fr-CA':'en-CA')})}</b></p><p class="small" style="margin:0">${esc(tg('goalGap',S.goal.type))}. ${t('kcalNote')}</p>`:`<p class="small">${t('noTarget')}</p>`}
    <p class="small">⚕️ ${t('medNote')}</p>
    <label class="f" for="goalWords">${t('goalWords')}</label><input type="text" id="goalWords" value="${esc(S.goal.words)}"></div>
+  <div class="glass" id="eatCard"><h2>${t('eatH')}</h2>${eatHtml(S.eat)}</div>
   <div class="glass"><h2>${t('body')}</h2>
    <div class="chips" role="group"><button class="chip" data-unit="metric" aria-pressed="${!imp}">kg · cm</button><button class="chip" data-unit="imperial" aria-pressed="${imp}">lb · in</button></div>
    <div class="grid2"><div><label class="f" for="wIn">${t('weight')} (${imp?'lb':'kg'})</label><input type="number" id="wIn" inputmode="decimal" step="0.1" value="${wShow}"></div>
@@ -753,6 +845,7 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
    <label class="btn sec" id="restoreBtn" style="margin-top:10px">📂 ${t('restore')}<input type="file" id="restoreIn" accept="application/json,.json,.txt" hidden></label>
    <button class="btn sec erase" id="eraseBtn" style="margin-top:10px">${t('erase')}</button></div>`;
   $('backupBtn').onclick=backup;$('restoreIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreFrom(f)};
+  $('eatCard').onclick=e=>{const c=e.target.closest('button');if(c)setEat(x=>eatClick(x,c))};
   $('goalWords').onchange=e=>{S.goal.words=e.target.value.slice(0,200);save()};
   $('saveBody').onclick=()=>{const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return Number.isFinite(v)&&v>0?v:null};
     let w=num('wIn'),h=num('hIn'),wa=num('waIn');if(imp){if(w)w/=2.20462;if(h)h*=2.54;if(wa)wa*=2.54}
@@ -778,17 +871,20 @@ function applyRestore(d){try{localStorage.setItem(KEY,JSON.stringify(d));session
 
 /* ---------- recipe sheet ---------- */
 let lastRecipe=null,swapOpen=null;
-function ingHtml(r,i,n){const orig=i[4],k=(orig||i)[1],subs=(SUBS[k]||[]).filter(x=>FOOD[x]);
-  if(!subs.length)return `<li>${esc(ingText(i))}</li>`;
+function ingHtml(r,i,n){const orig=i[4],k=(orig||i)[1],R0=rules(),subs=(SUBS[k]||[]).filter(x=>FOOD[x]&&!keyTags(x).some(g=>R0.strict.has(g)||R0.never.has(g)));
+  if(i[5]==='auto'&&!i[1])return `<li class="mute">${esc(ingText(i))}</li>`;
+  if(i[5]==='note')return `<li>${esc(ingText(i))}<span class="small" style="display:block">⚠️ ${esc(t('skipPart',{x:i[6].map(tagLabel).join(', ').toLowerCase()}))}</span></li>`;
+  if(!subs.length)return `<li>${esc(ingText(i))}${orig?`<span class="small mute" style="display:block">${esc(t(i[5]==='auto'?'adapted':'insteadOf',{x:ingText(orig)}))}</span>`:''}</li>`;
   const open=swapOpen===r.id+'|'+n;
-  return `<li class="swl"><div class="swr"><span class="swt">${esc(ingText(i))}${orig?`<span class="small mute" style="display:block">${esc(t('insteadOf',{x:ingText(orig)}))}</span>`:''}</span>
+  return `<li class="swl"><div class="swr"><span class="swt">${esc(ingText(i))}${orig?`<span class="small mute" style="display:block">${esc(t(i[5]==='auto'?'adapted':'insteadOf',{x:ingText(orig)}))}</span>`:''}${(r.some||[]).length&&ingTags(i).some(g=>r.some.includes(g))?`<span class="small" style="display:block">½ ${t('sometimes')}</span>`:''}</span>
     <button class="ib sw" data-swopen="${esc(r.id)}|${n}" aria-expanded="${open}" aria-label="${esc(t('swapIng',{x:foodName(k)}))}">⇄</button>
     </div>${open?`<div class="swc"><span class="small">${t('swapFor')}</span><div class="chips" role="group">${subs.filter(x=>x!==i[1]).map(x=>`<button class="chip" data-swto="${esc(r.id)}|${n}|${x}">${esc(foodName(x))}</button>`).join('')}${orig?`<button class="chip" data-swto="${esc(r.id)}|${n}|">${esc(t('swapKeep',{x:foodName(k)}))}</button>`:''}</div></div>`:''}</li>`}
 function openRecipe(id,slot){const r=R(id);if(!r)return;const m=macros(r);lastRecipe=[id,slot];
   $('recipeIn').innerHTML=`<div class="sheeth"><h2 id="recipeH">${esc(rn(r))}</h2><button class="ib" data-close aria-label="${t('close')}">✕</button></div>
-  <p class="meta">${t('serves',{n:r.serves||1})} · ${t('handsOn',{n:r.on||0})}${r.off?' · '+t('handsOff',{n:r.off}):''}${S.isw[r.id]?' · ⇄ '+t('yourVersion'):''}</p>
+  <p class="meta">${t('serves',{n:r.serves||1})} · ${t('handsOn',{n:r.on||0})}${r.off?' · '+t('handsOff',{n:r.off}):''}${S.isw[r.id]?' · ⇄ '+t('yourVersion'):''}${r._fs&&r.ing.some(i=>i[5])?' · ✓ '+t('adaptedTag'):''}</p>
   <p class="num"><b>${mtxt(m)}</b> ${t('perPortion')} · ${m.c} g ${lang==='fr'?'glucides':'carbs'} · ${m.f} g ${lang==='fr'?'lipides':'fat'}</p>
   ${m.miss.length?`<p class="small miss">* ${esc(t('notCounted',{list:m.miss.join(', ')}))}</p>`:''}
+  ${(()=>{const c=containsOf(r);return c.length?`<p class="small">${esc(t('contains',{list:c.map(eatLabel).join(', ').toLowerCase()}))}${S.eat.allergy.length?' · '+t('labels'):''}</p>`:''})()}
   ${pick(r.prep)?`<h3>${t('prepAhead')}</h3><p>${esc(pick(r.prep))}</p>`:''}
   <h3>${t('ingredients')}</h3><ul class="ing">${r.ing.map((i,n)=>ingHtml(r,i,n)).join('')}</ul>
   <h3>${t('steps')}</h3><ol class="steps">${stepsOf(r).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
@@ -882,18 +978,19 @@ async function offLookup(){const b=$('offLook');b.disabled=true;let found=0,fail
     catch{failed=true}}
   indexFoods();for(const r of pending)r.ing=r.ing.map(i=>i[1]||i[0]===0?i:parseIng(i[2]));save();drawPending(failed&&!found?t('lookupFail'):t('lookupDone',{n:found}))}
 
-/* ---------- setup: four quick steps, every answer pre-filled ---------- */
+/* ---------- setup: five quick steps, every answer pre-filled ---------- */
 let step=0,draft=null;
-function openSetup(){step=0;draft=clone(S.setup);drawSetup();showSheet($('setup'))}
+function openSetup(){step=0;draft=clone(S.setup);draft._eat=clone(S.eat);drawSetup();showSheet($('setup'))}
 function dayChips(key){return `<div class="chips days" role="group">${[0,1,2,3,4,5,6].map(d=>`<button class="chip" data-dk="${key}" data-d="${d}" aria-pressed="${key==='prepDay'?draft.prepDay===d:draft[key].includes(d)}" aria-label="${esc(dayName(d))}">${esc(dayName(d,'short'))}</button>`).join('')}</div>`}
 const pressed=(k,v,l)=>`<button class="chip" data-set="${k}" data-v="${v}" aria-pressed="${String(draft[k])===String(v)}">${l}</button>`;
 function drawSetup(){const body=[
   ()=>`<p>${t('welcome')}</p><h2 id="setupH">${t('s1')}</h2><p class="hint">${t('s1h')}</p><div class="chips">${pressed('chrono','morning','☀️ '+t('morningP'))}${pressed('chrono','night','🌙 '+t('nightP'))}</div>`,
   ()=>`<h2 id="setupH">${t('s2')}</h2><p class="hint">${t('s2h')}</p>${dayChips('workDays')}<div class="grid2"><div><label class="f" for="leaveIn">${t('leaveL')}</label><input type="time" id="leaveIn" value="${draft.leave}"></div><div><label class="f" for="homeIn">${t('homeL')}</label><input type="time" id="homeIn" value="${draft.home}"></div></div>`,
   ()=>`<h2 id="setupH">${t('s3')}</h2><p class="hint">${t('s3h')}</p>${dayChips('trainDays')}<div class="chips">${pressed('trainWhen','before',t('before'))}${pressed('trainWhen','lunch',t('lunchT'))}${pressed('trainWhen','after',t('after'))}</div><label class="f">${t('lenL')}</label><div class="chips">${[30,45,60,75].map(n=>pressed('trainLen',n,n+' min')).join('')}</div><label class="f">${t('whereL')}</label><div class="chips">${pressed('trainWhere','home',t('wHome'))}${pressed('trainWhere','gym',t('wGym'))}</div>${draft.trainWhere==='gym'?`<p class="hint">${t('gymNote')}</p>`:''}`,
-  ()=>`<h2 id="setupH">${t('s4')}</h2><p class="hint">${t('s4h')}</p>${dayChips('prepDay')}<label class="f">${t('goal')}</label><div class="chips">${GOALS.map(g=>`<button class="chip" data-g="${g}" aria-pressed="${(draft._goal||S.goal.type)===g}">${t('g'+g[0].toUpperCase()+g.slice(1))}</button>`).join('')}</div>`][step]();
-  $('setupIn').innerHTML=`<div class="dots" aria-label="${t('stepOf',{n:step+1})}">${[0,1,2,3].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</div>${body}
-  <div class="actions">${step?`<button class="btn sec" id="sBack">${t('back')}</button>`:''}<button class="btn" id="sNext">${step===3?t('done'):t('nextB')}</button></div>
+  ()=>`<h2 id="setupH">${t('s4')}</h2><p class="hint">${t('s4h')}</p>${dayChips('prepDay')}<label class="f">${t('goal')}</label><div class="chips">${GOALS.map(g=>`<button class="chip" data-g="${g}" aria-pressed="${(draft._goal||S.goal.type)===g}">${t('g'+g[0].toUpperCase()+g.slice(1))}</button>`).join('')}</div>`,
+  ()=>`<h2 id="setupH">${t('s5')}</h2><p class="hint">${t('s5h')}</p>${eatHtml(draft._eat)}`][step]();
+  $('setupIn').innerHTML=`<div class="dots" aria-label="${t('stepOf',{n:step+1})}">${[0,1,2,3,4].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</div>${body}
+  <div class="actions">${step?`<button class="btn sec" id="sBack">${t('back')}</button>`:''}<button class="btn" id="sNext">${step===4?t('done'):t('nextB')}</button></div>
   ${step===0&&!S.setup.done?`<p style="text-align:center;margin:8px 0 0"><button class="link" id="sSkip">${t('skip')}</button> · <label class="link" id="sRestore">${t('restore')}<input type="file" id="sRestoreIn" accept="application/json,.json,.txt" hidden></label></p>`:''}`;
   if($('sRestoreIn'))$('sRestoreIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreFrom(f,true)};
   const keep=()=>{if($('leaveIn')){draft.leave=$('leaveIn').value||draft.leave;draft.home=$('homeIn').value||draft.home}};
@@ -902,9 +999,10 @@ function drawSetup(){const body=[
     else if(c.dataset.set){keep();draft[c.dataset.set]=c.dataset.set==='trainLen'?+c.dataset.v:c.dataset.v;drawSetup()}
     else if(c.dataset.g){draft._goal=c.dataset.g;drawSetup()}
     else if(c.id==='sBack'){keep();step--;drawSetup()}
-    else if(c.id==='sNext'){keep();if(step<3){step++;drawSetup()}else finishSetup()}
+    else if(eatClick(draft._eat,c)){const y=$('setup').scrollTop;drawSetup();$('setup').scrollTop=y}
+    else if(c.id==='sNext'){keep();if(step<4){step++;drawSetup()}else finishSetup()}
     else if(c.id==='sSkip')finishSetup()}}
-function finishSetup(){if(draft._goal)S.goal.type=draft._goal;delete draft._goal;draft.done=true;
+function finishSetup(){if(draft._goal)S.goal.type=draft._goal;delete draft._goal;if(draft._eat){S.eat=draft._eat;RULES=null;MC.clear()}delete draft._eat;draft.done=true;
   const changed=JSON.stringify({...S.setup,done:1})!==JSON.stringify({...draft,done:1});S.setup=draft;
   if(changed){const cur=ymd(monday(NOW()));for(const k in S.plans)if(k>=cur)delete S.plans[k]}   // re-plan from this week on
   save();closeSheets();tab='week';weekOff=0;render()}

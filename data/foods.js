@@ -87,7 +87,16 @@ window.CADENCE_FOODS = [
   { k: 'maple', n: ['maple syrup', "sirop d'érable"], v: [260, 0, 67, 0.1], d: 1.33 },
   { k: 'broth', n: ['chicken broth', 'vegetable broth', 'stock', 'broth', 'bouillon'], v: [5, 0.6, 0.4, 0.2], d: 1 },
   { k: 'pesto', n: ['pesto'], v: [418, 5, 6, 42] },
-  { k: 'curry-paste', n: ['curry paste', 'pâte de cari', 'pâte de curry'], v: [130, 2, 12, 8] }
+  { k: 'curry-paste', n: ['curry paste', 'pâte de cari', 'pâte de curry'], v: [130, 2, 12, 8] },
+  // swaps for diets, allergies and foods you skip (typical values, to check with the rest)
+  { k: 'soy-yogurt', n: ['soy yogurt', 'plain soy yogurt', 'yogourt de soya', 'yogourt au soya'], v: [66, 4, 5, 3.5], cup: 245 },
+  { k: 'pea-protein', n: ['pea protein powder', 'pea protein', 'protéine de pois', 'protéine de pois en poudre'], v: [380, 80, 4, 6], each: 30 },
+  { k: 'gf-tamari', n: ['gluten-free tamari', 'tamari sans gluten'], v: [60, 10, 5.6, 0.1], d: 1.1 },
+  { k: 'coconut-aminos', n: ['coconut aminos', 'aminos de coco'], v: [100, 0, 20, 0], d: 1.1 },
+  { k: 'gf-pasta', n: ['gluten-free pasta', 'rice pasta', 'pâtes sans gluten', 'pâtes de riz'], v: [357, 7, 79, 1.5] },
+  { k: 'gf-oats', n: ['certified gluten-free oats', 'gluten-free oats', 'flocons d’avoine certifiés sans gluten', "flocons d'avoine sans gluten"], v: [379, 13.2, 67.7, 6.5], cup: 90 },
+  { k: 'gf-bread', n: ['gluten-free bread', 'pain sans gluten'], v: [250, 4, 45, 6], each: 30 },
+  { k: 'sunflower-butter', n: ['sunflower seed butter', 'sunflower butter', 'beurre de graines de tournesol'], v: [617, 17, 24, 51] }
 ];
 /* Ingredients that count as zero (spices, herbs, salt, water). */
 window.CADENCE_ZERO = ['salt', 'pepper', 'black pepper', 'paprika', 'smoked paprika', 'cumin', 'chili powder', 'chili flakes', 'oregano', 'thyme', 'rosemary', 'basil', 'parsley', 'cilantro', 'coriander', 'garam masala', 'turmeric', 'curry powder', 'cinnamon', 'ginger', 'water', 'vinegar', 'mustard', 'spices', 'seasoning', 'italian seasoning', 'garlic powder', 'onion powder', 'herbs', 'dill',

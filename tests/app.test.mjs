@@ -34,11 +34,11 @@ async function phone({ now = '2026-12-14T15:00', state } = {}) {
   return { ctx, page, errors };
 }
 
-test('first visit opens the 4-step setup, and Next ×4 plans the week', async () => {
+test('first visit opens the 5-step setup, and Next ×5 plans the week', async () => {
   const { ctx, page, errors } = await phone({ state: null });
   await page.evaluate(() => localStorage.clear()); await page.reload();
   assert.ok(await page.locator('#setup[open]').count());
-  for (let i = 0; i < 4; i++) await page.click('#sNext');
+  for (let i = 0; i < 5; i++) await page.click('#sNext');
   assert.equal(await page.locator('#setup[open]').count(), 0);
   assert.equal(await page.locator('#v-week .day').count(), 7);
   assert.deepEqual(errors, []);
@@ -309,6 +309,75 @@ test('privacy: with health numbers saved, a tour of every tab sends nothing anyw
   // the browser itself refuses any other host
   const blocked = await page.evaluate(() => fetch('https://example.com/x').then(() => 'sent', () => 'blocked'));
   assert.equal(blocked, 'blocked');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('allergies and diet: never planned, swapped when safe, left out when not', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.click('#tab-me');
+  await page.click('[data-diet="veg"]');
+  for (const a of ['peanut', 'milk', 'gluten']) await page.click(`[data-alg="${a}"]`);
+  // every planned meal, this week and next, is checked against the words of every ingredient
+  const bad = await page.evaluate(() => {
+    const out = [];
+    for (const off of [0, 7]) {
+      const mon = addDays(monday(NOW()), off);
+      for (const m of weekMeals(mon)) for (const x of [m.b, m.l, m.d, m.s]) {
+        const r = x && R(x.id); if (!r) continue;
+        for (const i of r.ing) { if (i[5] === 'auto' && !i[1] || i[5] === 'note') continue; const tg = ingTags(i).filter(g => ['meat', 'fish', 'shellfish', 'peanut', 'milk', 'gluten'].includes(g)); if (tg.length) out.push(r.id + ': ' + i[2] + ' ' + tg); }
+      }
+    }
+    return out;
+  });
+  assert.deepEqual(bad, []);
+  // chicken pasta: no vegetarian protein swap keeps it, so... it becomes tofu, gluten-free pasta and no parmesan
+  const cp = await page.evaluate(() => R('chicken-pasta').ing.map(i => i[2]));
+  assert.ok(cp.some(x => /tofu/.test(x)) && cp.some(x => /gluten-free pasta/.test(x)) && cp.some(x => /Left out for you: 30 g parmesan/.test(x)), cp.join(' | '));
+  // the recipe sheet says what changed, and what it contains
+  await page.evaluate(() => openRecipe('chicken-pasta'));
+  const sheet = await page.locator('#recipeIn').innerText();
+  assert.match(sheet, /Adapted for you, instead of 2 chicken breasts/);
+  assert.match(sheet, /Contains: soy/);
+  assert.match(sheet, /Check labels/);
+  await page.evaluate(() => document.querySelector('#recipeSheet').close());
+  // a coconut-milk dal can't be made milk-free with yogurt, and the shrimp stir-fry has soy sauce: gluten-free tamari
+  const sf = await page.evaluate(() => R('lentil-dal')?.ing.map(i => i[1]));
+  assert.ok(sf.includes('coconut-milk'), 'dal keeps coconut milk: it is not dairy');
+  // imported recipes are read by their words: tahini is sesame
+  await page.click('[data-alg="sesame"]');
+  const imported = await page.evaluate(() => { S.mine.push({ id: 'mine-x', kind: 'dinner', serves: 2, on: 10, off: 0, mine: true, name: 'Bowl', ing: [[30, null, '2 tbsp tahini', '2 c. à soupe de tahini'], [200, 'chickpeas', '200 g chickpeas', '200 g de pois chiches']], steps: [] }); RULES = null; return { all: !!R('mine-x'), every: !!everyRecipe().find(r => r.id === 'mine-x') }; });
+  assert.deepEqual(imported, { all: false, every: true });
+  await page.click('#tab-recipes');
+  assert.match(await page.locator('#v-recipes').innerText(), /hidden: not safe for how you eat \(.*Bowl/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('food quiz: "never" is swapped out, "from time to time" at most once a week', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.click('#tab-me');
+  await page.click('summary:has-text("Foods I’d rather skip")');
+  await page.click('[data-food="pepper"]'); await page.click('[data-food="pepper"]');   // never
+  await page.click('[data-food="beans"]');   // from time to time
+  assert.match(await page.locator('[data-food="pepper"]').innerText(), /✕/);
+  const res = await page.evaluate(() => {
+    const out = { peppers: [], beanNights: [] };
+    for (const off of [0, 7]) {
+      const mon = addDays(monday(NOW()), off), p = weekPlan(mon);
+      const beans = p.d.filter(id => id && id !== 'left' && (R(id)?.some || []).includes('beans'));
+      out.beanNights.push(new Set(beans).size);
+      for (const m of weekMeals(mon)) for (const x of [m.b, m.l, m.d, m.s]) { const r = x && R(x.id); if (r) for (const i of r.ing) if (!(i[5] === 'auto' && !i[1]) && i[5] !== 'note' && ingTags(i).includes('pepper')) out.peppers.push(r.id); }
+    }
+    return out;
+  });
+  assert.deepEqual(res.peppers, []);
+  for (const n of res.beanNights.slice(1)) assert.ok(n <= 1, `bean dinners in a fresh week: ${n}`);
+  // the salad jars (a daily lunch) swap their chickpeas, since "from time to time" can't repeat every day
+  assert.ok(!(await page.evaluate(() => R('salad-jars').ing.some(i => i[1] === 'chickpeas'))));
+  // French labels
+  await page.click('#langBtn');
+  assert.match(await page.locator('#eatCard').innerText(), /Comment je mange[\s\S]*Végétarien·ne[\s\S]*Blé et gluten/);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
