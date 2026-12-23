@@ -157,6 +157,7 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
 .chip[disabled]{opacity:.35;cursor:default}
 .chip.q.some{border-style:dashed}.chip.q.never{text-decoration:line-through;text-decoration-thickness:1.5px}
 .hrow{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;margin:6px 0}.hrow input{width:auto;min-width:0}
+.own{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.own textarea{width:100%;margin-top:8px;font:inherit}
 .tipl{background:var(--accent-soft);border-radius:var(--radius-lg);padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.4}.glass>.tipl:first-child{margin:0}
 .trend{margin-top:10px}.trend p{margin:0 0 4px}.spark{display:block;width:100%;height:44px;color:var(--mute)}.trend.waist .spark{color:var(--primary)}.spark circle{fill:currentColor}
 .row .ck{width:28px;height:28px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--on-primary)}.row[aria-pressed="true"] .ck{background:var(--primary);border-color:transparent}
@@ -279,7 +280,7 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  supps:'Supplements',suppAdd:'Add',suppName:'Name',suppWhen:'When',wMorning:'Morning',wMeal:'With dinner',wPre:'Before training',wPost:'After training',wBed:'Bedtime',remove:'Remove',
  suppDoc:'General information only, not advice. Check with a doctor or pharmacist before starting or mixing supplements, especially with medication, pregnancy or a health condition.',
  people:'Cooking for',peopleN:'{n} person|{n} people',
- program:'Program',progAB:'Simple strength A/B',progOwn:'My own program (just the times)',progSoon:'Adding your own program is coming soon (see Roadmap).',
+ program:'Program',progAB:'Simple strength A/B',progOwn:'My own program',ownH:'One box per session, one exercise per line, like “Squat 3×8”. Sessions take turns on your workout days, in order.',ownSess:'Session {n}',ownNameL:'Name of session {n}',ownExL:'Exercises of session {n}',ownPh:'Squat 3×8\nBench press 3×10\nPlank 3×45 s',ownAdd:'Add a session',progSoon:'Adding your own program is coming soon (see Roadmap).',
  backup:'Save a copy of my data',restore:'Restore from a copy',backupH:'Changing phones, or clearing the browser? Save a copy as a file (in Files, iCloud or an email to yourself), then open it on the new phone with “Restore”.',backupName:'cadence-copy',restored:'Your data is back ✓',restoreBad:'That file isn’t a Cadence copy.',restoreArm:'Tap again: this replaces what’s on this phone',privacy:'Privacy',privacyText:'Everything you enter stays on this phone, in this browser. No account, nothing sent to me, no tracking. Health numbers never leave your phone.',
  erase:'Erase all my data on this phone',eraseArm:'Tap again to erase everything',erased:'Everything is erased.',
  language:'Language',
@@ -326,7 +327,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  supps:'Suppléments',suppAdd:'Ajouter',suppName:'Nom',suppWhen:'Quand',wMorning:'Le matin',wMeal:'Au souper',wPre:"Avant l'entraînement",wPost:"Après l'entraînement",wBed:'Au coucher',remove:'Retirer',
  suppDoc:"Information générale seulement, pas un conseil. Vérifie avec un médecin ou un pharmacien avant de commencer ou de combiner des suppléments, surtout avec des médicaments, une grossesse ou un problème de santé.",
  people:'Je cuisine pour',peopleN:'{n} personne|{n} personnes',
- program:'Programme',progAB:'Force simple A/B',progOwn:'Mon propre programme (juste les heures)',progSoon:'Ajouter ton propre programme s’en vient (voir la feuille de route).',
+ program:'Programme',progAB:'Force simple A/B',progOwn:'Mon propre programme',ownH:'Une boîte par séance, un exercice par ligne, comme « Squat 3×8 ». Les séances se suivent dans l’ordre, tes jours d’entraînement.',ownSess:'Séance {n}',ownNameL:'Nom de la séance {n}',ownExL:'Exercices de la séance {n}',ownPh:'Squat 3×8\nDéveloppé couché 3×10\nPlanche 3×45 s',ownAdd:'Ajouter une séance',progSoon:'Ajouter ton propre programme s’en vient (voir la feuille de route).',
  backup:'Enregistrer une copie de mes données',restore:'Restaurer une copie',backupH:'Tu changes de téléphone ou tu vides le navigateur ? Enregistre une copie dans un fichier (Fichiers, iCloud ou un courriel à toi-même), puis ouvre-la sur le nouveau téléphone avec « Restaurer ».',backupName:'cadence-copie',restored:'Tes données sont de retour ✓',restoreBad:'Ce fichier n’est pas une copie de Cadence.',restoreArm:'Touche encore : ça remplace ce qui est sur ce téléphone',privacy:'Confidentialité',privacyText:"Tout ce que tu entres reste sur ce téléphone, dans ce navigateur. Pas de compte, rien ne m'est envoyé, aucun pistage. Tes données de santé ne quittent jamais ton téléphone.",
  erase:'Effacer toutes mes données sur ce téléphone',eraseArm:'Touche encore pour tout effacer',erased:'Tout est effacé.',
  language:'Langue',
@@ -342,7 +343,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
 /* ---------- saved on this phone only ---------- */
 const KEY='cadence.v1';
 const DEF={lang:null,setup:{done:false,chrono:'morning',workDays:[0,1,2,3,4],leave:'08:00',home:'18:00',trainDays:[0,2,4],trainWhen:'after',trainWhere:'home',trainLen:45,prepDay:6,people:1,hours:{}},
-  goal:{type:'keep',words:''},body:{unit:'metric',height:null,entries:[],bf:null,waist:null},supps:[],mine:[],foods:[],plans:{},program:'ab',wo:{},isw:{},eat:{diet:'all',allergy:[],foods:{}}};
+  goal:{type:'keep',words:''},body:{unit:'metric',height:null,entries:[],bf:null,waist:null},supps:[],mine:[],foods:[],plans:{},program:'ab',own:[],wo:{},isw:{},eat:{diet:'all',allergy:[],foods:{}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const addDaysQ=(date,n)=>{const d=new Date(date);d.setDate(d.getDate()+n);return d};
 const ymdQ=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -611,7 +612,14 @@ const WORKOUTS={A:[
   {g:['Farmer carry','Marche du fermier'],h:['Farmer carry (two heavy bags or jugs)','Marche du fermier (deux sacs ou bidons lourds)'],r:'3 × 30 m',tip:['Stand tall, take slow steps.','Tiens-toi droit·e, fais de petits pas lents.']}]};
 const L2=a=>Array.isArray(a)?a[lang==='fr'?1:0]:a;
 const exHtml=(x,tips)=>`<ul class="ex">${WORKOUTS[x].map(e=>`<li><span>${esc(L2(atGym()?e.g:e.h))}${tips?`<span class="tip">${esc(L2(e.tip))}</span>`:''}</span><span class="num mute">${esc(L2(e.r))}</span></li>`).join('')}</ul>`;
-function sessionOf(date){const s=S.setup;let n=0;const mon=monday(date),d=dowOf(date);for(let i=0;i<d;i++)if(session(addDays(mon,i)))n++;const wk=Math.round(mon/6048e5);return (n+wk*s.trainDays.length)%2?'B':'A'}
+function sessionN(date){const s=S.setup;let n=0;const mon=monday(date),d=dowOf(date);for(let i=0;i<d;i++)if(session(addDays(mon,i)))n++;const wk=Math.round(mon/6048e5);return n+wk*s.trainDays.length}
+const sessionOf=date=>sessionN(date)%2?'B':'A';
+/* CAD-9: your own program. Sessions take turns on workout days, in order; one exercise per line, like "Squat 3×8" */
+const ownList=()=>(S.own||[]).filter(x=>x.name.trim()||x.text.trim());
+const ownOf=date=>{const l=ownList();return l.length?l[sessionN(date)%l.length]:null};
+const parseEx=txt=>String(txt||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)[\s,:–-]+(\d+\s*[x×*]\s*\d+.*|\d+\s*(?:min|s|sec|reps?|rép\.?|km|m)\b.*)$/i);return m?{n:m[1].trim(),r:m[2].replace(/\s*[x*]\s*/i,' × ')}:{n:x,r:''}});
+const ownExHtml=o=>`<ul class="ex">${parseEx(o.text).map(e=>`<li><span>${esc(e.n)}</span><span class="num mute">${esc(e.r)}</span></li>`).join('')}</ul>`;
+const ownName=(o,i)=>o.name.trim()||t('ownSess',{n:i+1});
 const SUPP_INFO={
  creatine:{en:'One of the most studied supplements for strength training. Taking it every day matters more than the time of day.',fr:"Un des suppléments les plus étudiés pour la musculation. Le prendre chaque jour compte plus que l'heure.",w:'morning',n:['creatine','créatine']},
  vitd:{en:'Many people in Canada run low in winter. It dissolves in fat, so it is often taken with a meal.',fr:"Beaucoup de gens au Canada en manquent l'hiver. Elle se dissout dans le gras : on la prend souvent avec un repas.",w:'meal',n:['vitamin d','vitamine d','vit d']},
@@ -657,7 +665,7 @@ function dayEvents(date){
     if(lazyDinner)eat=r5(st+10);
     else{if(d)add(st,'🔥',t('evStart',{r:rn(d)}),(d.off||0)>=15?t('evStartSub',{on:d.on}):'','d');eat=r5(st+(d?.on||0)+(d?.off||0))}
   }
-  if(trainAt!=null){const nm=S.program==='own'?t('ownProg'):t('ab',{x:sessionOf(date)});add(trainAt,'🏋️',t('evTrain',{len:W}),nm,'w')}
+  if(trainAt!=null){const o=S.program==='own'&&ownOf(date),nm=S.program==='own'?(o?ownName(o,ownList().indexOf(o)):t('ownProg')):t('ab',{x:sessionOf(date)});add(trainAt,'🏋️',t('evTrain',{len:W}),nm,'w')}
   if(d)add(eat,'🍽️',m.d.left?t('evLeft',{r:rn(d)}):t('evEat',{r:rn(d)}),m.d.left?t('evLeftSub'):'','d');
   if(sn)add(trainAt!=null?trainAt+W+(trainAt+W+30<eat?5:-5):15*60+30,'🥤',t('evSnack',{r:rn(sn)}),'','s');
   if(dow===s.prepDay){const pt=prepTasks(date);add(s.chrono==='morning'?10*60:14*60,'🧺',t('evPrep',{n:pt.min}),t('evPrepSub'),'p')}
@@ -715,7 +723,7 @@ const tipHtml=txt=>`<p class="tipl"><span aria-hidden="true">💡</span> ${esc(t
 const soreTip=date=>{const y=session(addDays(date,-1)),td=session(date);return (y||td?.done)?`<div class="glass">${tipHtml(t('soreTip'))}</div>`:''};
 const zoneTip=()=>{const n=S.setup.trainDays.length;return n?tipHtml(t('zoneTip',{n:t(n>=2?'zoneOk':'zoneAdd',{n})})).replace('class="tipl"','class="tipl" style="margin:0 0 14px"'):''};
 function workoutHtml(date){if(!session(date))return '';
-  if(S.program==='own')return `<div class="glass"><h3>${t('workout')}</h3><p class="mute">${t('ownProg')}</p><p class="small">${t('progSoon')}</p></div>`;
+  if(S.program==='own'){const o=ownOf(date);return o?`<div class="glass"><details class="fold" style="border:0;margin:0"><summary>${t('workout')} · ${esc(ownName(o,ownList().indexOf(o)))}</summary>${ownExHtml(o)}</details></div>`:`<div class="glass"><h3>${t('workout')}</h3><p class="mute">${t('ownProg')}</p></div>`}
   const x=sessionOf(date);return `<div class="glass"><details class="fold" style="border:0;margin:0"><summary>${t('workout')} · ${t('ab',{x})}</summary><p class="small">${t('warm')}</p>${exHtml(x,false)}</details></div>`}
 
 function vToday(){const now=NOW(),ev=dayEvents(now),nm=now.getHours()*60+now.getMinutes();const nx=ev.find(e=>e.t>=nm-10);
@@ -748,14 +756,14 @@ function vWeek(){const mon=addDays(monday(NOW()),7*weekOff),wm=weekMeals(mon),to
 let woOff=0,woEdit=null;
 const woTime=date=>dayEvents(date).find(e=>e.k==='w')?.t;
 const woWhere=()=>t(atGym()?'woAtGym':'woAtHome');
-const woName=date=>S.program==='own'?t('workout'):t('ab',{x:sessionOf(date)});
+const woName=date=>{if(S.program!=='own')return t('ab',{x:sessionOf(date)});const o=ownOf(date);return o?ownName(o,ownList().indexOf(o)):t('workout')};
 function vWorkouts(){const now=NOW(),today=ymd(now),W=+S.setup.trainLen||45;
   // next workout: today's if not done yet, else the next one within two weeks
   let nx=null;for(let i=0;i<14&&!nx;i++){const d=addDays(now,i),ses=session(d);if(ses&&!ses.done)nx=d}
   let h='';
   if(nx){const tm=woTime(nx),isT=ymd(nx)===today,x=sessionOf(nx);
     h+=`<div class="glass"><p class="kicker">${t('nextWo')}</p><div class="next"><span class="when">${fmtT(tm)}</span><span class="what">${esc(isT?t('woToday'):dayName(dowOf(nx)))}<span class="sub small" style="display:block">${esc(t('woSess',{x:woName(nx),len:W,where:woWhere()}))}</span></span></div>
-    ${S.program==='own'?`<p class="mute" style="margin-top:10px">${t('ownProg')}</p>`:`<p class="small" style="margin-top:10px">${t('warm')}</p>${exHtml(x,true)}`}
+    ${S.program==='own'?(ownOf(nx)?ownExHtml(ownOf(nx)):`<p class="mute" style="margin-top:10px">${t('ownProg')}</p>`):`<p class="small" style="margin-top:10px">${t('warm')}</p>${exHtml(x,true)}`}
     <div class="actions">${ymd(nx)<=today?`<button class="btn" data-wodone="${ymd(nx)}">${t('woDone')}</button>`:''}<button class="btn sec" data-womove="${ymd(nx)}">${t('woMove')}</button></div></div>`}
   else h+=`<div class="glass"><p>${t('noWo')}</p></div>`;
   h+=soreTip(now);
@@ -767,9 +775,16 @@ function vWorkouts(){const now=NOW(),today=ymd(now),W=+S.setup.trainLen||45;
     else if(o.skip)rows+=`<button class="sess skip" data-woback="${k}"><span class="d"><b>${esc(dayName(d))}</b><small>${t('woSkipped')}</small></span><span class="link">${t('woBack')}</span></button>`}
   h+=`<div class="glass"><h2>${t('woList')}</h2><div class="chips" role="group"><button class="chip" data-woff="0" aria-pressed="${woOff===0}">${t('thisWeek')}</button><button class="chip" data-woff="1" aria-pressed="${woOff===1}">${t('nextWeek')}</button></div>
     ${rows}${tot&&woOff===0?`<p class="small" style="margin-top:8px">${t('woCount',{n,t:tot})}</p>`:''}<p class="small">${t('woAdjust')}</p></div>`;
-  h+=`<div class="glass"><h2>${t('program')}</h2><div class="chips" role="group"><button class="chip" data-prog="ab" aria-pressed="${S.program==='ab'}">${t('progAB')}</button><button class="chip" data-prog="own" aria-pressed="${S.program==='own'}">${t('progOwn')}</button></div><p class="small">${t('progSoon')}</p></div>`;
+  h+=`<div class="glass"><h2>${t('program')}</h2><div class="chips" role="group"><button class="chip" data-prog="ab" aria-pressed="${S.program==='ab'}">${t('progAB')}</button><button class="chip" data-prog="own" aria-pressed="${S.program==='own'}">${t('progOwn')}</button></div></div>`;
+  if(S.program==='own'){const l=S.own||[];h+=`<div class="glass" id="ownCard"><h2>${t('progOwn')}</h2><p class="small">${t('ownH')}</p>
+    ${l.map((o,i)=>`<div class="own"><input type="text" data-oname="${i}" value="${esc(o.name)}" placeholder="${esc(t('ownSess',{n:i+1}))}" aria-label="${esc(t('ownNameL',{n:i+1}))}"><textarea data-otext="${i}" rows="4" placeholder="${esc(t('ownPh'))}" aria-label="${esc(t('ownExL',{n:i+1}))}">${esc(o.text)}</textarea><button class="link" data-orm="${i}">${t('remove')}</button></div>`).join('')}
+    <button class="btn sec" id="ownAdd">+ ${t('ownAdd')}</button></div>`}
   if(S.program!=='own')h+=`<div class="glass">${['A','B'].map(x=>`<details class="fold"><summary>${t('ab',{x})}</summary>${exHtml(x,true)}</details>`).join('')}</div>`;
-  $('v-workouts').innerHTML=h}
+  $('v-workouts').innerHTML=h;
+  if($('ownCard')){const c=$('ownCard');
+    c.onchange=e=>{const el=e.target,i=+(el.dataset.oname??el.dataset.otext);if(Number.isNaN(i))return;S.own[i][el.dataset.oname!=null?'name':'text']=el.value.slice(0,2000);save();toast(t('saved',{n:''}).replace(/ ?✓.*/,' ✓'))};
+    c.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ownAdd'){S.own=S.own||[];S.own.push({name:'',text:''});save();render();const ins=document.querySelectorAll('#ownCard [data-oname]');ins[ins.length-1]?.focus()}
+      else if(b.dataset.orm!=null){S.own.splice(+b.dataset.orm,1);save();render()}}}}
 /* the move sheet: another day this week, an optional time, or skip */
 function openMove(k){const ses=session(fromKey(k));woEdit={k,day:k,at:ses?.at!=null?S.wo[k].at:''};drawMove();showSheet($('woSheet'))}
 function drawMove(){const {k,day,at}=woEdit,mon=monday(fromKey(k));
@@ -1043,7 +1058,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(ds.people){S.setup.people=+ds.people;save();render();return}
   if(ds.goal){S.goal.type=ds.goal;save();render();return}
   if(ds.unit){S.body.unit=ds.unit;save();render();return}
-  if(ds.prog){S.program=ds.prog;save();render();return}
+  if(ds.prog){S.program=ds.prog;if(ds.prog==='own'&&!(S.own||[]).length)S.own=[{name:'',text:''}];save();render();return}
   if(ds.woff!=null){woOff=+ds.woff;render();return}
   if(ds.wodone){const k=ds.wodone;S.wo[k]={...(S.wo[k]||{}),done:true};save();render();toast(t('woDoneMsg'));return}
   if(ds.womove){openMove(ds.womove);return}

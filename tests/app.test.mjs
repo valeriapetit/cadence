@@ -408,3 +408,22 @@ test('strict allergies: with no safe breakfast or snack, every tab still works',
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('my own program: type sessions, they take turns on workout days', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.click('#tab-workouts'); await page.click('[data-prog="own"]');
+  await page.fill('[data-oname="0"]', 'Push'); await page.fill('[data-otext="0"]', 'Bench press 3x8\nDips: 3 x 10\nPlank 45 s'); await page.locator('[data-otext="0"]').dispatchEvent('change');
+  await page.locator('[data-oname="0"]').dispatchEvent('change');
+  await page.click('#ownAdd');
+  await page.fill('[data-oname="1"]', 'Legs'); await page.locator('[data-oname="1"]').dispatchEvent('change');
+  await page.fill('[data-otext="1"]', 'Squat 5×5'); await page.locator('[data-otext="1"]').dispatchEvent('change');
+  const w = await page.locator('#v-workouts').innerText();
+  assert.match(w, /Bench press\s+3 × 8/); assert.match(w, /Dips\s+3 × 10/); assert.match(w, /Plank\s+45 s/);
+  const names = await page.evaluate(() => [0, 2, 4].map(d => woName(addDays(monday(NOW()), d))));
+  assert.equal(new Set(names).size, 2); assert.ok(names.every(n => ['Push', 'Legs'].includes(n)));
+  assert.notEqual(names[0], names[1]);
+  await page.click('#tab-today');
+  assert.match(await page.locator('#v-today').innerText(), new RegExp(names[0]));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
