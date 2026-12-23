@@ -294,3 +294,21 @@ test('a copy of my data: save it as a file, restore it on another phone', async 
   assert.deepEqual([...errors, ...p2.errors], []);
   await p2.ctx.close();
 });
+
+test('privacy: with health numbers saved, a tour of every tab sends nothing anywhere', async () => {
+  const { ctx, page, errors } = await phone();
+  const out = []; page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) out.push(r.url()); });
+  await page.click('#tab-me');
+  await page.fill('#wIn', '70'); await page.fill('#waIn', '80'); await page.fill('#bfIn', '25'); await page.click('#saveBody');
+  await page.click('[data-qs]');
+  for (const tb of ['today', 'week', 'workouts', 'recipes', 'me']) { await page.click(`#tab-${tb}`); await page.waitForTimeout(100); }
+  await page.click('#tab-week'); await page.click('[data-wk="1"]');
+  assert.deepEqual(out, []);
+  const csp = await page.getAttribute('meta[http-equiv="Content-Security-Policy"]', 'content');
+  assert.match(csp, /connect-src 'self' https:\/\/world\.openfoodfacts\.org;/);
+  // the browser itself refuses any other host
+  const blocked = await page.evaluate(() => fetch('https://example.com/x').then(() => 'sent', () => 'blocked'));
+  assert.equal(blocked, 'blocked');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
