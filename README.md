@@ -26,6 +26,8 @@ Current version: **alpha 0.1** (shown at the bottom of the app and added to ever
 - **Coaching, free to run**: short tips where they help (soreness, a balanced week, protein per meal), one goal question (lose fat / keep my muscle / build muscle) that sets protein and a rough calorie goal, and a waist-and-weight log with trend lines, stored only on your phone.
 - **How you eat**: diet (everything, pescatarian, vegetarian, vegan), Canada's 11 priority allergens, and a quick food quiz (yes / from time to time / never). Allergens are never planned: Cadence swaps the ingredient when it safely can (with a note on the recipe) or leaves the recipe out, reading both food keys and ingredient words in English and French.
 - **Shifts that change**: in setup step 2, "Different hours some days?" lets any work day have its own leave and home times; the timeline follows.
+- **Your own workout program**: one box per session, one exercise per line ("Squat 3×8"); sessions take turns on your workout days.
+- **Vacation mode**: light, half or full break between two dates. Nothing to cook, two short hotel-room workouts on a half break, fast-food swaps, and the plan comes back on its own.
 - **A copy of your data**: save everything to a file and restore it on a new phone, from Me or the first setup screen. No account, no server.
 - **Change any meal**: tap a breakfast, lunch, dinner or snack in Today or Week, then "Change this meal" to pick another one for that day (or no snack). Leftovers and the shopping list follow.
 - **French and English**, one tap to switch. Light and dark follow the phone.

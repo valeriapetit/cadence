@@ -427,3 +427,27 @@ test('my own program: type sessions, they take turns on workout days', async () 
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('vacation: half break keeps two short workouts, nothing to cook, and the plan comes back', async () => {
+  const { ctx, page, errors } = await phone({ state: { lang: 'en', setup: { done: true, chrono: 'morning', workDays: [0, 1, 2, 3, 4], leave: '08:00', home: '18:00', trainDays: [0, 2, 4, 5], trainWhen: 'after', trainLen: 45, prepDay: 6, people: 1 } } });
+  await page.click('#tab-me');
+  await page.click('[data-vmode="half"]');
+  await page.fill('#vacFrom', '2026-12-14'); await page.fill('#vacTo', '2026-12-20');
+  await page.click('#vacGo');
+  assert.match(await page.locator('#vacCard').innerText(), /On vacation until December 20 · Half/);
+  const wk = await page.evaluate(() => [0, 1, 2, 3, 4, 5, 6].map(d => { const date = addDays(monday(NOW()), d), s = session(date); return s ? (s.short ? 'short' : 'full') : '-' }).join(' '));
+  assert.equal(wk, 'short - short - - - -');   // four planned, two kept
+  await page.click('#tab-today');
+  const today = await page.locator('#v-today').innerText();
+  assert.match(today, /Vacation day/); assert.match(today, /Train · 20 min/); assert.match(today, /Hotel-room workout/);
+  assert.doesNotMatch(today, /Breakfast:/);
+  // the week after is planned as usual, and Monday has no week-old leftovers
+  const next = await page.evaluate(() => { const m = weekMeals(addDays(monday(NOW()), 7)); return { vac: m.some(x => x.vac), monLeft: !!m[0].l.left, dinners: m.filter(x => R(x.d.id)).length }; });
+  assert.deepEqual(next, { vac: false, monLeft: false, dinners: 7 });
+  // end it now: today goes back to normal
+  await page.click('#tab-me'); await page.click('#vacEnd');
+  await page.click('#tab-today');
+  assert.doesNotMatch(await page.locator('#v-today').innerText(), /Vacation day/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
