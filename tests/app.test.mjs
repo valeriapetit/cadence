@@ -264,3 +264,33 @@ test('coaching: one goal question sets protein and calories, waist and weight tr
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('a copy of my data: save it as a file, restore it on another phone', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.click('#tab-me');
+  await page.fill('#wIn', '68'); await page.click('#saveBody');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#backupBtn')]);
+  assert.match(dl.suggestedFilename(), /^cadence-copy-2026-12-14\.json$/);
+  const txt = await (await import('node:fs/promises')).readFile(await dl.path(), 'utf8');
+  assert.equal(JSON.parse(txt).data.body.entries.at(-1).kg, 68);
+  await ctx.close();
+  // a new phone: fresh setup, then restore
+  const p2 = await phone({ state: null });
+  // straight from the first setup screen
+  await p2.page.setInputFiles('#sRestoreIn', { name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
+  assert.match(await p2.page.locator('#toastTxt').innerText(), /isn’t a Cadence copy/);
+  await p2.page.setInputFiles('#sRestoreIn', { name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(txt) });
+  await p2.page.waitForSelector('#toast:not([hidden])');
+  assert.match(await p2.page.locator('#toastTxt').innerText(), /Your data is back/);
+  const st = await p2.page.evaluate(() => JSON.parse(localStorage.getItem('cadence.v1')));
+  assert.equal(st.body.entries.at(-1).kg, 68); assert.equal(st.setup.done, true);
+  assert.equal(await p2.page.locator('#setup[open]').count(), 0);
+  // from Me, a restore asks for a second tap first
+  await p2.page.click('#tab-me');
+  await p2.page.setInputFiles('#restoreIn', { name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(txt.replace('"kg": 68', '"kg": 69')) });
+  assert.match(await p2.page.locator('#restoreBtn').innerText(), /Tap again/);
+  await p2.page.click('#restoreBtn');
+  await p2.page.waitForFunction(() => JSON.parse(localStorage.getItem('cadence.v1')).body.entries.at(-1).kg === 69);
+  assert.deepEqual([...errors, ...p2.errors], []);
+  await p2.ctx.close();
+});

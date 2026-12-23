@@ -144,6 +144,7 @@ dialog.sheet[open]{animation:sheetUp .28s cubic-bezier(.2,.9,.3,1)}@keyframes sh
 .toast[hidden]{display:none}.toast p{margin:0;flex:1}
 footer{margin:28px 0 0;text-align:center}
 .erase{color:var(--danger);border-color:var(--danger);background:transparent}
+#restoreBtn.armed{border-color:var(--danger);color:var(--danger)}
 .erase.armed{background:var(--danger);color:#fff}
 .hint{font-size:13px;color:var(--mute);margin:-4px 0 12px}
 details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summary{min-height:var(--target);display:flex;align-items:center;cursor:pointer;font-weight:600;list-style:none}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:'›';margin-left:auto;font-size:22px;transition:transform .15s}details.fold[open]>summary::after{transform:rotate(90deg)}
@@ -275,7 +276,7 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  suppDoc:'General information only, not advice. Check with a doctor or pharmacist before starting or mixing supplements, especially with medication, pregnancy or a health condition.',
  people:'Cooking for',peopleN:'{n} person|{n} people',
  program:'Program',progAB:'Simple strength A/B',progOwn:'My own program (just the times)',progSoon:'Adding your own program is coming soon (see Roadmap).',
- privacy:'Privacy',privacyText:'Everything you enter stays on this phone, in this browser. No account, nothing sent to me, no tracking. Health numbers never leave your phone.',
+ backup:'Save a copy of my data',restore:'Restore from a copy',backupH:'Changing phones, or clearing the browser? Save a copy as a file (in Files, iCloud or an email to yourself), then open it on the new phone with “Restore”.',backupName:'cadence-copy',restored:'Your data is back ✓',restoreBad:'That file isn’t a Cadence copy.',restoreArm:'Tap again: this replaces what’s on this phone',privacy:'Privacy',privacyText:'Everything you enter stays on this phone, in this browser. No account, nothing sent to me, no tracking. Health numbers never leave your phone.',
  erase:'Erase all my data on this phone',eraseArm:'Tap again to erase everything',erased:'Everything is erased.',
  language:'Language',
  s1:'Morning or night person?',s1h:'It helps me place workouts on days off and your evening reminders.',
@@ -322,7 +323,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  suppDoc:"Information générale seulement, pas un conseil. Vérifie avec un médecin ou un pharmacien avant de commencer ou de combiner des suppléments, surtout avec des médicaments, une grossesse ou un problème de santé.",
  people:'Je cuisine pour',peopleN:'{n} personne|{n} personnes',
  program:'Programme',progAB:'Force simple A/B',progOwn:'Mon propre programme (juste les heures)',progSoon:'Ajouter ton propre programme s’en vient (voir la feuille de route).',
- privacy:'Confidentialité',privacyText:"Tout ce que tu entres reste sur ce téléphone, dans ce navigateur. Pas de compte, rien ne m'est envoyé, aucun pistage. Tes données de santé ne quittent jamais ton téléphone.",
+ backup:'Enregistrer une copie de mes données',restore:'Restaurer une copie',backupH:'Tu changes de téléphone ou tu vides le navigateur ? Enregistre une copie dans un fichier (Fichiers, iCloud ou un courriel à toi-même), puis ouvre-la sur le nouveau téléphone avec « Restaurer ».',backupName:'cadence-copie',restored:'Tes données sont de retour ✓',restoreBad:'Ce fichier n’est pas une copie de Cadence.',restoreArm:'Touche encore : ça remplace ce qui est sur ce téléphone',privacy:'Confidentialité',privacyText:"Tout ce que tu entres reste sur ce téléphone, dans ce navigateur. Pas de compte, rien ne m'est envoyé, aucun pistage. Tes données de santé ne quittent jamais ton téléphone.",
  erase:'Effacer toutes mes données sur ce téléphone',eraseArm:'Touche encore pour tout effacer',erased:'Tout est effacé.',
  language:'Langue',
  s1:'Du matin ou du soir ?',s1h:'Ça m’aide à placer tes entraînements les jours de congé et tes rappels du soir.',
@@ -745,7 +746,11 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
      <select data-when="${i}" aria-label="${esc(t('suppWhen'))}">${['morning','meal','pre','post','bed'].map(w=>`<option value="${w}"${sp.when===w?' selected':''}>${t({morning:'wMorning',meal:'wMeal',pre:'wPre',post:'wPost',bed:'wBed'}[w])}</option>`).join('')}</select>
      ${k?`<p class="small" style="margin:0">${esc(SUPP_INFO[k][lang])}</p>`:''}</div>`}).join('')}
    <p class="small" style="margin-top:10px">⚕️ ${t('suppDoc')}</p></div>
-  <div class="glass"><h2>${t('privacy')}</h2><p>${t('privacyText')}</p><button class="btn sec erase" id="eraseBtn">${t('erase')}</button></div>`;
+  <div class="glass"><h2>${t('privacy')}</h2><p>${t('privacyText')}</p>
+   <p class="small">${t('backupH')}</p><button class="btn sec" id="backupBtn">💾 ${t('backup')}</button>
+   <label class="btn sec" id="restoreBtn" style="margin-top:10px">📂 ${t('restore')}<input type="file" id="restoreIn" accept="application/json,.json,.txt" hidden></label>
+   <button class="btn sec erase" id="eraseBtn" style="margin-top:10px">${t('erase')}</button></div>`;
+  $('backupBtn').onclick=backup;$('restoreIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreFrom(f)};
   $('goalWords').onchange=e=>{S.goal.words=e.target.value.slice(0,200);save()};
   $('saveBody').onclick=()=>{const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return Number.isFinite(v)&&v>0?v:null};
     let w=num('wIn'),h=num('hIn'),wa=num('waIn');if(imp){if(w)w/=2.20462;if(h)h*=2.54;if(wa)wa*=2.54}
@@ -755,6 +760,19 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
   $('suppAdd').onclick=()=>{const n=$('suppName').value.trim().slice(0,40);if(!n)return;const k=suppKey(n);S.supps.push({name:n,when:k?SUPP_INFO[k].w:'morning'});save();render()};
   $('eraseBtn').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent=t('eraseArm');setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent=t('erase')}},4000);return}
     try{localStorage.removeItem(KEY)}catch{}S=clone(DEF);indexFoods();MC.clear();toast(t('erased'));tab='today';render();openSetup()}}
+
+/* ---------- a copy of my data, as a file (CAD-11): no account, no server ---------- */
+async function backup(){const name=`${t('backupName')}-${ymd(NOW())}.json`,txt=JSON.stringify({cadence:1,saved:new Date().toISOString(),data:S},null,1);
+  const file=new File([txt],name,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+async function restoreFrom(f,now){let o;try{o=JSON.parse(await f.text())}catch{}const d=o&&o.cadence&&o.data;
+  if(!d||typeof d!=='object'||!d.setup){toast(t('restoreBad'));return}
+  if(now){applyRestore(d);return}
+  const b=$('restoreBtn');if(!b.classList.contains('armed')){b.classList.add('armed');b.firstChild.textContent='⚠️ '+t('restoreArm');b._pending=d;
+    b.onclick=ev=>{if(ev.target.id==='restoreIn')return;ev.preventDefault();applyRestore(b._pending)};
+    setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.firstChild.textContent='📂 '+t('restore');b.onclick=null}},6000);return}}
+function applyRestore(d){try{localStorage.setItem(KEY,JSON.stringify(d));sessionStorage.setItem('cadence.restored','1')}catch{}location.reload()}
 
 /* ---------- recipe sheet ---------- */
 let lastRecipe=null,swapOpen=null;
@@ -874,7 +892,8 @@ function drawSetup(){const body=[
   ()=>`<h2 id="setupH">${t('s4')}</h2><p class="hint">${t('s4h')}</p>${dayChips('prepDay')}<label class="f">${t('goal')}</label><div class="chips">${GOALS.map(g=>`<button class="chip" data-g="${g}" aria-pressed="${(draft._goal||S.goal.type)===g}">${t('g'+g[0].toUpperCase()+g.slice(1))}</button>`).join('')}</div>`][step]();
   $('setupIn').innerHTML=`<div class="dots" aria-label="${t('stepOf',{n:step+1})}">${[0,1,2,3].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</div>${body}
   <div class="actions">${step?`<button class="btn sec" id="sBack">${t('back')}</button>`:''}<button class="btn" id="sNext">${step===3?t('done'):t('nextB')}</button></div>
-  ${step===0&&!S.setup.done?`<p style="text-align:center;margin:8px 0 0"><button class="link" id="sSkip">${t('skip')}</button></p>`:''}`;
+  ${step===0&&!S.setup.done?`<p style="text-align:center;margin:8px 0 0"><button class="link" id="sSkip">${t('skip')}</button> · <label class="link" id="sRestore">${t('restore')}<input type="file" id="sRestoreIn" accept="application/json,.json,.txt" hidden></label></p>`:''}`;
+  if($('sRestoreIn'))$('sRestoreIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreFrom(f,true)};
   const keep=()=>{if($('leaveIn')){draft.leave=$('leaveIn').value||draft.leave;draft.home=$('homeIn').value||draft.home}};
   $('setupIn').onclick=e=>{const c=e.target.closest('button');if(!c)return;
     if(c.dataset.dk){keep();const k=c.dataset.dk,d=+c.dataset.d;if(k==='prepDay')draft.prepDay=d;else draft[k]=draft[k].includes(d)?draft[k].filter(x=>x!==d):[...draft[k],d].sort();drawSetup()}
@@ -963,6 +982,7 @@ $('tipOpen').onclick=()=>showSheet($('tipSheet'));$('tipClose').onclick=()=>$('t
 /* tests can freeze the clock: window.__cadenceNow = '2026-12-15T17:00' before load */
 if(window.__cadenceNow)NOW=()=>new Date(window.__cadenceNow);
 indexFoods();render();
+try{if(sessionStorage.getItem('cadence.restored')){sessionStorage.removeItem('cadence.restored');toast(t('restored'))}}catch{}
 if(!S.setup.done)openSetup();
 /* keep "Today" fresh when the app comes back to the front */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='today')render()});
