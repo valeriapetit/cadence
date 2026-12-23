@@ -156,6 +156,7 @@ details.fold{border-top:1px solid var(--line);margin-top:8px}details.fold>summar
 .ok{color:var(--success);font-weight:600}
 .chip[disabled]{opacity:.35;cursor:default}
 .chip.q.some{border-style:dashed}.chip.q.never{text-decoration:line-through;text-decoration-thickness:1.5px}
+.hrow{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;margin:6px 0}.hrow input{width:auto;min-width:0}
 .tipl{background:var(--accent-soft);border-radius:var(--radius-lg);padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.4}.glass>.tipl:first-child{margin:0}
 .trend{margin-top:10px}.trend p{margin:0 0 4px}.spark{display:block;width:100%;height:44px;color:var(--mute)}.trend.waist .spark{color:var(--primary)}.spark circle{fill:currentColor}
 .row .ck{width:28px;height:28px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--on-primary)}.row[aria-pressed="true"] .ck{background:var(--primary);border-color:transparent}
@@ -283,7 +284,7 @@ en:{tipJar:'Tip jar',today:'Today',week:'Week',recipes:'Recipes',me:'Me',close:'
  erase:'Erase all my data on this phone',eraseArm:'Tap again to erase everything',erased:'Everything is erased.',
  language:'Language',
  s1:'Morning or night person?',s1h:'It helps me place workouts on days off and your evening reminders.',
- s2:'When do you work?',s2h:'Shift work? Put your usual shift; a night shift works too.',leaveL:'I leave at',homeL:'I get home at',noWork:'No fixed work days',
+ s2:'When do you work?',s2h:'Shift work? Put your usual shift; a night shift works too.',leaveL:'I leave at',otherHours:'Different hours some days?',otherHoursH:'Change only the days that differ. The others keep the hours above.',homeL:'I get home at',noWork:'No fixed work days',
  s3:'When do you train?',s3h:'Pick your usual days. You can change them any time.',lenL:'How long',whereL:'Where',wHome:'🏠 At home',wGym:'🏋️ At a gym',gymNote:'At a gym, nothing cooks while you are out (no oven left on): workout nights use the slow cooker, leftovers or a quick dish after.',
  s4:'Prep day and goal',s4h:'On prep day, I show you what to make ahead for the week.',
  nextB:'Next',back:'Back',skip:'Skip, use the defaults',done:'See my week',stepOf:'Step {n} of 5',s5:'How you eat',s5h:'Pre-filled: change only what’s true for you.',
@@ -330,7 +331,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
  erase:'Effacer toutes mes données sur ce téléphone',eraseArm:'Touche encore pour tout effacer',erased:'Tout est effacé.',
  language:'Langue',
  s1:'Du matin ou du soir ?',s1h:'Ça m’aide à placer tes entraînements les jours de congé et tes rappels du soir.',
- s2:'Quand travailles-tu ?',s2h:'Horaire de quart ? Mets ton quart habituel ; un quart de nuit, ça marche aussi.',leaveL:'Je pars à',homeL:'Je rentre à',noWork:'Pas de jours fixes',
+ s2:'Quand travailles-tu ?',s2h:'Horaire de quart ? Mets ton quart habituel ; un quart de nuit, ça marche aussi.',leaveL:'Je pars à',otherHours:'Des heures différentes certains jours ?',otherHoursH:'Change seulement les jours différents. Les autres gardent les heures plus haut.',homeL:'Je rentre à',noWork:'Pas de jours fixes',
  s3:"Quand t'entraînes-tu ?",s3h:'Choisis tes jours habituels. Tu peux les changer en tout temps.',lenL:'Durée',whereL:'Où',wHome:'🏠 À la maison',wGym:'🏋️ Au gym',gymNote:'Au gym, rien ne cuit pendant ton absence (pas de four allumé) : les soirs d’entraînement, c’est mijoteuse, restes ou un plat rapide après.',
  s4:'Jour de préparation et objectif',s4h:"Le jour de préparation, je te montre quoi préparer d'avance pour la semaine.",
  nextB:'Suivant',back:'Retour',skip:'Passer, garder les choix par défaut',done:'Voir ma semaine',stepOf:'Étape {n} sur 5',s5:'Comment tu manges',s5h:'Déjà rempli : change seulement ce qui s’applique à toi.',
@@ -340,7 +341,7 @@ fr:{tipJar:'Pourboire',today:"Aujourd'hui",week:'Semaine',recipes:'Recettes',me:
 
 /* ---------- saved on this phone only ---------- */
 const KEY='cadence.v1';
-const DEF={lang:null,setup:{done:false,chrono:'morning',workDays:[0,1,2,3,4],leave:'08:00',home:'18:00',trainDays:[0,2,4],trainWhen:'after',trainWhere:'home',trainLen:45,prepDay:6,people:1},
+const DEF={lang:null,setup:{done:false,chrono:'morning',workDays:[0,1,2,3,4],leave:'08:00',home:'18:00',trainDays:[0,2,4],trainWhen:'after',trainWhere:'home',trainLen:45,prepDay:6,people:1,hours:{}},
   goal:{type:'keep',words:''},body:{unit:'metric',height:null,entries:[],bf:null,waist:null},supps:[],mine:[],foods:[],plans:{},program:'ab',wo:{},isw:{},eat:{diet:'all',allergy:[],foods:{}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const addDaysQ=(date,n)=>{const d=new Date(date);d.setDate(d.getDate()+n);return d};
@@ -507,9 +508,11 @@ const fromKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d
 function session(date){const k=ymd(date),o=S.wo[k]||{};if(o.skip)return null;
   if(o.add||S.setup.trainDays.includes(dowOf(date)))return{at:o.at?hm(o.at):null,done:!!o.done,added:!!o.add};return null}
 const eveningTrain=date=>{const s=S.setup,dow=dowOf(date),work=s.workDays.includes(dow),ses=session(date);if(!ses)return false;
-  if(ses.at!=null)return ses.at>=(work?hm(s.home):16*60);return work?s.trainWhen==='after':s.chrono==='night'};
+  if(ses.at!=null)return ses.at>=(work?hm(shiftOf(dow).home):16*60);return work?s.trainWhen==='after':s.chrono==='night'};
 /* at the gym nothing may cook unattended: a slow cooker is made for it, an oven is not */
 const atGym=()=>S.setup.trainWhere==='gym';
+/* CAD-12: a day can have its own hours; the usual ones otherwise */
+const shiftOf=(dow,st=S.setup)=>({leave:st.hours?.[dow]?.leave||st.leave,home:st.hours?.[dow]?.home||st.home});
 function dinnerOk(r,date){if(r.kind!=='dinner')return false;if(eveningTrain(date))return atGym()?(r.method==='slow-cooker'||(r.on||0)+(r.off||0)<=30):(r.method==='slow-cooker'||(r.off||0)>=20);return true}
 let WANT=null;   // dinners picked in "Pick my meals", used first while the week is filled in
 function pickDinner(date,used,rand){
@@ -625,7 +628,7 @@ const suppKey=name=>{const h=norm(name);for(const k in SUPP_INFO)if(SUPP_INFO[k]
 function dayEvents(date){
   const s=S.setup,dow=dowOf(date),work=s.workDays.includes(dow),ses=session(date),train=!!ses,W=+s.trainLen||45;
   const m=dayMeals(date),ev=[],add=(tm,i,txt,sub,k)=>ev.push({t:Math.round(tm),i,txt,sub:sub||'',k:k||''});
-  const leave=work?hm(s.leave):null,home=work?hm(s.home):null;
+  const sh=shiftOf(dow),leave=work?hm(sh.leave):null,home=work?hm(sh.home):null;
   const wake=work?leave-60:(s.chrono==='morning'?7*60+30:9*60);
   const b=R(m.b.id),l=R(m.l.id),d=R(m.d.id),sn=m.s&&R(m.s.id);
   let trainAt=null,want=null;   // want: an evening time picked by hand
@@ -814,7 +817,7 @@ function vMe(){const s=S.setup,b=S.body,imp=b.unit==='imperial';
   const when=k=>t({before:'before',lunch:'lunchT',after:'after'}[k]);
   $('v-me').innerHTML=`
   <div class="glass"><h2>${t('routine')}</h2>
-   <p>${t(s.chrono==='morning'?'morningP':'nightP')}<br>${s.workDays.length?t('works',{days:listDays(s.workDays),leave:fmtT(hm(s.leave)),home:fmtT(hm(s.home))}):t('noWork')}<br>
+   <p>${t(s.chrono==='morning'?'morningP':'nightP')}<br>${s.workDays.length?t('works',{days:listDays(s.workDays),leave:fmtT(hm(s.leave)),home:fmtT(hm(s.home))})+(Object.keys(s.hours||{}).filter(d=>s.workDays.includes(+d)).length?'<br>'+Object.keys(s.hours).filter(d=>s.workDays.includes(+d)).map(d=>esc(dayName(+d))+' '+fmtT(hm(s.hours[d].leave))+'–'+fmtT(hm(s.hours[d].home))).join(' · '):''):t('noWork')}<br>
    ${s.trainDays.length?t('trains',{days:listDays(s.trainDays),when:when(s.trainWhen),len:s.trainLen,where:t(s.trainWhere==='gym'?'wGym':'wHome').replace(/^\S+ /,'').toLowerCase()}):''}<br>${t('preps',{day:dayName(s.prepDay)})}</p>
    <label class="f">${t('people')}</label><div class="chips" role="group">${[1,2,3,4].map(n=>`<button class="chip" data-people="${n}" aria-pressed="${+s.people===n}">${n}</button>`).join('')}</div>
    <button class="btn sec" id="editRoutine">${t('editRoutine')}</button></div>
@@ -985,7 +988,7 @@ function dayChips(key){return `<div class="chips days" role="group">${[0,1,2,3,4
 const pressed=(k,v,l)=>`<button class="chip" data-set="${k}" data-v="${v}" aria-pressed="${String(draft[k])===String(v)}">${l}</button>`;
 function drawSetup(){const body=[
   ()=>`<p>${t('welcome')}</p><h2 id="setupH">${t('s1')}</h2><p class="hint">${t('s1h')}</p><div class="chips">${pressed('chrono','morning','☀️ '+t('morningP'))}${pressed('chrono','night','🌙 '+t('nightP'))}</div>`,
-  ()=>`<h2 id="setupH">${t('s2')}</h2><p class="hint">${t('s2h')}</p>${dayChips('workDays')}<div class="grid2"><div><label class="f" for="leaveIn">${t('leaveL')}</label><input type="time" id="leaveIn" value="${draft.leave}"></div><div><label class="f" for="homeIn">${t('homeL')}</label><input type="time" id="homeIn" value="${draft.home}"></div></div>`,
+  ()=>`<h2 id="setupH">${t('s2')}</h2><p class="hint">${t('s2h')}</p>${dayChips('workDays')}<div class="grid2"><div><label class="f" for="leaveIn">${t('leaveL')}</label><input type="time" id="leaveIn" value="${draft.leave}"></div><div><label class="f" for="homeIn">${t('homeL')}</label><input type="time" id="homeIn" value="${draft.home}"></div></div>${draft.workDays.length?`<details class="fold" id="hoursFold"${Object.keys(draft.hours||{}).length?' open':''}><summary>${t('otherHours')}</summary><p class="small">${t('otherHoursH')}</p>${draft.workDays.map(d=>{const h=shiftOf(d,draft);return `<div class="hrow"><span>${esc(dayName(d))}</span><input type="time" data-hl="${d}" value="${h.leave}" aria-label="${esc(dayName(d)+' · '+t('leaveL'))}"><span aria-hidden="true">–</span><input type="time" data-hh="${d}" value="${h.home}" aria-label="${esc(dayName(d)+' · '+t('homeL'))}"></div>`}).join('')}</details>`:''}`,
   ()=>`<h2 id="setupH">${t('s3')}</h2><p class="hint">${t('s3h')}</p>${dayChips('trainDays')}<div class="chips">${pressed('trainWhen','before',t('before'))}${pressed('trainWhen','lunch',t('lunchT'))}${pressed('trainWhen','after',t('after'))}</div><label class="f">${t('lenL')}</label><div class="chips">${[30,45,60,75].map(n=>pressed('trainLen',n,n+' min')).join('')}</div><label class="f">${t('whereL')}</label><div class="chips">${pressed('trainWhere','home',t('wHome'))}${pressed('trainWhere','gym',t('wGym'))}</div>${draft.trainWhere==='gym'?`<p class="hint">${t('gymNote')}</p>`:''}`,
   ()=>`<h2 id="setupH">${t('s4')}</h2><p class="hint">${t('s4h')}</p>${dayChips('prepDay')}<label class="f">${t('goal')}</label><div class="chips">${GOALS.map(g=>`<button class="chip" data-g="${g}" aria-pressed="${(draft._goal||S.goal.type)===g}">${t('g'+g[0].toUpperCase()+g.slice(1))}</button>`).join('')}</div>`,
   ()=>`<h2 id="setupH">${t('s5')}</h2><p class="hint">${t('s5h')}</p>${eatHtml(draft._eat)}`][step]();
@@ -993,7 +996,11 @@ function drawSetup(){const body=[
   <div class="actions">${step?`<button class="btn sec" id="sBack">${t('back')}</button>`:''}<button class="btn" id="sNext">${step===4?t('done'):t('nextB')}</button></div>
   ${step===0&&!S.setup.done?`<p style="text-align:center;margin:8px 0 0"><button class="link" id="sSkip">${t('skip')}</button> · <label class="link" id="sRestore">${t('restore')}<input type="file" id="sRestoreIn" accept="application/json,.json,.txt" hidden></label></p>`:''}`;
   if($('sRestoreIn'))$('sRestoreIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreFrom(f,true)};
-  const keep=()=>{if($('leaveIn')){draft.leave=$('leaveIn').value||draft.leave;draft.home=$('homeIn').value||draft.home}};
+  const keep=()=>{if($('leaveIn')){draft.leave=$('leaveIn').value||draft.leave;draft.home=$('homeIn').value||draft.home;
+    const hs={};for(const el of document.querySelectorAll('#setupIn [data-hl]')){const d=+el.dataset.hl,he=document.querySelector(`#setupIn [data-hh="${d}"]`),l=el.value,h=he.value;
+      if(!(draft.hours||{})[d]&&l===el.defaultValue&&h===he.defaultValue)continue;   // untouched day: follows the usual hours
+      if((l&&l!==draft.leave)||(h&&h!==draft.home))hs[d]={leave:l||draft.leave,home:h||draft.home}}
+    if(document.querySelector('#setupIn [data-hl]'))draft.hours=hs}};
   $('setupIn').onclick=e=>{const c=e.target.closest('button');if(!c)return;
     if(c.dataset.dk){keep();const k=c.dataset.dk,d=+c.dataset.d;if(k==='prepDay')draft.prepDay=d;else draft[k]=draft[k].includes(d)?draft[k].filter(x=>x!==d):[...draft[k],d].sort();drawSetup()}
     else if(c.dataset.set){keep();draft[c.dataset.set]=c.dataset.set==='trainLen'?+c.dataset.v:c.dataset.v;drawSetup()}

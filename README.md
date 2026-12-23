@@ -25,6 +25,7 @@ Current version: **alpha 0.1** (shown at the bottom of the app and added to ever
 - **Swap an ingredient**: tap ⇄ next to an ingredient in a recipe to swap it for a similar food (chicken for tofu, rice for quinoa…). Macros and the shopping list follow, and the swap stays for that recipe until you undo it.
 - **Coaching, free to run**: short tips where they help (soreness, a balanced week, protein per meal), one goal question (lose fat / keep my muscle / build muscle) that sets protein and a rough calorie goal, and a waist-and-weight log with trend lines, stored only on your phone.
 - **How you eat**: diet (everything, pescatarian, vegetarian, vegan), Canada's 11 priority allergens, and a quick food quiz (yes / from time to time / never). Allergens are never planned: Cadence swaps the ingredient when it safely can (with a note on the recipe) or leaves the recipe out, reading both food keys and ingredient words in English and French.
+- **Shifts that change**: in setup step 2, "Different hours some days?" lets any work day have its own leave and home times; the timeline follows.
 - **A copy of your data**: save everything to a file and restore it on a new phone, from Me or the first setup screen. No account, no server.
 - **Change any meal**: tap a breakfast, lunch, dinner or snack in Today or Week, then "Change this meal" to pick another one for that day (or no snack). Leftovers and the shopping list follow.
 - **French and English**, one tap to switch. Light and dark follow the phone.

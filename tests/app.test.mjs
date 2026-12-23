@@ -381,3 +381,30 @@ test('food quiz: "never" is swapped out, "from time to time" at most once a week
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('shifts: one day can have its own hours, and the timeline follows', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.click('#tab-me'); await page.click('#editRoutine'); await page.click('#sNext');
+  await page.fill('#leaveIn', '07:30');   // the usual hours change too: untouched days follow them
+  await page.click('#hoursFold summary');
+  await page.fill('[data-hl="1"]', '12:00'); await page.fill('[data-hh="1"]', '20:30');
+  for (let i = 0; i < 4; i++) await page.click('#sNext');
+  const st = await page.evaluate(() => JSON.parse(localStorage.getItem('cadence.v1')).setup);
+  assert.deepEqual(st.hours, { 1: { leave: '12:00', home: '20:30' } });
+  const ev = await page.evaluate(() => ({ tue: dayEvents(addDays(monday(NOW()), 1)).find(e => e.i === '🚪').t, wed: dayEvents(addDays(monday(NOW()), 2)).find(e => e.i === '🚪').t }));
+  assert.deepEqual(ev, { tue: 720, wed: 450 });
+  await page.click('#tab-me');
+  assert.match(await page.locator('#v-me').innerText(), /Tuesday 12:00 p\.m\.–8:30 p\.m\./);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('strict allergies: with no safe breakfast or snack, every tab still works', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.click('#tab-me');
+  for (const a of ['milk', 'egg', 'gluten', 'soy']) await page.click(`[data-alg="${a}"]`);
+  for (const tb of ['today', 'week', 'workouts', 'recipes', 'me']) await page.click(`#tab-${tb}`);
+  await page.click('#tab-week'); await page.click('[data-wk="1"]'); await page.click('#pickOpen'); await page.click('#pickSave');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
