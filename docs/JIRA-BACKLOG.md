@@ -32,3 +32,4 @@ Labels are the shared ones from `LABELS.md`.
 | CAD-15 | Highest | Story | Workouts tab: see your sessions, and the week adjusts around them | feature |
 | CAD-16 | High | Story | Diet options and allergens: never planned, at all cost | feature, privacy |
 | CAD-17 | High | Story | Food quiz: "never" or "from time to time", and the plan adjusts or offers a swap | feature |
+- **Dec 24, 2026:** renamed to Prep & Rep; the repo is now valeriapetit/prep-and-rep and the app is live at https://valeriapetit.github.io/prep-and-rep/. The Jira key stays CAD.
