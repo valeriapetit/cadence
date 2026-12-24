@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cadence · Roadmap</title>
+<title>Prep &amp; Rep · Roadmap</title>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:light;--bg:#f7f3ec;--card:rgba(255,255,255,.62);--ink:#1d2422;--mute:#56615b;--line:rgba(29,36,34,.12);--primary:#b23a1f;--accent-soft:#f6e3da;--rim:inset 0 1px 0 rgba(255,255,255,.85);--glass:blur(26px) saturate(185%)}
@@ -25,15 +25,15 @@ a.back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 <body>
 <div class="wrap">
 <button class="lang" id="lang">FR</button>
-<a class="back" href="./">← Cadence</a>
+<a class="back" href="./">← Prep &amp; Rep</a>
 <div lang-show="en">
-<h1>Roadmap</h1><p class="mute">What's next for Cadence. Want something here sooner? Tell me with "Found a bug? Have an idea?" in the app.</p>
+<h1>Roadmap</h1><p class="mute">What's next for Prep &amp; Rep. Want something here sooner? Tell me with "Found a bug? Have an idea?" in the app.</p>
 <div class="card"><span class="tag">Now · alpha</span><h2>A week that runs itself</h2><ul><li>Setup in five taps; a weekly plan timed to your routine, even when your hours change from day to day</li><li>How you eat: diet, allergies (never planned) and foods you'd rather skip, with safe swaps</li><li>Recipes with hands-on and hands-off time, prep-ahead and estimated macros; change any meal, pick your week, swap an ingredient</li><li>Workouts that move the meals around them: the simple A/B plan or your own program</li><li>Short tips where they help, one goal question, and a waist-and-weight trend</li><li>Vacation mode: light, half or full break, with on-the-go swaps and a hotel-room workout</li><li>Save a copy of your data and bring it to a new phone; everything stays on your phone</li></ul></div>
 <div class="card"><span class="tag">Coming soon</span><h2>Track your lifts</h2><p>See your weights go up over time, only if it stays one tap after a workout.</p></div>
 <div class="card"><span class="tag">Later</span><h2>More</h2><ul><li>Scan uploads (body scans), read on your phone only</li><li>Nutrient values checked line by line against the Canadian Nutrient File</li><li>Reminders on the lock screen</li></ul></div>
 </div>
 <div lang-show="fr">
-<h1>Feuille de route</h1><p class="mute">La suite pour Cadence. Tu veux quelque chose plus tôt ? Dis-le-moi avec « Un bogue ? Une idée ? » dans l'appli.</p>
+<h1>Feuille de route</h1><p class="mute">La suite pour Prep &amp; Rep. Tu veux quelque chose plus tôt ? Dis-le-moi avec « Un bogue ? Une idée ? » dans l'appli.</p>
 <div class="card"><span class="tag">Maintenant · alpha</span><h2>Une semaine qui roule toute seule</h2><ul><li>Configuration en cinq choix ; un plan de la semaine calé sur ta routine, même quand tes heures changent d'un jour à l'autre</li><li>Ta façon de manger : régime, allergies (jamais planifiées) et aliments que tu préfères éviter, avec des remplacements sûrs</li><li>Recettes avec temps de préparation et temps sans toi, préparation d'avance et macros estimées ; change un repas, choisis ta semaine, remplace un ingrédient</li><li>Des entraînements qui déplacent les repas autour d'eux : le plan A/B simple ou ton propre programme</li><li>De courts conseils au bon moment, une seule question d'objectif, et la tendance tour de taille et poids</li><li>Mode vacances : pause légère, à moitié ou complète, avec des choix sur la route et un entraînement à l'hôtel</li><li>Enregistre une copie de tes données pour un nouveau téléphone ; tout reste sur ton téléphone</li></ul></div>
 <div class="card"><span class="tag">Bientôt</span><h2>Suivre tes charges</h2><p>Vois tes charges monter avec le temps, seulement si ça reste une seule touche après l'entraînement.</p></div>
 <div class="card"><span class="tag">Plus tard</span><h2>Et plus</h2><ul><li>Téléversement de scans corporels, lus seulement sur ton téléphone</li><li>Valeurs nutritives vérifiées une à une avec le Fichier canadien sur les éléments nutritifs</li><li>Rappels sur l'écran verrouillé</li></ul></div>
@@ -42,7 +42,7 @@ a.back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 <script>
 let s={};try{s=JSON.parse(localStorage.getItem('cadence.v1')||'{}')}catch{}
 let lang=s.lang||(/^fr/i.test(navigator.language||'')?'fr':'en');
-const draw=()=>{document.documentElement.lang=lang;document.getElementById('lang').textContent=lang==='fr'?'EN':'FR';document.title='Cadence · '+(lang==='fr'?'Feuille de route':'Roadmap')};
+const draw=()=>{document.documentElement.lang=lang;document.getElementById('lang').textContent=lang==='fr'?'EN':'FR';document.title='Prep & Rep · '+(lang==='fr'?'Feuille de route':'Roadmap')};
 document.getElementById('lang').onclick=()=>{lang=lang==='fr'?'en':'fr';draw()};draw();
 </script>
 </body>

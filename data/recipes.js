@@ -1,4 +1,4 @@
-/* Cadence: sample recipes. The database is designed to grow: add a recipe by copying one block.
+/* Prep & Rep: sample recipes. The database is designed to grow: add a recipe by copying one block.
    id        unique, lowercase with dashes
    kind      dinner | breakfast | lunch | snack
    serves    portions the recipe makes (leftovers become tomorrow's lunch)
@@ -8,7 +8,7 @@
    prep      what can be done on prep day (optional)
    ing       [grams, food key from foods.js or null, English text, French text]
    steps     { en: [...], fr: [...] }
-   Macros are not typed in: Cadence works them out from foods.js. */
+   Macros are not typed in: Prep & Rep works them out from foods.js. */
 window.CADENCE_RECIPES = [
   {
     id: 'sheet-pan-chicken', kind: 'dinner', serves: 2, on: 10, off: 35, method: 'sheet-pan', tags: ['workout-night'],

@@ -1,11 +1,11 @@
 name: Bug report
-description: Something in Cadence is broken or wrong
+description: Something in Prep & Rep is broken or wrong
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Thanks for helping make Cadence better! Reports here are public, so please leave out your weight, health details and other personal information.
+      value: Thanks for helping make Prep & Rep better! Reports here are public, so please leave out your weight, health details and other personal information.
   - type: textarea
     id: details
     attributes:
@@ -16,5 +16,5 @@ body:
   - type: input
     id: version
     attributes:
-      label: Cadence version
+      label: Prep & Rep version
       description: Filled in by the app (shown at the bottom of the page).

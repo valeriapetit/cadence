@@ -1,4 +1,4 @@
-/* Cadence: nutrient table used to estimate macros per recipe.
+/* Prep & Rep: nutrient table used to estimate macros per recipe.
    Each food: k = key, n = names to match (English and French, lowercase), v = [kcal, protein g, carbs g, fat g] per 100 g,
    optional: each = grams for one piece, cup = grams in one cup (240 ml), can = grams in one drained can, d = grams per ml.
    Values are typical per-100 g values of the kind published in Health Canada's Canadian Nutrient File (CNF, free and open:

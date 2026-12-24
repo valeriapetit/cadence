@@ -1,4 +1,4 @@
-# Cadence (alpha)
+# Prep & Rep (alpha)
 
 **Your week of meals and workouts, timed to your routine.** A personal trainer and home cook in your pocket, for very busy people.
 Free, ad-free, private, and built only on open-source tools and open data.
@@ -21,10 +21,10 @@ Current version: **alpha 0.1** (shown at the bottom of the app and added to ever
 - **Import your recipes**: paste one recipe as text, or many as JSON. "Copy the ChatGPT prompt" gives ChatGPT the exact format to answer in. Ingredients not in the nutrient table are listed, and one tap can look them up on Open Food Facts (only the ingredient name is sent).
 - **Me**: goal, body numbers (weight, height, optional body fat and waist; BMI with a note that it misreads people who build muscle), a simple supplements list with general information, their times in the plan, and a "check with a doctor or pharmacist" line.
 - **Workouts tab**: the next workout in big type, with each exercise (home or gym version), sets × reps and one form tip. Move a workout to another day or time, or skip it, and the meals re-plan around it (nothing left cooking while you're at the gym). One tap marks it done. A simple strength A/B plan, or "my own program" (just the times). Adding your own program is on the roadmap.
-- **Pick my meals** (Week tab): tick the dinners you want for this week or next, and the breakfast; Cadence puts each one on the best night (hands-off dishes on workout nights) and fills the gaps.
+- **Pick my meals** (Week tab): tick the dinners you want for this week or next, and the breakfast; Prep & Rep puts each one on the best night (hands-off dishes on workout nights) and fills the gaps.
 - **Swap an ingredient**: tap ⇄ next to an ingredient in a recipe to swap it for a similar food (chicken for tofu, rice for quinoa…). Macros and the shopping list follow, and the swap stays for that recipe until you undo it.
 - **Coaching, free to run**: short tips where they help (soreness, a balanced week, protein per meal), one goal question (lose fat / keep my muscle / build muscle) that sets protein and a rough calorie goal, and a waist-and-weight log with trend lines, stored only on your phone.
-- **How you eat**: diet (everything, pescatarian, vegetarian, vegan), Canada's 11 priority allergens, and a quick food quiz (yes / from time to time / never). Allergens are never planned: Cadence swaps the ingredient when it safely can (with a note on the recipe) or leaves the recipe out, reading both food keys and ingredient words in English and French.
+- **How you eat**: diet (everything, pescatarian, vegetarian, vegan), Canada's 11 priority allergens, and a quick food quiz (yes / from time to time / never). Allergens are never planned: Prep & Rep swaps the ingredient when it safely can (with a note on the recipe) or leaves the recipe out, reading both food keys and ingredient words in English and French.
 - **Shifts that change**: in setup step 2, "Different hours some days?" lets any work day have its own leave and home times; the timeline follows.
 - **Your own workout program**: one box per session, one exercise per line ("Squat 3×8"); sessions take turns on your workout days.
 - **Vacation mode**: light, half or full break between two dates. Nothing to cook, two short hotel-room workouts on a half break, fast-food swaps, and the plan comes back on its own.

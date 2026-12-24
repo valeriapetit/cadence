@@ -1,4 +1,4 @@
-# Cadence: first Jira backlog
+# Prep & Rep (formerly Cadence): first Jira backlog
 
 Loaded into the **Cadence** space (key `CAD`) on VP Personal Roadmap on Dec 13, 2026 as CAD-1 to CAD-14
 (rows 1 and 2 merged into CAD-1 "Turn on GitHub Pages": the repo is public and the space exists).

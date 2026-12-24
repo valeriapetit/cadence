@@ -32,7 +32,7 @@ GitHub's own starter labels (`bug`, `enhancement`, …) stay, because the issue 
 
 - Trajet: `stand-tip`, `roadmap`, `setup`, `from-app` (older labels, kept so nothing breaks)
 - Home Sweet Home: `syndicate`
-- Cadence: (none yet)
+- Prep & Rep: (none yet)
 
 ## 3. Design: Apple's Human Interface Guidelines
 Every app follows the basics of https://developer.apple.com/design/human-interface-guidelines/ :

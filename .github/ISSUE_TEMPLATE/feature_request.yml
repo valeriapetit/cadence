@@ -1,12 +1,12 @@
 name: Idea
-description: Something you'd like Cadence to do
+description: Something you'd like Prep & Rep to do
 title: "[Idea] "
 labels: ["enhancement"]
 body:
   - type: textarea
     id: idea
     attributes:
-      label: What would you like Cadence to do?
+      label: What would you like Prep & Rep to do?
       description: Reports here are public, so please leave out health details.
     validations:
       required: true

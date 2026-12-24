@@ -1,7 +1,7 @@
 {
   "name": "cadence",
   "private": true,
-  "description": "Cadence tests. The app itself is index.html plus data/*.js and needs no build.",
+  "description": "Prep & Rep tests. The app itself is index.html plus data/*.js and needs no build.",
   "scripts": {
     "test": "node --test tests/*.test.mjs"
   },

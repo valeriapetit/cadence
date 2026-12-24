@@ -1,4 +1,4 @@
-// Cadence checks: run with  npm test  (needs Playwright's Chromium).
+// Prep & Rep checks: run with  npm test  (needs Playwright's Chromium).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -270,7 +270,7 @@ test('a copy of my data: save it as a file, restore it on another phone', async 
   await page.click('#tab-me');
   await page.fill('#wIn', '68'); await page.click('#saveBody');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#backupBtn')]);
-  assert.match(dl.suggestedFilename(), /^cadence-copy-2026-12-14\.json$/);
+  assert.match(dl.suggestedFilename(), /^prep-rep-copy-2026-12-14\.json$/);
   const txt = await (await import('node:fs/promises')).readFile(await dl.path(), 'utf8');
   assert.equal(JSON.parse(txt).data.body.entries.at(-1).kg, 68);
   await ctx.close();
@@ -278,7 +278,7 @@ test('a copy of my data: save it as a file, restore it on another phone', async 
   const p2 = await phone({ state: null });
   // straight from the first setup screen
   await p2.page.setInputFiles('#sRestoreIn', { name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
-  assert.match(await p2.page.locator('#toastTxt').innerText(), /isn’t a Cadence copy/);
+  assert.match(await p2.page.locator('#toastTxt').innerText(), /isn’t a Prep & Rep copy/);
   await p2.page.setInputFiles('#sRestoreIn', { name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(txt) });
   await p2.page.waitForSelector('#toast:not([hidden])');
   assert.match(await p2.page.locator('#toastTxt').innerText(), /Your data is back/);
